@@ -310,6 +310,7 @@
       '.nc-shot-row button.go{background:#19C3E6;color:#06142B;border-color:#19C3E6}',
       '.nc-shot-row button.on{background:#2BD47D;color:#06142B}',
       'html.nc-shooting .nc-shot,html.nc-shooting .nc-note{visibility:hidden}',
+      '@media (min-width:900px){.nc-shot{right:12px;bottom:5px;z-index:10001}.nc-shot-btn{padding:6px 12px;font-size:12px;box-shadow:none}.nc-shot-panel{bottom:40px}.nc-note{padding-right:200px!important;padding-left:200px!important}}',
       '@media (max-width:899px){.nc-shot{right:10px;bottom:64px}.nc-shot-btn{padding:9px 13px;font-size:12px}}'
     ].join('\n');
     document.head.appendChild(css);
