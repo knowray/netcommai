@@ -455,7 +455,7 @@ class Component extends DCLogic {
     };
   }
   constructor(props) { super(props); this.state = { brand: null, banner: true, pg: null, chip: null, pmenu: false, ptext: null, bs: [0, 0, 0], bk: null, bf: false, bw: false, bwN: [], bwL: [], bwLm: false, bwFrom: null }; this._init = { ...this.state }; }
-  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 30000); }
+  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 4000); }
   componentDidMount() { this.armBanner(); try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => this.forceUpdate(); } catch (e) {} }
   componentWillUnmount() { clearTimeout(this._bannerTimer); try { window.speechSynthesis.cancel(); } catch (e) {} }
   femaleVoice() { try { const vs = window.speechSynthesis.getVoices() || []; const en = vs.filter((v) => /^en/i.test(v.lang));

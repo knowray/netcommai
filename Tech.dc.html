@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NetCommAI field assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#06142B}
+body{font-family:Inter,Arial,sans-serif;color:#06142B;-webkit-text-size-adjust:100%}
+a{color:#0A6E8F}
+.top{background:#06142B;color:#fff;padding:20px 48px 26px}
+.bar{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:#fff;text-decoration:none}
+.logo span{color:#19C3E6}
+nav{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}
+nav a{color:#C9D6EA;text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:5px 12px}
+nav a.on{color:#fff;background:rgba(255,255,255,0.12);border-color:#19C3E6;font-weight:600}
+.hero{margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:34px;margin:0 0 6px}
+.hero p{margin:0;color:#C9D6EA;max-width:720px;line-height:1.45}
+.job{background:rgba(255,255,255,0.06);border:1px solid rgba(127,227,247,0.35);border-radius:14px;padding:10px 14px;font-size:13.5px;color:#E2EAF6;line-height:1.5}
+.job b{color:#7FE3F7;font-weight:600}
+main{background:#F3F7FC;padding:24px 48px 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:#fff;border:1px solid #DCE5F1;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font:600 11px Inter,sans-serif;letter-spacing:1.2px;color:#0A6E8F;text-transform:uppercase}
+.btn{border:none;border-radius:999px;padding:9px 15px;font:600 13.5px Inter,sans-serif;cursor:pointer;background:#19C3E6;color:#06142B}
+.btn.ghost{background:#fff;border:1px solid #9FDDEC;color:#0A6E8F}
+.btn.dark{background:#06142B;color:#fff}
+.btn:disabled{opacity:0.45;cursor:default}
+.shots{display:flex;flex-direction:column;gap:12px}
+.shot{border:1px solid #DCE5F1;border-radius:14px;overflow:hidden;background:#F8FBFE;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.shot .cap{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:12.5px;color:#41536E;border-top:1px solid #DCE5F1;background:#fff}
+.shot .cap b{color:#06142B}
+.scr{background:#0B2148;color:#E2EAF6;padding:12px 14px;font-size:12.5px;line-height:1.5}
+.scr .t{font-weight:600;color:#7FE3F7;margin-bottom:6px;font-size:12px;letter-spacing:.5px}
+.scr table{width:100%;border-collapse:collapse}
+.scr td{padding:2px 0}.scr td+td{text-align:right;color:#fff}
+.bad{color:#FFB86B!important}.good{color:#2BD47D!important}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:4px}
+.bars div{flex:1;background:#2F5A94;border-radius:4px 4px 0 0;position:relative}
+.bars div.hot{background:#FF8A65}
+.bars span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:10px;color:#8FA3C2}
+.speed{display:flex;gap:18px;align-items:baseline}
+.speed b{font-family:'Space Grotesk',sans-serif;font-size:28px;color:#fff}
+.empty{border:1.5px dashed #B9C9DE;border-radius:14px;padding:16px;text-align:center;color:#6A7C96;font-size:13px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}
+.msg.ai{background:#0B2148;color:#E2EAF6;border-bottom-left-radius:4px}
+.msg.me{background:#19C3E6;color:#06142B;align-self:flex-end;border-bottom-right-radius:4px}
+.msg .who{display:block;font-size:11px;font-weight:600;letter-spacing:.6px;opacity:.75;margin-bottom:3px;text-transform:uppercase}
+.msg .lnk{display:inline-block;margin-top:5px;font-size:11.5px;background:rgba(255,255,255,0.12);border-radius:999px;padding:2px 8px}
+.msg.me .lnk{background:rgba(6,20,43,0.12)}
+.prop{border:1.5px solid #19C3E6;background:#EAF8FC;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.45}
+.prop .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid #9FDDEC;background:#fff;color:#0A6E8F;border-radius:999px;padding:6px 11px;font:500 12.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.say{display:flex;gap:8px;align-items:center}
+.say input{flex:1;min-width:0;border:1px solid #B9C9DE;border-radius:999px;padding:10px 14px;font:14px Inter,sans-serif}
+.mic{width:44px;height:44px;border-radius:50%;border:none;background:#06142B;color:#19C3E6;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.mic.on{background:#2BD47D;color:#06142B;box-shadow:0 0 0 6px rgba(43,212,125,0.25)}
+.hint{font-size:12px;color:#6A7C96}
+dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 10px;font-size:13.5px;line-height:1.45}
+dt{color:#0A6E8F;font-weight:600;font-size:12px;letter-spacing:.4px;text-transform:uppercase;padding-top:2px}
+dd{margin:0}
+dd ul{margin:0;padding-left:18px}
+.miss li{color:#B4541A}.miss li.done{color:#2B8A57;text-decoration:line-through}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.foot{font-size:12px;color:#6A7C96}
+@media (max-width:899px){
+  .top{padding:14px 14px 18px}
+  .logo{font-size:22px}
+  nav{font-size:13px}nav a{padding:4px 10px}
+  .hero h1{font-size:26px}
+  main{grid-template-columns:minmax(0,1fr);padding:14px 14px 110px}
+  .card{padding:14px}
+  .chat{max-height:none}
+  dl{grid-template-columns:90px minmax(0,1fr)}
+}
+</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<div data-shot-root>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="Main.dc.html">NetComm<span>AI</span></a>
+    <nav aria-label="Main">
+      <a href="Products.dc.html">Products</a><a href="Builder.dc.html">Solutions</a><a href="Map.dc.html">Playground</a><a href="Services.dc.html">AI services</a><a href="Handoff.dc.html">Talk to a specialist</a><a href="Teams.dc.html">For our teams</a><a class="on" href="Tech.dc.html">Field assistant</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Field assistant</h1>
+      <p>The technician takes screenshots and talks through what he sees. The assistant links each note to its screenshot, asks what's missing, proposes fixes for approval, and builds the report. A conversation, not a form.</p>
+    </div>
+    <div class="job"><b>Job 4471 · sample</b><br>Rural fixed wireless home · Wi-Fi drops in the evenings<br>NetComm 5G outdoor unit · NF71 Wi-Fi 7 gateway · managed in Xtreme</div>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-label="Screenshots">
+    <h2>Screenshots <span class="tag" id="shotCount">1 of 3</span></h2>
+    <div class="shots" id="shots"></div>
+    <button class="btn" id="takeShot">📷 Take screenshot</button>
+    <span class="hint">In a real visit this captures the device page, the Xtreme view or a photo. Here it adds the next sample screen.</span>
+  </section>
+
+  <section class="card" aria-label="Conversation with the assistant">
+    <h2>Conversation <button class="btn ghost" id="readBack" type="button">🔊 Read back</button></h2>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div id="proposal"></div>
+    <div class="chips" id="chips"></div>
+    <div class="say">
+      <input id="said" type="text" placeholder="Type, or tap the mic and speak" aria-label="Your note">
+      <button class="mic" id="mic" type="button" aria-label="Speak a note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg></button>
+      <button class="btn dark" id="send" type="button">Send</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Report">
+    <h2>Report <span class="tag">Draft</span></h2>
+    <dl>
+      <dt>Job</dt><dd>4471 · rural fixed wireless home (sample)</dd>
+      <dt>Complaint</dt><dd>Wi-Fi drops in the evenings</dd>
+      <dt>Findings</dt><dd><ul id="findings"></ul></dd>
+      <dt>Actions</dt><dd><ul id="actions"><li>None yet</li></ul></dd>
+      <dt>Approval</dt><dd id="approval">Nothing waiting</dd>
+      <dt>Still missing</dt><dd><ul class="miss" id="missing"></ul></dd>
+    </dl>
+    <div class="acts"><button class="btn" id="makeReport" type="button">Make report (PDF)</button></div>
+    <span class="foot">The technician confirms the report before it's filed. Nothing changes on the customer's device without an authorised person approving it.</span>
+  </section>
+</main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  const SHOTS = [
+    { name: 'Gateway status', html: '<div class="scr"><div class="t">NF71 GATEWAY · STATUS</div><table><tr><td>WAN</td><td>5G connected</td></tr><tr><td>RSRP</td><td class="bad">−98 dBm</td></tr><tr><td>SINR</td><td>6 dB</td></tr><tr><td>5 GHz Wi-Fi</td><td>Channel 149 · 80 MHz</td></tr><tr><td>Clients</td><td>14</td></tr></table></div>' },
+    { name: 'Wi-Fi channel scan, living room', html: '<div class="scr"><div class="t">5 GHz CHANNEL SCAN · NEIGHBOURS</div><div class="bars"><div style="height:20%"><span>36</span></div><div style="height:12%"><span>52</span></div><div style="height:30%"><span>100</span></div><div class="hot" style="height:95%"><span>149</span></div><div style="height:45%"><span>157</span></div></div><div style="height:18px"></div><div class="bad">6 networks on channel 149</div></div>' },
+    { name: 'Speed test after the change', html: '<div class="scr"><div class="t">SPEED TEST · LIVING ROOM · AFTER</div><div class="speed"><div><b class="good">312</b> Mbps down</div><div><b>41</b> Mbps up</div></div><div>Latency 23 ms · Wi-Fi 7, channel 36</div></div>' }
+  ];
+
+  const state = { shots: 0, step: 0, findings: [], actions: [], log: [], approval: 'Nothing waiting',
+    missing: [{ t: 'Wi-Fi channel scan', done: false }, { t: 'Speed test after the fix', done: false }, { t: 'Photo of the outdoor unit mounting', done: false }, { t: 'Customer sign-off', done: false }] };
+
+  // The conversation script: what the assistant says after each step, and quick replies to offer.
+  const STEPS = [
+    { ai: 'Thanks. −98 dBm is weak for evening load. Did you check the aim of the outdoor unit? Before or after re-aiming?',
+      chips: ['Re-aimed it, now −92 dBm', 'Aim looks right, left it'] },
+    { ai: 'Noted. Next, can you take a screenshot of the 5 GHz channel scan where the drops happen?', chips: [], wantShot: true },
+    { ai: 'Six neighbouring networks share channel 149. I propose moving the 5 GHz radio to channel 36. Shall I send that change to Xtreme for approval?', chips: [], propose: true },
+    { ai: 'Last check: run a speed test in the same room after the change, and take a screenshot of it.', chips: [], wantShot: true },
+    { ai: '312 down, 41 up on channel 36: that looks fixed. Two things are still missing: a photo of the mounting and the customer\'s sign-off. Want me to read the report back?',
+      chips: ['Read it back', 'Customer signed on the tablet', 'Mounting photo taken'] },
+    { ai: 'Got it. The report is up to date. Tap "Make report (PDF)" when you\'re happy with it.', chips: ['Customer signed on the tablet', 'Mounting photo taken'] }
+  ];
+
+  function addMsg(who, text, link) {
+    state.log.push({ who, text, at: now(), link });
+    const d = document.createElement('div');
+    d.className = 'msg ' + (who === 'ai' ? 'ai' : 'me');
+    d.innerHTML = '<span class="who">' + (who === 'ai' ? 'Assistant' : 'Technician') + ' · ' + now() + '</span>';
+    d.appendChild(document.createTextNode(text));
+    if (link) { const l = document.createElement('span'); l.className = 'lnk'; l.textContent = '📎 ' + link; d.appendChild(document.createElement('br')); d.appendChild(l); }
+    $('chat').appendChild(d);
+    $('chat').scrollTop = $('chat').scrollHeight;
+  }
+
+  function setChips(list) {
+    const c = $('chips'); c.innerHTML = '';
+    list.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => said(t); c.appendChild(b); });
+  }
+
+  function renderReport() {
+    $('findings').innerHTML = state.findings.map((f) => '<li>' + esc(f) + '</li>').join('') || '<li>None yet</li>';
+    $('actions').innerHTML = state.actions.map((f) => '<li>' + esc(f) + '</li>').join('') || '<li>None yet</li>';
+    $('approval').textContent = state.approval;
+    $('missing').innerHTML = state.missing.map((m) => '<li class="' + (m.done ? 'done' : '') + '">' + esc(m.t) + '</li>').join('');
+    $('shotCount').textContent = state.shots + ' of 3';
+    $('takeShot').disabled = state.shots >= 3;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
+  function tick(name) { const m = state.missing.find((x) => x.t === name); if (m) m.done = true; }
+
+  function addShot() {
+    if (state.shots >= 3) return;
+    const s = SHOTS[state.shots]; state.shots++;
+    const el = document.createElement('figure');
+    el.className = 'shot'; el.style.margin = '0';
+    el.innerHTML = s.html + '<figcaption class="cap"><b>' + state.shots + '. ' + esc(s.name) + '</b><span>' + now() + '</span></figcaption>';
+    $('shots').appendChild(el);
+    return s;
+  }
+
+  function advance() {
+    const st = STEPS[state.step];
+    if (!st) return;
+    state.step++;
+    setTimeout(() => {
+      addMsg('ai', st.ai);
+      setChips(st.chips);
+      if (st.propose) showProposal();
+      speakIfOn(st.ai);
+    }, 450);
+  }
+
+  function said(text) {
+    text = String(text || '').trim();
+    if (!text) return;
+    if (/read (it )?back/i.test(text)) { addMsg('me', text); readBack(); return; }
+    addMsg('me', text);
+    if (/sign/i.test(text)) { tick('Customer sign-off'); state.findings.push('Customer signed off on site'); }
+    if (/mount|photo/i.test(text)) { tick('Photo of the outdoor unit mounting'); }
+    if (/re-?aim/i.test(text)) { state.actions.push('Re-aimed the outdoor unit: RSRP −98 → −92 dBm'); }
+    else if (!/sign|mount|photo|that\'s right|^yes/i.test(text)) { state.findings.push('Technician note: ' + text); }
+    renderReport();
+    const last = STEPS[state.step - 1];
+    if (last && last.wantShot) setTimeout(() => addMsg('ai', 'Noted and added to the report. I\'m still waiting for the screenshot when you\'re ready.'), 400);
+    else if (last && last.propose && $('approve')) setTimeout(() => addMsg('ai', 'Noted. Do you want to approve the channel change, or leave it for now?'), 400);
+    else if (STEPS[state.step]) advance();
+    else setTimeout(() => addMsg('ai', 'Noted and added to the report.'), 400);
+  }
+
+  function onShot() {
+    const s = addShot(); if (!s) return;
+    const n = state.shots;
+    if (n === 2) { tick('Wi-Fi channel scan'); state.findings.push('Channel scan: six neighbouring networks on 5 GHz channel 149'); }
+    if (n === 3) { tick('Speed test after the fix'); state.findings.push('After the change: 312 Mbps down, 41 Mbps up, 23 ms'); }
+    renderReport();
+    addMsg('me', 'Screenshot taken: ' + s.name + '.', 'Screenshot ' + n);
+    const last = STEPS[state.step - 1];
+    if (last && last.wantShot) advance();
+    else setTimeout(() => addMsg('ai', 'Got it, linked to the report as screenshot ' + n + '.'), 400);
+  }
+
+  function showProposal() {
+    const p = $('proposal');
+    p.innerHTML = '<div class="prop"><b>Proposed change (sample)</b><br>Move the NF71\'s 5 GHz radio from channel 149 to 36, through Xtreme. Customer impact: Wi-Fi restarts for about 30 seconds.<div class="row"><button class="btn" type="button" id="approve">Approve</button><button class="btn ghost" type="button" id="notNow">Not now</button></div></div>';
+    state.approval = 'Waiting: move 5 GHz to channel 36';
+    renderReport();
+    $('approve').onclick = () => {
+      p.innerHTML = '';
+      addMsg('me', 'Approved. Go ahead.');
+      state.approval = 'Approved by the technician · ' + now() + ' · applied through Xtreme (sample)';
+      state.actions.push('Moved 5 GHz radio from channel 149 to 36 (approved)');
+      renderReport(); advance();
+    };
+    $('notNow').onclick = () => {
+      p.innerHTML = '';
+      addMsg('me', 'Not now. Leave it for the NOC to review.');
+      state.approval = 'Declined on site · sent to the NOC for review';
+      renderReport();
+      setTimeout(() => { addMsg('ai', 'OK, I\'ve left the change for the NOC with your notes.'); advance(); }, 400);
+    };
+  }
+
+  function summary() {
+    const f = state.findings.length ? state.findings.join('. ') + '.' : 'No findings yet.';
+    const a = state.actions.length ? ' Actions: ' + state.actions.join('. ') + '.' : '';
+    const m = state.missing.filter((x) => !x.done).map((x) => x.t);
+    return 'Job 4471, Wi-Fi drops in the evenings. Findings: ' + f + a + ' Approval: ' + state.approval + '.' + (m.length ? ' Still missing: ' + m.join(', ') + '.' : ' Nothing missing.');
+  }
+  let speakOn = false;
+  function speakIfOn(t) { if (speakOn) speak(t); }
+  function speak(t) { try { const u = new SpeechSynthesisUtterance(t); u.rate = 1.02; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+  function readBack() { const s = summary(); addMsg('ai', 'Here\'s the report so far. ' + s + ' Is that right?'); speak(s); setChips(['Yes, that\'s right', 'Customer signed on the tablet', 'Mounting photo taken']); }
+
+  async function makeReport() {
+    const btn = $('makeReport'); btn.disabled = true; btn.textContent = 'Making…';
+    try {
+      await window.ncLoadPdfLibs();
+      const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
+      const m = 36, pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      let y = window.ncPdfHeader(pdf, 'Field report: job 4471 (sample)', ['Created: ' + new Date().toLocaleString(), 'Complaint: Wi-Fi drops in the evenings · rural fixed wireless home', 'Summary: ' + summary()]);
+      const section = (title, items) => {
+        if (y > ph - 80) { pdf.addPage(); y = m; }
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.setTextColor(10, 110, 143); pdf.text(title, m, y); y += 15;
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10); pdf.setTextColor(20, 30, 45);
+        items.forEach((t) => { const w = pdf.splitTextToSize(t, pw - 2 * m - 10); if (y + w.length * 13 > ph - m) { pdf.addPage(); y = m; } pdf.text(w, m + 10, y); y += w.length * 13 + 2; });
+        y += 8;
+      };
+      section('Findings', state.findings.length ? state.findings.map((f) => '• ' + f) : ['• None']);
+      section('Actions', state.actions.length ? state.actions.map((f) => '• ' + f) : ['• None']);
+      section('Approval', [state.approval]);
+      section('Still missing', state.missing.filter((x) => !x.done).map((x) => '• ' + x.t).concat(state.missing.every((x) => x.done) ? ['• Nothing'] : []));
+      section('Conversation', state.log.map((l) => (l.who === 'ai' ? 'Assistant' : 'Technician') + ' (' + l.at + '): ' + l.text + (l.link ? ' [' + l.link + ']' : '')));
+      const figs = Array.from(document.querySelectorAll('#shots figure'));
+      for (let i = 0; i < figs.length; i++) {
+        const c = await window.html2canvas(figs[i], { backgroundColor: '#ffffff', scale: 2, logging: false, onclone: window.ncSafeClone });
+        const w = Math.min(pw - 2 * m, 380), h = c.height * (w / c.width);
+        if (y + h + 20 > ph - m) { pdf.addPage(); y = m; }
+        if (i === 0) { pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.setTextColor(10, 110, 143); pdf.text('Screenshots', m, y); y += 12; }
+        pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', m, y, w, h); y += h + 14;
+      }
+      pdf.setFontSize(8.5); pdf.setTextColor(120, 130, 145);
+      pdf.text('Concept demo by Raymond Letourneau · sample data · not affiliated with or endorsed by NetComm, Zhone or Tellabs', m, ph - 18);
+      pdf.save('NetCommAI field report 4471.pdf');
+      addMsg('ai', 'Report made as a PDF, with ' + figs.length + ' screenshot' + (figs.length === 1 ? '' : 's') + ' and our conversation attached.');
+    } catch (e) { console.error(e); alert('Sorry, the PDF could not be made on this browser.'); }
+    finally { btn.disabled = false; btn.textContent = 'Make report (PDF)'; }
+  }
+
+  function init() {
+    addShot();
+    state.findings.push('Gateway: 5G connected, RSRP −98 dBm, 14 Wi-Fi clients on channel 149');
+    addMsg('ai', 'New job 4471: Wi-Fi drops in the evenings. Take screenshots and tell me what you see; I\'ll build the report as we go.');
+    addMsg('me', 'Outdoor unit is up. Gateway shows 5G connected, RSRP minus 98.', 'Screenshot 1');
+    renderReport();
+    advance();
+    $('takeShot').onclick = onShot;
+    $('send').onclick = () => { said($('said').value); $('said').value = ''; };
+    $('said').addEventListener('keydown', (e) => { if (e.key === 'Enter') { said($('said').value); $('said').value = ''; } });
+    $('readBack').onclick = () => { speakOn = true; readBack(); };
+    $('makeReport').onclick = makeReport;
+    const mic = $('mic'), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { mic.title = 'Voice needs Chrome, Edge or Safari; type instead'; mic.style.opacity = '0.45'; mic.onclick = () => $('said').focus(); }
+    else mic.onclick = () => {
+      if (mic._r) { mic._r.stop(); return; }
+      const r = new SR(); r.lang = navigator.language || 'en-CA'; r.interimResults = true;
+      r.onresult = (e) => { let t = ''; for (const x of e.results) t += x[0].transcript; $('said').value = t; };
+      r.onend = () => { mic._r = null; mic.classList.remove('on'); const v = $('said').value; if (v.trim()) { said(v); $('said').value = ''; } };
+      mic._r = r; mic.classList.add('on'); speakOn = true; r.start();
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

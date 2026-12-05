@@ -157,20 +157,185 @@
   }
 
   function banner() {
+    if (document.querySelector('.nc-note')) return;
     const b = document.createElement('div');
     b.setAttribute('role', 'note');
     b.className = 'nc-note';
     b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(6,20,43,0.94);color:#E2EAF6;font:13px/1.4 Inter,Arial,sans-serif;padding:8px 16px;text-align:center;border-top:1px solid rgba(79,216,245,0.4)';
-    b.innerHTML = 'Concept demo by Raymond Letourneau · illustrative only, with sample data · not affiliated with or endorsed by NetComm, Zhone or Tellabs · <a href="Main.dc.html" style="color:#7FE3F7">Home</a>';
+    b.innerHTML = 'Concept demo by Raymond Letourneau · illustrative only, with sample data · not affiliated with or endorsed by NetComm, Zhone or Tellabs · <a href="Main.dc.html" style="color:#7FE3F7">Home</a> · <a href="Tech.dc.html" style="color:#7FE3F7">Field assistant</a>';
     document.body.appendChild(b);
     document.body.style.paddingBottom = '40px';
     document.documentElement.style.background = '#06142B';
   }
 
+  /* ---------- Screenshot to PDF ---------- */
+  const PAGE_INFO = {
+    Main: ['Home', 'One front door for NetComm, Zhone and Tellabs. The circle answers by voice or text, 24/7, from approved material.'],
+    Products: ['Products across the group', 'Products from all three companies in one place, each with a datasheet visitors can ask questions of.'],
+    Services: ['AI services', 'AI services for customers already running NetComm, Zhone or Tellabs equipment.'],
+    Handoff: ['Talk to the right specialist', 'The visitor\'s question, the suggested solution and the request go to the right person in the group.'],
+    Today: ['Same sites, working harder', 'How NetCommAI adds to the group\'s existing websites without replacing anything.'],
+    Teams: ['For our teams', 'Agents each team can switch on, and what the front door saw this week.'],
+    Prompts: ['Prompt library', 'Prompts shared by teams across the group; each team decides what it shares.'],
+    Builder: ['Solutions', 'Solutions built from the visitor\'s network and goal, across NetComm, Zhone and Tellabs.'],
+    Map: ['Network Playground', 'Try campaigns, funnels, agents and a simulated network built from the group\'s products.'],
+    Tech: ['Field assistant', 'A technician\'s screenshots and spoken notes, turned into a report with the assistant\'s questions.']
+  };
+  function pageKey() { const m = location.pathname.match(/([A-Za-z]+)\.dc\.html$/); return m ? m[1] : 'Main'; }
+
+  const libs = {};
+  function loadScript(src) {
+    if (!libs[src]) libs[src] = new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+    return libs[src];
+  }
+  function loadPdfLibs() { return Promise.all([loadScript('assets/vendor/html2canvas.min.js'), loadScript('assets/vendor/jspdf.umd.min.js')]); }
+  window.ncLoadPdfLibs = loadPdfLibs;
+
+  function stamp() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return { text: d.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }), file: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) };
+  }
+
+  // html2canvas fails on gradients drawn on boxes with no width or height; drop those in the copy it renders.
+  function safeClone(doc) {
+    const win = doc.defaultView;
+    const st = doc.createElement('style');
+    st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}';
+    doc.head.appendChild(st);
+    doc.documentElement.className = document.documentElement.className.replace('nc-shooting', '');
+    // The copy rewrites style attributes (adds spaces), which breaks the phone layout's selectors: put the originals back.
+    const liveRoot = document.getElementById('dc-root'), copyRoot = doc.getElementById('dc-root');
+    if (liveRoot && copyRoot) {
+      const a = liveRoot.querySelectorAll('*'), b = copyRoot.querySelectorAll('*');
+      if (a.length === b.length) for (let i = 0; i < a.length; i++) { const v = a[i].getAttribute('style'); if (v != null) b[i].setAttribute('style', v); }
+    }
+    doc.querySelectorAll('*').forEach((n) => {
+      const cs = win.getComputedStyle(n);
+      if (cs.backgroundImage && cs.backgroundImage.indexOf('gradient') >= 0) {
+        const r = n.getBoundingClientRect();
+        if (!(r.width >= 1 && r.height >= 1)) n.style.backgroundImage = 'none';
+      }
+    });
+  }
+  window.ncSafeClone = safeClone;
+
+  async function captureEl(el) {
+    const zoomed = root && root.style.zoom;
+    if (zoomed) root.style.zoom = '';
+    try {
+      const w = Math.max(el.scrollWidth, el.offsetWidth);
+      return await window.html2canvas(el, { backgroundColor: '#06142B', scale: Math.min(2, window.devicePixelRatio || 1) , useCORS: true, logging: false, onclone: safeClone, windowWidth: Math.max(w, document.documentElement.clientWidth) });
+    } finally { if (zoomed) fit(); }
+  }
+
+  // Adds an image to the PDF, fitted to the page width and split over pages if tall.
+  function addImagePaged(pdf, canvas, top) {
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 36;
+    let w = pw - 2 * m, scale = w / canvas.width;
+    const fitScale = (ph - m - top) / canvas.height;
+    if (canvas.width > canvas.height && fitScale < scale) { scale = fitScale; w = canvas.width * scale; }
+    let y = top, srcY = 0;
+    while (srcY < canvas.height) {
+      const room = ph - m - y;
+      const slice = Math.min(canvas.height - srcY, Math.floor(room / scale));
+      if (slice < 40 && slice < canvas.height - srcY && y > m) { pdf.addPage(); y = m; continue; }
+      const c = document.createElement('canvas'); c.width = canvas.width; c.height = slice;
+      c.getContext('2d').drawImage(canvas, 0, srcY, canvas.width, slice, 0, 0, canvas.width, slice);
+      pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', m, y, w, slice * scale);
+      srcY += slice;
+      if (srcY < canvas.height) { pdf.addPage(); y = m; }
+    }
+  }
+  window.ncAddImagePaged = addImagePaged;
+
+  function pdfHeader(pdf, title, lines) {
+    const m = 36, pw = pdf.internal.pageSize.getWidth();
+    pdf.setFillColor(6, 20, 43); pdf.rect(0, 0, pw, 54, 'F');
+    pdf.setTextColor(255, 255, 255); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(15);
+    pdf.text('NetComm', m, 33); pdf.setTextColor(25, 195, 230); pdf.text('AI', m + pdf.getTextWidth('NetComm'), 33);
+    pdf.setTextColor(201, 214, 234); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9);
+    pdf.text('Concept demo · sample data', pw - m, 33, { align: 'right' });
+    let y = 80;
+    pdf.setTextColor(6, 20, 43); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(14); pdf.text(title, m, y); y += 18;
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10); pdf.setTextColor(60, 72, 90);
+    for (const l of lines) { const wrapped = pdf.splitTextToSize(l, pw - 2 * m); pdf.text(wrapped, m, y); y += wrapped.length * 13 + 3; }
+    return y + 6;
+  }
+  window.ncPdfHeader = pdfHeader;
+
+  async function shotToPdf(note) {
+    await loadPdfLibs();
+    const key = pageKey(), info = PAGE_INFO[key] || [document.title, ''], st = stamp();
+    const target = (root && root.firstElementChild) || document.querySelector('[data-shot-root]') || document.body;
+    document.documentElement.classList.add('nc-shooting');
+    let canvas;
+    try { canvas = await captureEl(target); } finally { document.documentElement.classList.remove('nc-shooting'); }
+    const land = canvas.width > canvas.height;
+    const pdf = new window.jspdf.jsPDF({ orientation: land ? 'landscape' : 'portrait', unit: 'pt', format: 'letter' });
+    const lines = ['Screen: ' + info[0] + '   ·   Captured: ' + st.text, 'Page: ' + location.href, 'Summary: ' + info[1]];
+    if (note) lines.push('Note: ' + note);
+    const y = pdfHeader(pdf, 'Screenshot: ' + info[0], lines);
+    addImagePaged(pdf, canvas, y);
+    pdf.save('NetCommAI ' + info[0] + ' ' + st.file + '.pdf');
+  }
+
+  function listen(btn, field) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { btn.title = 'Voice notes need Chrome, Edge or Safari'; btn.disabled = true; btn.style.opacity = '0.4'; return; }
+    btn.addEventListener('click', () => {
+      if (btn._rec) { btn._rec.stop(); return; }
+      const r = new SR(); r.lang = navigator.language || 'en-CA'; r.interimResults = true; r.continuous = false;
+      const base = field.value ? field.value.trim() + ' ' : '';
+      r.onresult = (e) => { let t = ''; for (const res of e.results) t += res[0].transcript; field.value = base + t; };
+      r.onend = () => { btn._rec = null; btn.classList.remove('on'); btn.textContent = '🎙 Speak'; };
+      btn._rec = r; btn.classList.add('on'); btn.textContent = '■ Stop'; r.start();
+    });
+  }
+  window.ncListen = listen;
+
+  function shotTool() {
+    if (document.querySelector('.nc-shot')) return;
+    const css = document.createElement('style');
+    css.textContent = [
+      '.nc-shot{position:fixed;right:16px;bottom:52px;z-index:10000;font:600 13px/1 Inter,Arial,sans-serif}',
+      '.nc-shot-btn{display:flex;align-items:center;gap:8px;background:#19C3E6;color:#06142B;border:none;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.35);font:inherit}',
+      '.nc-shot-panel{position:absolute;right:0;bottom:48px;width:300px;max-width:calc(100vw - 32px);background:#0B2148;color:#E2EAF6;border:1px solid rgba(79,216,245,0.5);border-radius:16px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,0.5);font-weight:400;line-height:1.4;display:none}',
+      '.nc-shot.open .nc-shot-panel{display:block}',
+      '.nc-shot-panel b{display:block;font-size:14px;margin-bottom:4px;color:#fff}',
+      '.nc-shot-panel textarea{width:100%;box-sizing:border-box;min-height:64px;margin:8px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.25);background:#06142B;color:#fff;padding:8px;font:13px/1.4 Inter,Arial,sans-serif;resize:vertical}',
+      '.nc-shot-row{display:flex;gap:8px;justify-content:flex-end}',
+      '.nc-shot-row button{border-radius:999px;padding:8px 12px;font:600 12.5px Inter,Arial,sans-serif;cursor:pointer;border:1px solid rgba(127,227,247,0.5);background:transparent;color:#E2EAF6}',
+      '.nc-shot-row button.go{background:#19C3E6;color:#06142B;border-color:#19C3E6}',
+      '.nc-shot-row button.on{background:#2BD47D;color:#06142B}',
+      'html.nc-shooting .nc-shot,html.nc-shooting .nc-note{visibility:hidden}',
+      '@media (max-width:899px){.nc-shot{right:10px;bottom:64px}.nc-shot-btn{padding:9px 13px;font-size:12px}}'
+    ].join('\n');
+    document.head.appendChild(css);
+    const w = document.createElement('div');
+    w.className = 'nc-shot';
+    w.innerHTML = '<div class="nc-shot-panel" role="dialog" aria-label="Screenshot to PDF"><b>Screenshot to PDF</b><span style="font-size:12.5px;color:#C9D6EA">The PDF gets the screen, the date, the page and a short summary. Add a note by typing or speaking, if you like.</span><textarea placeholder="Optional note, e.g. what you want the team to look at"></textarea><div class="nc-shot-row"><button type="button" class="mic">🎙 Speak</button><button type="button" class="cancel">Cancel</button><button type="button" class="go">Make PDF</button></div></div><button type="button" class="nc-shot-btn" aria-label="Screenshot to PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Screenshot to PDF</button>';
+    document.body.appendChild(w);
+    const field = w.querySelector('textarea'), go = w.querySelector('.go');
+    w.querySelector('.nc-shot-btn').addEventListener('click', (e) => { e.stopPropagation(); w.classList.toggle('open'); });
+    w.querySelector('.nc-shot-panel').addEventListener('click', (e) => e.stopPropagation());
+    w.querySelector('.cancel').addEventListener('click', () => w.classList.remove('open'));
+    listen(w.querySelector('.mic'), field);
+    go.addEventListener('click', async () => {
+      go.disabled = true; go.textContent = 'Making…';
+      w.classList.remove('open');
+      try { await shotToPdf(field.value.trim()); field.value = ''; }
+      catch (e) { console.error(e); alert('Sorry, the PDF could not be made on this browser.'); }
+      finally { go.disabled = false; go.textContent = 'Make PDF'; }
+    });
+  }
+
+  function tools() { banner(); shotTool(); }
+
   function boot() {
     const xdc = document.querySelector('x-dc');
     const script = document.querySelector('script[data-dc-script]');
-    if (!xdc || !script) return;
+    if (!xdc || !script) { tools(); return; }
     const html = xdc.innerHTML;
     xdc.remove();
     tpl = document.createElement('template');
@@ -209,7 +374,7 @@
     if (comp.componentDidMount) comp.componentDidMount();
     fit();
     window.addEventListener('resize', fit);
-    banner();
+    tools();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
