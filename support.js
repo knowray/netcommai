@@ -108,18 +108,58 @@
     const frag = document.createDocumentFragment();
     renderChildren(tpl.content, frag, {});
     root.replaceChildren(frag);
+    if (document.documentElement.classList.contains('nc-m')) sizeBand();
+  }
+
+  function isLight(el) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let t;
+    while ((t = w.nextNode())) {
+      if (!t.nodeValue.trim()) continue;
+      const m = getComputedStyle(t.parentElement).color.match(/\d+(\.\d+)?/g);
+      if (!m) return false;
+      return (+m[0] + +m[1] + +m[2]) / 3 > 160;
+    }
+    return false;
+  }
+
+  function sizeBand() {
+    const art = root.firstElementChild;
+    if (!art) return;
+    let band = null;
+    const flow = [];
+    for (const c of Array.from(art.children)) {
+      const st = c.getAttribute('style') || '';
+      if (c.classList.contains('nc-band') || (st.indexOf('z-index:-1') >= 0 && st.indexOf('position:absolute') >= 0)) { band = c; c.classList.add('nc-band'); continue; }
+      if (getComputedStyle(c).position === 'absolute') continue;
+      flow.push(c);
+    }
+    if (!band) return;
+    if (!band.dataset.h) band.dataset.h = band.style.height;
+    if (!document.documentElement.classList.contains('nc-m')) { band.style.height = band.dataset.h; return; }
+    let bottom = 0;
+    for (const c of flow) {
+      if (!isLight(c)) break;
+      bottom = c.getBoundingClientRect().bottom - art.getBoundingClientRect().top;
+    }
+    if (bottom) band.style.height = Math.ceil(bottom + 16) + 'px';
   }
 
   function fit() {
+    const mobile = window.matchMedia('(max-width: 899px)').matches || (window.screen && window.screen.width < 900);
+    document.documentElement.classList.toggle('nc-m', mobile);
+    if (mobile) { root.style.zoom = ''; sizeBand(); return; }
     const first = root.firstElementChild;
     const w = first ? (first.offsetWidth || 1440) : 1440;
     const z = Math.min(1, window.innerWidth / w);
     root.style.zoom = z;
+    sizeBand();
   }
 
   function banner() {
     const b = document.createElement('div');
     b.setAttribute('role', 'note');
+    b.className = 'nc-note';
     b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(6,20,43,0.94);color:#E2EAF6;font:13px/1.4 Inter,Arial,sans-serif;padding:8px 16px;text-align:center;border-top:1px solid rgba(79,216,245,0.4)';
     b.innerHTML = 'Concept demo by Raymond Letourneau · illustrative only, with sample data · not affiliated with or endorsed by NetComm, Zhone or Tellabs · <a href="Main.dc.html" style="color:#7FE3F7">Home</a>';
     document.body.appendChild(b);
@@ -155,6 +195,11 @@
       const spec = JSON.parse(script.getAttribute('data-props') || '{}');
       for (const k in spec) if (k[0] !== '$' && spec[k] && 'default' in spec[k]) props[k] = spec[k].default;
     } catch (e) { /* ignore */ }
+    const mcss = document.createElement('link');
+    mcss.rel = 'stylesheet';
+    mcss.href = 'mobile.css';
+    mcss.onload = function () { if (root) fit(); };
+    document.head.appendChild(mcss);
     root = document.createElement('div');
     root.id = 'dc-root';
     root.style.cssText = 'margin:0 auto;width:max-content';

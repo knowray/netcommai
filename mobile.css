@@ -1,0 +1,117 @@
+/* NetCommAI concept demo: phone layout (applied when html has .nc-m, set by support.js under 900px).
+   Desktop screens are fixed 1440px artboards; this reflows them into one column. */
+
+html.nc-m, html.nc-m body { overflow-x: hidden; max-width: 100vw; background: #06142B; -webkit-text-size-adjust: 100%; }
+html.nc-m #dc-root { width: 100% !important; zoom: 1 !important; }
+html.nc-m #dc-root * { min-width: 0 !important; max-width: 100%; box-sizing: border-box; }
+
+/* The artboard itself */
+html.nc-m #dc-root > * {
+  width: 100% !important; height: auto !important; min-height: 100vh;
+  padding: 0 0 64px !important; gap: 14px !important; overflow: visible !important;
+}
+html.nc-m #dc-root > * > *:not([style*="position:absolute"]):not(.nc-band) { margin-left: 14px !important; margin-right: 14px !important; width: auto !important; max-width: calc(100% - 28px) !important; }
+html.nc-m #dc-root > * > [style*="background:#06142B"]:not([style*="position:absolute"]):not([style*="border-radius"]) { margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; padding: 14px !important; }
+
+/* Generic reflow */
+html.nc-m #dc-root [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+html.nc-m #dc-root [style*="grid-column"] { grid-column: auto !important; }
+html.nc-m #dc-root [style*="grid-row"] { grid-row: auto !important; }
+html.nc-m #dc-root [style*="display:flex"] { flex-wrap: wrap !important; }
+html.nc-m #dc-root [style*="white-space:nowrap"] { white-space: normal !important; }
+html.nc-m #dc-root [style*="height:"]:not(svg):not(img):not(button):not(span):not([style*="z-index:-1"]):not(.nc-band) { height: auto !important; }
+html.nc-m #dc-root [style*="margin:30px 250px"] { margin: 8px 14px 0 !important; }
+html.nc-m #dc-root img { max-width: 100%; }
+/* small chips with a fixed tiny grid (e.g. compliance flags) can stay in a row */
+html.nc-m #dc-root [style*="repeat(3,minmax(0,1fr));gap:6px"],
+html.nc-m #dc-root [style*="repeat(3,minmax(0,1fr));gap:8px;width:100%"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+/* Big headings */
+html.nc-m #dc-root h1, html.nc-m #dc-root [style*="font-size:3"], html.nc-m #dc-root [style*="font-size:4"] { font-size: clamp(22px, 7vw, 30px) !important; line-height: 1.2 !important; }
+
+/* Dark band behind header on light screens: support.js sizes it on phones */
+html.nc-m #dc-root .nc-band { width: 100% !important; }
+
+/* ---------- Shared header ---------- */
+html.nc-m #dc-root [style*="grid-template-columns:190px"] {
+  display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+  gap: 10px !important; padding: 14px 120px 0 0 !important; margin-top: 0 !important;
+}
+html.nc-m #dc-root [style*="grid-template-columns:190px"] > * { width: 100%; align-items: flex-start !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] [style*="gap:28px"] { gap: 6px !important; justify-content: flex-start !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] [style*="width:250px"] { width: auto !important; align-items: flex-start !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] { font-size: 14px !important; padding: 3px 12px 3px 4px !important; gap: 6px !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] img,
+html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] > span { width: 20px !important; height: 20px !important; }
+/* product-line captions under each brand: too much for a phone */
+html.nc-m #dc-root [style*="position:absolute;top:48px;width:250px"] { display: none !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] nav { opacity: 1 !important; flex-wrap: wrap !important; gap: 6px !important; justify-content: flex-start !important; font-size: 13px !important; margin-top: 2px !important; white-space: nowrap !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] nav a { padding: 4px 10px !important; white-space: nowrap !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] [style*="font-size:26px"] { font-size: 22px !important; padding-top: 0 !important; }
+
+/* Ask-anything circle: keep it top right, smaller */
+html.nc-m #dc-root > * > [style*="position:absolute;top:"][style*="right:56px"] {
+  top: 10px !important; right: 8px !important; width: 116px !important; gap: 4px !important;
+  transform: scale(0.78); transform-origin: top right;
+}
+html.nc-m #dc-root > * > [style*="right:56px"] > a { display: none !important; }
+
+/* Desktop-only corner label */
+html.nc-m #dc-root [style*="right:14px;bottom:8px"] { display: none !important; }
+
+/* ---------- Home screen (Main) ---------- */
+html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] {
+  position: relative !important; left: auto !important; top: auto !important;
+  width: auto !important; height: auto !important; display: flex !important; flex-direction: column !important; gap: 14px !important;
+  margin: 0 14px !important;
+}
+html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] > svg { display: none !important; }
+html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] > * {
+  position: relative !important; left: auto !important; top: auto !important; width: 100% !important;
+}
+html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] > [style*="height:354px"] {
+  height: auto !important; padding: 16px !important; gap: 8px !important;
+  border: 1px solid rgba(25,195,230,0.35); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(18,48,95,0.55), rgba(8,27,58,0.9));
+}
+html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] > [style*="height:354px"] a[style*="margin-top:auto"] { margin-top: 8px !important; }
+/* order: overview, circle, tonight, next steps, then the four panels */
+html.nc-m #dc-root [style*="left:467px;top:16px"] { order: 1; }
+html.nc-m #dc-root [style*="left:472px;top:163px"] { order: 2; }
+html.nc-m #dc-root [style*="left:477px;top:570px"] { order: 3; }
+html.nc-m #dc-root [style*="left:422px;top:660px"] { order: 4; }
+html.nc-m #dc-root [style*="left:0px;top:0px;width:452px"] { order: 5; }
+html.nc-m #dc-root [style*="left:892px;top:0px"] { order: 6; }
+html.nc-m #dc-root [style*="left:0px;top:372px"] { order: 7; }
+html.nc-m #dc-root [style*="left:892px;top:372px"] { order: 8; }
+html.nc-m #dc-root [style*="left:467px;top:16px"] a[style*="width:360px"] { width: 100% !important; }
+html.nc-m #dc-root [style*="left:477px;top:570px"] span { white-space: normal !important; }
+html.nc-m #dc-root [style*="left:472px;top:163px"] {
+  height: auto !important; border-radius: 40px !important; padding: 20px 16px !important; gap: 12px !important; justify-content: center !important;
+}
+html.nc-m #dc-root [style*="left:472px;top:163px"] [style*="height:72px"] { height: 56px !important; flex-wrap: nowrap !important; justify-content: center !important; }
+html.nc-m #dc-root [style*="left:472px;top:163px"] label { flex-wrap: nowrap !important; }
+html.nc-m #dc-root [style*="left:477px;top:570px"] span { white-space: normal !important; }
+html.nc-m #dc-root [style*="left:422px;top:660px"] { padding: 10px 0 !important; border-radius: 16px !important; gap: 8px !important; }
+
+/* ---------- Network Playground (Map) ---------- */
+html.nc-m #dc-root section[style*="width:1344px;height:594px"] {
+  width: auto !important; height: auto !important; display: flex !important; flex-direction: column !important; gap: 12px !important;
+}
+html.nc-m #dc-root section[style*="width:1344px;height:594px"] > svg { display: none !important; }
+html.nc-m #dc-root section[style*="width:1344px;height:594px"] [style*="position:absolute"] {
+  position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
+}
+html.nc-m #dc-root section[style*="width:1344px;height:594px"] > * { width: 100% !important; margin: 0 !important; }
+html.nc-m #dc-root section[style*="width:1344px;height:594px"] > [style*="height:186px"] {
+  order: 5; height: auto !important; padding: 14px 16px !important;
+  border: 1px solid rgba(25,195,230,0.35); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(18,48,95,0.55), rgba(8,27,58,0.9));
+}
+html.nc-m #dc-root [style*="left:511px;top:10px"] { order: 1; }
+html.nc-m #dc-root [style*="left:487px;top:112px"] { order: 2; height: auto !important; border-radius: 40px !important; padding: 20px 16px !important; gap: 10px !important; }
+html.nc-m #dc-root [style*="left:511px;top:498px"] { order: 3; }
+html.nc-m #dc-root [style*="position:absolute;top:48px;width:340px"] { display: none !important; }
+
+/* Footer note */
+html.nc-m .nc-note { font-size: 10.5px !important; line-height: 1.35 !important; padding: 6px 10px !important; }
