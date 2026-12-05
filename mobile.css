@@ -118,3 +118,6 @@ html.nc-m .nc-note { font-size: 10.5px !important; line-height: 1.35 !important;
 
 /* Brand panel (opens when a company is tapped): full width on phones */
 html.nc-m #dc-root [style*="top:112px;z-index:7"] { left: 14px !important; right: 14px !important; width: auto !important; }
+
+/* Home compliance flags: two by two on phones */
+html.nc-m #dc-root [style*="repeat(4,minmax(0,1fr));gap:6px"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
