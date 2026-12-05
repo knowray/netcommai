@@ -15,6 +15,7 @@
   window.DCLogic = DCLogic;
 
   let comp = null, tpl = null, root = null, pending = false, vals = {};
+  Object.defineProperty(window, 'ncComp', { get: () => comp });
 
   function schedule() {
     if (pending) return;
@@ -330,7 +331,55 @@
     });
   }
 
-  function tools() { banner(); shotTool(); }
+  /* ---------- Close pop-ups by tapping outside them, or with Escape ---------- */
+  const POPUP_KEYS = { brand: null, banner: false, pmenu: false };
+  function popupOpen() {
+    if (!comp || !comp.state) return false;
+    return Object.keys(POPUP_KEYS).some((k) => comp.state[k]);
+  }
+  function closePopups() {
+    const shot = document.querySelector('.nc-shot.open');
+    if (shot) shot.classList.remove('open');
+    if (popupOpen()) {
+      const patch = {};
+      for (const k of Object.keys(POPUP_KEYS)) if (k in comp.state) patch[k] = POPUP_KEYS[k];
+      comp.setState(patch);
+    }
+  }
+  // A pop-up here is a floating panel: absolutely placed, raised, with a shadow (brand panel, Prompts menu, product captions).
+  function insidePopup(el) {
+    for (let n = el, i = 0; n && n !== document.body && i < 14; n = n.parentElement, i++) {
+      if (n.classList && (n.classList.contains('nc-shot'))) return true;
+      if (n.id === 'dc-root') return false;
+      const cs = getComputedStyle(n);
+      if (cs.position === 'absolute' && (cs.boxShadow !== 'none' || (parseInt(cs.zIndex, 10) || 0) >= 7)) return true;
+    }
+    return false;
+  }
+  function interactive(el) {
+    if (el.closest('a,button,input,textarea,select,label,[role="button"]')) return true;
+    for (let n = el, i = 0; n && n !== document.body && i < 5; n = n.parentElement, i++) if (getComputedStyle(n).cursor === 'pointer') return true;
+    return false;
+  }
+  function outsideClose() {
+    document.addEventListener('pointerdown', (e) => {
+      const shot = document.querySelector('.nc-shot.open');
+      if (!popupOpen() && !shot) return;
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      if (insidePopup(t)) {
+        // A tap on a pop-up's own text must not close it.
+        if (comp) { comp.skipClose = true; setTimeout(() => { comp.skipClose = false; }, 700); }
+        return;
+      }
+      if (interactive(t)) { if (shot && !t.closest('.nc-shot')) shot.classList.remove('open'); return; }
+      closePopups();
+      if (comp) { comp.skipClose = true; setTimeout(() => { comp.skipClose = false; }, 700); }
+    }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopups(); });
+  }
+
+  function tools() { banner(); shotTool(); if (!window.__ncOutside) { window.__ncOutside = true; outsideClose(); } }
 
   function boot() {
     const xdc = document.querySelector('x-dc');
