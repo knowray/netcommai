@@ -220,7 +220,7 @@ class Component extends DCLogic {
     const k = this.state.sol;
     const ov = !(k >= 0);
     const S = SOL[ov ? 0 : k];
-    const names = { CA: 'Canada', US: 'USA', AU: 'Australia', EU: 'European Union' };
+    const names = { CA: 'Canada', US: 'USA', AU: 'Australia', EU: 'European Union', VN: 'Vietnam' };
     const cur = this.state.country || (ov ? 'US' : ['CA', 'AU', 'US', 'US'][k]);
     return {
       ...this.panelVals(S.tech.split(' \u00b7 ')), micOn: !!this.state.micOn, micOff: !this.state.micOn, micBg: this.state.micOn ? '#2BD47D' : 'rgba(255,107,107,0.15)', toggleMic: () => { this.skipClose = true; this.setState({ micOn: !this.state.micOn }); },
