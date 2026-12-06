@@ -142,7 +142,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { brand: null, banner: true, micOn: true, focus: null, ctry: null, spkOff: true }; this._init = { ...this.state }; }
-  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 4000); }
+  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
