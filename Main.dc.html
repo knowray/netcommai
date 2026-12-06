@@ -165,7 +165,7 @@ class Component extends DCLogic {
     }));
     return {
       resetView: () => this.resetView(),
-      ...Object.fromEntries(['AU', 'CA', 'US', 'EU', 'VN'].flatMap((c) => [['fl' + c, this.state.ctry === c ? 'rgba(25,195,230,0.16)' : 'transparent'], ['fb' + c, this.state.ctry === c ? 'rgba(79,216,245,0.6)' : 'rgba(255,255,255,0.12)'], ['vs' + c, this.state.ctry === c ? 'visible' : 'hidden'], ['pick' + c, () => { this.skipClose = true; this.setState({ ctry: c }); }]])),
+      ...Object.fromEntries(['AU', 'CA', 'US', 'EU', 'VN'].flatMap((c) => [['fl' + c, this.state.ctry === c ? 'rgba(25,195,230,0.16)' : 'transparent'], ['fb' + c, this.state.ctry === c ? 'rgba(79,216,245,0.6)' : 'rgba(255,255,255,0.12)'], ['vs' + c, 'visible'], ['pick' + c, () => { this.skipClose = true; this.setState({ ctry: c }); }]])),
       brands,
       banner: this.state.banner,
       navOpacity: this.state.banner ? 0 : 1,
