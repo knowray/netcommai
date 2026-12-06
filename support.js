@@ -164,8 +164,10 @@
     b.className = 'nc-note';
     b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(6,20,43,0.94);color:#E2EAF6;font:13px/1.4 Inter,Arial,sans-serif;padding:8px 16px;text-align:center;border-top:1px solid rgba(79,216,245,0.4)';
     b.innerHTML = 'Concept demo by Raymond Letourneau · illustrative only, with sample data · not affiliated with or endorsed by NetComm, Zhone or Tellabs · <a href="Main.dc.html" style="color:#7FE3F7">Home</a> · <a href="Tech.dc.html" style="color:#7FE3F7">Field assistant</a>';
+    const narrow = window.matchMedia('(max-width: 767px)').matches;
+    if (narrow) b.style.position = 'static';
     document.body.appendChild(b);
-    document.body.style.paddingBottom = '40px';
+    if (!narrow) document.body.style.paddingBottom = '40px';
     document.documentElement.style.background = '#06142B';
   }
 
@@ -300,6 +302,7 @@
     const css = document.createElement('style');
     css.textContent = [
       '.nc-shot{position:fixed;right:16px;bottom:52px;z-index:10000;font:600 13px/1 Inter,Arial,sans-serif}',
+      '@media (max-width:767px){.nc-shot{bottom:12px;right:12px}.nc-shot-btn{padding:8px 12px}}',
       '.nc-shot-btn{display:flex;align-items:center;gap:8px;background:#19C3E6;color:#06142B;border:none;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.35);font:inherit}',
       '.nc-shot-panel{position:absolute;right:0;bottom:48px;width:300px;max-width:calc(100vw - 32px);background:#0B2148;color:#E2EAF6;border:1px solid rgba(79,216,245,0.5);border-radius:16px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,0.5);font-weight:400;line-height:1.4;display:none}',
       '.nc-shot.open .nc-shot-panel{display:block}',

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -50,7 +51,7 @@ a{color:#0A6E8F}a:hover{color:#06142B}
       <div style="display:flex;gap:28px">
         <sc-for list="{{brands}}" as="b" hint-placeholder-count="3">
           <div style="position:relative;display:flex;flex-direction:column;align-items:center;width:250px">
-            <button onClick="{{b.pick}}" style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;color:{{b.fg}};background:{{b.bg}};border:1.5px solid #2F5A94;border-radius:999px;padding:6px 22px 6px 8px;cursor:pointer;display:flex;align-items:center;gap:10px"><sc-if value="{{b.hasLogo}}" hint-placeholder-val="{{ true }}"><img src="{{b.logo}}" alt="" style="width:28px;height:28px;object-fit:contain"></sc-if><sc-if value="{{b.noLogo}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:28px;height:28px;border-radius:6px;border:1.5px dashed currentColor;display:inline-flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:6px;font-weight:600;opacity:0.8">LOGO</span></sc-if>{{b.name}}</button>
+            <button onClick="{{b.pick}}" style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;color:{{b.fg}};background:{{b.bg}};border:1.5px solid #2F5A94;border-radius:999px;padding:7px 18px;cursor:pointer;display:flex;align-items:center;gap:10px"><sc-if value="{{b.hasLogo}}" hint-placeholder-val="{{ true }}"><img src="{{b.wm}}" alt="{{b.name}}" style="height:26px;width:auto;max-width:150px;object-fit:contain"></sc-if><sc-if value="{{b.noLogo}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:28px;height:28px;border-radius:6px;border:1.5px dashed currentColor;display:inline-flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:6px;font-weight:600;opacity:0.8">LOGO</span></sc-if></button>
             <sc-if value="{{banner}}" hint-placeholder-val="{{ true }}">
               <div style="position:absolute;top:48px;width:250px;background:#06142B;padding:3px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center">
                 <span style="font-size:12px;line-height:1.3;color:#FFFFFF;font-weight:500">{{b.cats}}</span>
@@ -189,7 +190,7 @@ class Component extends DCLogic {
     };
   }
   constructor(props) { super(props); this.state = { spkOff: true, brand: null, banner: true, view: 'cust', want: ['Call', 'Datasheets'], conn: null, ah: false }; this._init = { ...this.state }; }
-  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 4000); }
+  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }
   topbarVals() {
@@ -202,7 +203,7 @@ class Component extends DCLogic {
     const cur = this.state.brand;
     return {
       micOn: !!this.state.micOn, micOff: !this.state.micOn, micBg: this.state.micOn ? '#2BD47D' : 'rgba(255,107,107,0.15)', toggleMic: () => { this.skipClose = true; this.setState({ micOn: !this.state.micOn }); },
-      brands: ['NetComm', 'Zhone', 'Tellabs'].map((name) => ({ name, logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, ...BL[name], fg: cur === name ? '#06142B' : '#FFFFFF', bg: cur === name ? '#19C3E6' : '#0B2148', mchips: this.chipList(BL[name].models), tchips: this.chipList(BL[name].tech), pick: () => { this.skipClose = true; this.armBanner(); this.setState({ brand: cur === name ? null : name, banner: true }); } })),
+      brands: ['NetComm', 'Zhone', 'Tellabs'].map((name) => ({ name, wm: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[name], logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, ...BL[name], fg: cur === name ? '#06142B' : '#FFFFFF', bg: cur === name ? '#19C3E6' : '#0B2148', mchips: this.chipList(BL[name].models), tchips: this.chipList(BL[name].tech), pick: () => { this.skipClose = true; this.armBanner(); this.setState({ brand: cur === name ? null : name, banner: true }); } })),
       banner: this.state.banner,
       tbZ: this.state.brand ? 8 : 4,
       navOpacity: this.state.banner ? 0 : 1,
