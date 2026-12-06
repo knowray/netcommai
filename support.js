@@ -508,7 +508,9 @@
   paintTog();
 
   function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big); }
+  let gen = 0;
   function say(t, done) {
+    const my = ++gen;
     try { window.ncComp && window.ncComp.stopTour && window.ncComp.stopTour(); } catch (e) { /* no tour */ }
     const parts = t.match(/[^.!?]+[.!?]*/g) || [t];
     let finished = false;
@@ -517,7 +519,7 @@
     synth.cancel();
     let i = 0;
     const next = () => {
-      if (finished) return;
+      if (finished || my !== gen) return;
       if (i >= parts.length) { end(); setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 6000); return; }
       const line = parts[i++].trim();
       caption(line, true);
@@ -544,6 +546,9 @@
     document.body.appendChild(box);
     caption(on ? 'Voice guide is on. Tap ▶ to hear about this page.' : 'Hi, I\'m the NetCommAI voice guide. Tap ▶ or the mic to hear about this page.');
     setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 9000);
+    let arrived = false;
+    try { arrived = sessionStorage.getItem('ncVoiceNav') === '1'; sessionStorage.removeItem('ncVoiceNav'); } catch (e) { /* storage blocked */ }
+    if (arrived && on) setTimeout(() => say(INTRO[page] || INTRO.Main), 700);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
@@ -564,6 +569,7 @@
     const m = href.match(/^([A-Za-z]+)\.dc\.html/);
     if (m && GO[m[1]] && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault(); e.stopPropagation();
+      try { sessionStorage.setItem('ncVoiceNav', '1'); } catch (err) { /* storage blocked */ }
       say(GO[m[1]], () => { location.href = href; });
     }
   }, true);
