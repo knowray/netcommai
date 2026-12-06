@@ -478,8 +478,9 @@
 
   const css = document.createElement('style');
   css.textContent = [
-    '.nc-vg{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:10002;display:flex;align-items:center;gap:10px;max-width:min(680px,92vw);background:rgba(11,33,72,0.94);border:1px solid rgba(79,216,245,0.55);border-radius:999px;padding:7px 8px 7px 14px;color:#E2EAF6;font:500 13px/1.35 Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.45),0 0 18px rgba(25,195,230,0.25);backdrop-filter:blur(6px)}',
-    '.nc-vg.big{border-radius:16px}',
+    '.nc-vg{position:fixed;left:12px;bottom:6px;z-index:10002;display:flex;align-items:center;gap:8px;max-width:min(520px,70vw);background:rgba(11,33,72,0.94);border:1px solid rgba(79,216,245,0.55);border-radius:999px;padding:7px 8px 7px 14px;color:#E2EAF6;font:500 13px/1.35 Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.45),0 0 18px rgba(25,195,230,0.25);backdrop-filter:blur(6px)}',
+    '.nc-vg.big{border-radius:16px;bottom:44px}',
+    '.nc-vg.min{padding:3px 6px 3px 10px}.nc-vg.min button{padding:3px 9px}',
     '.nc-vg-bars{display:flex;align-items:center;gap:2px;height:16px;flex-shrink:0}',
     '.nc-vg-bars i{display:block;width:3px;height:4px;border-radius:2px;background:#19C3E6}',
     '.nc-vg.talk .nc-vg-bars i{animation:ncvg .9s ease-in-out infinite}',
@@ -489,7 +490,7 @@
     '.nc-vg button{flex-shrink:0;border:1px solid rgba(79,216,245,0.5);background:rgba(25,195,230,0.12);color:#FFFFFF;border-radius:999px;padding:5px 11px;font:600 12px Inter,Arial,sans-serif;cursor:pointer}',
     '.nc-vg button.nc-vg-x{border:none;background:none;color:#8FA3C2;padding:4px 6px;font-size:15px}',
     '.nc-vg.min .nc-vg-t{display:none}',
-    '@media (max-width:767px){.nc-vg{bottom:12px;left:12px;right:auto;transform:none;max-width:calc(100vw - 150px);font-size:12px}}'
+    '@media (max-width:767px){.nc-vg,.nc-vg.big{bottom:12px;left:12px;max-width:calc(100vw - 150px);font-size:12px}}'
   ].join('');
   document.head.appendChild(css);
 
@@ -498,7 +499,7 @@
   box.setAttribute('role', 'status');
   box.setAttribute('aria-live', 'polite');
   box.innerHTML = '<span class="nc-vg-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nc-vg-t"></span>' +
-    '<button type="button" class="nc-vg-play" aria-label="Hear about this page">▶ Hear this page</button>' +
+    '<button type="button" class="nc-vg-play" aria-label="Hear about this page">▶ Hear</button>' +
     '<button type="button" class="nc-vg-tog" aria-label="Voice guide on or off"></button>' +
     '<button type="button" class="nc-vg-x" aria-label="Hide the voice guide">✕</button>';
   const txt = box.querySelector('.nc-vg-t');
@@ -506,19 +507,28 @@
   function paintTog() { tog.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; }
   paintTog();
 
-  function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big || t.length > 90); }
+  function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big); }
   function say(t, done) {
-    caption(t, true);
-    if (!synth || !on) { box.classList.remove('talk'); if (done) setTimeout(done, 400); return; }
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(t);
-    if (voice) u.voice = voice;
-    u.rate = 1.02; u.pitch = 1.0;
+    try { window.ncComp && window.ncComp.stopTour && window.ncComp.stopTour(); } catch (e) { /* no tour */ }
+    const parts = t.match(/[^.!?]+[.!?]*/g) || [t];
     let finished = false;
     const end = () => { if (finished) return; finished = true; box.classList.remove('talk'); if (done) done(); };
-    u.onstart = () => box.classList.add('talk');
-    u.onend = end; u.onerror = end;
-    synth.speak(u);
+    if (!synth || !on) { caption(t, true); box.classList.remove('talk'); if (done) setTimeout(done, 400); return; }
+    synth.cancel();
+    let i = 0;
+    const next = () => {
+      if (finished) return;
+      if (i >= parts.length) { end(); setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 6000); return; }
+      const line = parts[i++].trim();
+      caption(line, true);
+      const u = new SpeechSynthesisUtterance(line);
+      if (voice) u.voice = voice;
+      u.rate = 1.02; u.pitch = 1.0;
+      u.onstart = () => box.classList.add('talk');
+      u.onend = next; u.onerror = next;
+      synth.speak(u);
+    };
+    next();
     if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
   }
   function intro() { on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main); }
