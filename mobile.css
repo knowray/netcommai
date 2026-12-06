@@ -40,8 +40,8 @@ html.nc-m #dc-root [style*="grid-template-columns:190px"] {
 html.nc-m #dc-root [style*="grid-template-columns:190px"] > * { width: 100%; align-items: flex-start !important; }
 html.nc-m #dc-root [style*="grid-template-columns:190px"] [style*="gap:28px"] { gap: 6px !important; justify-content: flex-start !important; }
 html.nc-m #dc-root [style*="grid-template-columns:190px"] [style*="width:250px"] { width: auto !important; align-items: flex-start !important; }
-html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] { font-size: 14px !important; padding: 3px 12px 3px 4px !important; gap: 6px !important; }
-html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] img,
+html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] { font-size: 14px !important; padding: 5px 12px !important; gap: 6px !important; }
+html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] img { height: 18px !important; width: auto !important; max-width: 90px !important; }
 html.nc-m #dc-root [style*="grid-template-columns:190px"] button[style*="font-size:21px"] > span { width: 20px !important; height: 20px !important; }
 /* product-line captions under each brand: too much for a phone */
 html.nc-m #dc-root [style*="position:absolute;top:48px;width:250px"] { display: none !important; }
