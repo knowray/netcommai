@@ -433,3 +433,128 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* NetCommAI voice guide: browser speech (no AI engine), captions on screen.
+   - Mic button or the ▶ button: the page greets the visitor and explains what is on it.
+   - Once the guide is on, key buttons and links get a short spoken line.
+   - Voice on/off is remembered between pages (where the browser allows). */
+(function () {
+  'use strict';
+  const synth = window.speechSynthesis;
+  const page = (location.pathname.split('/').pop() || 'index.html').replace('.dc.html', '').replace('.html', '') || 'Main';
+
+  const INTRO = {
+    Main: 'Hi, welcome to NetCommAI, the front door for NetComm, Zhone and Tellabs. How can we help you today? Are you planning a network project, looking for a solution, just browsing products, or would you like to try building a network in the Playground? Ask me anything, or tap one of the panels around me.',
+    index: 'Hi, welcome to NetCommAI, the front door for NetComm, Zhone and Tellabs. How can we help you today?',
+    Products: 'These are the products across the group. Pick NetComm, Zhone or Tellabs at the top to highlight their products, or tap any product card to see what it does. Not sure what you need? Tell me about your network and I will suggest a fit.',
+    Builder: 'Let\'s build a solution together. Tell me who the network is for and what you want it to do. I\'ll combine NetComm, Zhone and Tellabs products into one answer. Then you can download the solution sheet, or talk to a specialist.',
+    Map: 'Welcome to the Playground, where you can try before you buy. Build a network, break something on purpose and watch an AI agent find the fix, or set up a sales funnel and build your own agent. Pick a playground, or tap a prompt to get started.',
+    Services: 'These are AI services for the network you already trust us with. A help desk for your customers, network health watch, an AI front door for your broadband subscribers, and more. Tap one to see how a short trial would work.',
+    Handoff: 'Let\'s get you to the right specialist. Your question, the suggested solution and your request are already filled in, so nobody asks you to start again. Choose a call, a chat, or a time that suits you.',
+    Teams: 'This is the workspace for our teams. Technical, marketing and sales each switch on the agents they want, and everything works inside the tools they already use. Try one of the prompts at the bottom of any column.',
+    Tech: 'I\'m your field assistant. Take screenshots and talk me through what you see. I\'ll link each note to its screenshot, ask about anything missing, and build the report as we go.',
+    Prompts: 'This is the prompt library. Every prompt here has been tried by our teams. Copy one, change the details, and run it.',
+    Today: 'Here\'s the difference. On the left, the site as it is today. On the right, the same visit with NetCommAI answering, recommending and handing off at any hour.'
+  };
+  const GO = {
+    Main: 'Back to the front door.', Products: 'Opening products across the group.', Builder: 'Let\'s build your solution.',
+    Map: 'Taking you to the Playground. Enjoy!', Services: 'Here are our AI services.', Handoff: 'Connecting you with the right specialist.',
+    Teams: 'Opening the teams\' workspace.', Tech: 'Opening the field assistant.', Prompts: 'Opening the prompt library.', Today: 'Here\'s the site today, and with NetCommAI.'
+  };
+  const store = {
+    get() { try { return localStorage.getItem('ncVoice') === 'on'; } catch (e) { return false; } },
+    set(v) { try { localStorage.setItem('ncVoice', v ? 'on' : 'off'); } catch (e) { /* storage blocked */ } }
+  };
+  let on = store.get();
+  let voice = null;
+  function pickVoice() {
+    if (!synth) return;
+    const vs = synth.getVoices().filter((v) => /^en/i.test(v.lang));
+    const pref = [/Natural/i, /Google UK English Female/i, /Samantha/i, /Google US English/i, /Karen|Catherine/i, /en-GB/i];
+    for (const re of pref) { const v = vs.find((x) => re.test(x.name) || re.test(x.lang)); if (v) { voice = v; return; } }
+    voice = vs[0] || null;
+  }
+  if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+
+  const css = document.createElement('style');
+  css.textContent = [
+    '.nc-vg{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:10002;display:flex;align-items:center;gap:10px;max-width:min(680px,92vw);background:rgba(11,33,72,0.94);border:1px solid rgba(79,216,245,0.55);border-radius:999px;padding:7px 8px 7px 14px;color:#E2EAF6;font:500 13px/1.35 Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.45),0 0 18px rgba(25,195,230,0.25);backdrop-filter:blur(6px)}',
+    '.nc-vg.big{border-radius:16px}',
+    '.nc-vg-bars{display:flex;align-items:center;gap:2px;height:16px;flex-shrink:0}',
+    '.nc-vg-bars i{display:block;width:3px;height:4px;border-radius:2px;background:#19C3E6}',
+    '.nc-vg.talk .nc-vg-bars i{animation:ncvg .9s ease-in-out infinite}',
+    '.nc-vg.talk .nc-vg-bars i:nth-child(2){animation-delay:.15s}.nc-vg.talk .nc-vg-bars i:nth-child(3){animation-delay:.3s}.nc-vg.talk .nc-vg-bars i:nth-child(4){animation-delay:.45s}',
+    '@keyframes ncvg{0%,100%{height:4px}50%{height:16px}}',
+    '.nc-vg-t{flex:1;min-width:0}',
+    '.nc-vg button{flex-shrink:0;border:1px solid rgba(79,216,245,0.5);background:rgba(25,195,230,0.12);color:#FFFFFF;border-radius:999px;padding:5px 11px;font:600 12px Inter,Arial,sans-serif;cursor:pointer}',
+    '.nc-vg button.nc-vg-x{border:none;background:none;color:#8FA3C2;padding:4px 6px;font-size:15px}',
+    '.nc-vg.min .nc-vg-t{display:none}',
+    '@media (max-width:767px){.nc-vg{bottom:12px;left:12px;right:auto;transform:none;max-width:calc(100vw - 150px);font-size:12px}}'
+  ].join('');
+  document.head.appendChild(css);
+
+  const box = document.createElement('div');
+  box.className = 'nc-vg';
+  box.setAttribute('role', 'status');
+  box.setAttribute('aria-live', 'polite');
+  box.innerHTML = '<span class="nc-vg-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nc-vg-t"></span>' +
+    '<button type="button" class="nc-vg-play" aria-label="Hear about this page">▶ Hear this page</button>' +
+    '<button type="button" class="nc-vg-tog" aria-label="Voice guide on or off"></button>' +
+    '<button type="button" class="nc-vg-x" aria-label="Hide the voice guide">✕</button>';
+  const txt = box.querySelector('.nc-vg-t');
+  const tog = box.querySelector('.nc-vg-tog');
+  function paintTog() { tog.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; }
+  paintTog();
+
+  function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big || t.length > 90); }
+  function say(t, done) {
+    caption(t, true);
+    if (!synth || !on) { box.classList.remove('talk'); if (done) setTimeout(done, 400); return; }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    if (voice) u.voice = voice;
+    u.rate = 1.02; u.pitch = 1.0;
+    let finished = false;
+    const end = () => { if (finished) return; finished = true; box.classList.remove('talk'); if (done) done(); };
+    u.onstart = () => box.classList.add('talk');
+    u.onend = end; u.onerror = end;
+    synth.speak(u);
+    if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
+  }
+  function intro() { on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main); }
+
+  box.querySelector('.nc-vg-play').addEventListener('click', (e) => { e.stopPropagation(); intro(); });
+  tog.addEventListener('click', (e) => {
+    e.stopPropagation(); on = !on; store.set(on); paintTog();
+    if (on) say('Voice guide on. I\'ll talk you through the page.'); else { if (synth) synth.cancel(); box.classList.remove('talk'); caption('Voice guide off.'); }
+  });
+  box.querySelector('.nc-vg-x').addEventListener('click', (e) => { e.stopPropagation(); if (synth) synth.cancel(); box.remove(); });
+
+  function mount() {
+    document.body.appendChild(box);
+    caption(on ? 'Voice guide is on. Tap ▶ to hear about this page.' : 'Hi, I\'m the NetCommAI voice guide. Tap ▶ or the mic to hear about this page.');
+    setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 9000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+
+  // Clicks anywhere on the page (capture, so page handlers can't hide them from us).
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest && e.target.closest('a,button,[role=button]');
+    if (!el || box.contains(el)) return;
+    const label = (el.getAttribute('aria-label') || '').toLowerCase();
+    if (label === 'microphone on or off') { intro(); return; }
+    if (label === 'voice mode on or off') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.'); else { if (synth) synth.cancel(); caption('Voice guide off.'); } return; }
+    if (!on) return;
+    if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF. It will hold this screen, today\'s date and any notes you add.'); return; }
+    if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
+    const brand = el.querySelector && el.querySelector('img[alt="NetComm"],img[alt="Zhone"],img[alt="Tellabs"]');
+    if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.'); return; }
+    if (/^(ubf|bead|bcp)/i.test((el.textContent || '').trim())) { say('Here is the broadband funding your customers can tap in ' + ({ u: 'Canada', b: /bcp/i.test(el.textContent) ? 'Australia' : 'the United States' })[(el.textContent.trim()[0] || '').toLowerCase()] + '.'); return; }
+    const href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
+    const m = href.match(/^([A-Za-z]+)\.dc\.html/);
+    if (m && GO[m[1]] && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault(); e.stopPropagation();
+      say(GO[m[1]], () => { location.href = href; });
+    }
+  }, true);
+})();
