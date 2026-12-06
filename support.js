@@ -444,15 +444,15 @@
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.dc.html', '').replace('.html', '') || 'Main';
 
   const INTRO = {
-    Main: 'Hi, welcome to NetCommAI, the front door for NetComm, Zhone and Tellabs. How can we help you today? Are you planning a network project, looking for a solution, just browsing products, or would you like to try building a network in the Playground? Ask me anything, or tap one of the panels around me.',
+    Main: 'Hi there. One question, three companies, one answer. What are you looking for today? Products, a full solution, or a place to try things out?',
     index: 'Hi, welcome to NetCommAI, the front door for NetComm, Zhone and Tellabs. How can we help you today?',
-    Products: 'These are the products across the group. Pick NetComm, Zhone or Tellabs at the top to highlight their products, or tap any product card to see what it does. Not sure what you need? Tell me about your network and I will suggest a fit.',
-    Builder: 'Let\'s build a solution together. Tell me who the network is for and what you want it to do. I\'ll combine NetComm, Zhone and Tellabs products into one answer. Then you can download the solution sheet, or talk to a specialist.',
+    Products: 'Fixed wireless, Wi-Fi 7, fibre, Optical LAN and orchestration, all here. Click a product to see it, or ask me which one fits your project.',
+    Builder: 'Most projects need more than one product. Tell me your goal and I\'ll show you how the pieces fit together.',
     Map: 'Welcome to the Playground, where you can try before you buy. Build a network, break something on purpose and watch an AI agent find the fix, or set up a sales funnel and build your own agent. Pick a playground, or tap a prompt to get started.',
-    Services: 'These are AI services for the network you already trust us with. A help desk for your customers, network health watch, an AI front door for your broadband subscribers, and more. Tap one to see how a short trial would work.',
-    Handoff: 'Let\'s get you to the right specialist. Your question, the suggested solution and your request are already filled in, so nobody asks you to start again. Choose a call, a chat, or a time that suits you.',
-    Teams: 'This is the workspace for our teams. Technical, marketing and sales each switch on the agents they want, and everything works inside the tools they already use. Try one of the prompts at the bottom of any column.',
-    Tech: 'I\'m your field assistant. Take screenshots and talk me through what you see. I\'ll link each note to its screenshot, ask about anything missing, and build the report as we go.',
+    Services: 'Every business should be using some AI. Most don\'t know where to start. Here\'s where: services built on the network we already support.',
+    Handoff: 'No cold start. Everything you\'ve told me goes straight to the right person. Pick how you\'d like to talk.',
+    Teams: 'Welcome to the team side. Here\'s what customers asked this week, and the agents ready to help you act on it.',
+    Tech: 'Hands busy? Just talk. Snap a screenshot, tell me what you see, and I\'ll write the job report for you.',
     Prompts: 'This is the prompt library. Every prompt here has been tried by our teams. Copy one, change the details, and run it.',
     Today: 'Here\'s the difference. On the left, the site as it is today. On the right, the same visit with NetCommAI answering, recommending and handing off at any hour.'
   };
@@ -560,7 +560,7 @@
     if (label === 'microphone on or off') { intro(); return; }
     if (label === 'voice mode on or off') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.'); else { if (synth) synth.cancel(); caption('Voice guide off.'); } return; }
     if (!on) return;
-    if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF. It will hold this screen, today\'s date and any notes you add.'); return; }
+    if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.'); return; }
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
     const brand = el.querySelector && el.querySelector('img[alt="NetComm"],img[alt="Zhone"],img[alt="Tellabs"]');
     if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.'); return; }
