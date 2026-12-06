@@ -77,9 +77,9 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
           <span><span style="color:#8FA3C2">Tender:</span> federal campus Optical LAN, USA · draft ready to review</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <a href="Map.dc.html" style="font-size:12px;font-weight:600;color:#7FE3F7;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:3px 10px">Market research</a>
-          <a href="Map.dc.html" style="font-size:12px;font-weight:600;color:#7FE3F7;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:3px 10px">Campaign brief</a>
-          <a href="Map.dc.html" style="font-size:12px;font-weight:600;color:#7FE3F7;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:3px 10px">Build a campaign →</a>
+          <a href="Teams.dc.html" style="font-size:12px;font-weight:600;color:#7FE3F7;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:3px 10px">Market research</a>
+          <a href="Teams.dc.html" style="font-size:12px;font-weight:600;color:#7FE3F7;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:3px 10px">Campaign brief</a>
+          <a href="Teams.dc.html" style="font-size:12px;font-weight:600;color:#7FE3F7;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:3px 10px">Build a campaign →</a>
         </div>
         <div aria-hidden="true" style="height:1px;margin:6px 0 2px;background:linear-gradient(90deg,transparent,rgba(79,216,245,0.85),transparent);box-shadow:0 0 10px rgba(25,195,230,0.7)"></div>
         <span style="font-size:13.5px;letter-spacing:1.6px;color:#C9D6EA;font-weight:600">COMPLIANCE &amp; REGULATORY</span>
@@ -157,7 +157,7 @@ class Component extends DCLogic {
     };
     const cur = this.state.brand;
     const brands = ['NetComm', 'Zhone', 'Tellabs'].map((name) => ({
-      name, wm: ({ NetComm: 'https://res.cloudinary.com/dhgiwtu6g/image/upload/v1795996535/experimental/brand_netcomm_blue_mark_1f39be624d.svg', Zhone: 'https://eikyknk75uf.exactdn.com/wp-content/themes/dzs/dist/images/logo/logo.png?strip=all', Tellabs: 'https://tellabs.com/wp-content/uploads/2020/09/tellabs-logo-white.svg' })[name], logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, 
+      name, wm: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[name], logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, 
       fg: this.state.focus === name ? '#06142B' : '#E2EAF6',
       bg: this.state.focus === name ? '#19C3E6' : '#0B2148',
       cats: lines[name].cats, models: lines[name].models, tech: lines[name].tech,
@@ -176,7 +176,7 @@ class Component extends DCLogic {
       products: [{ name: 'Fixed wireless', img: I.fwa }, { name: 'Wi-Fi 7', img: I.wifi }, { name: 'Fibre', img: I.fibre }, { name: 'Optical LAN', img: I.olan }],
       v: VIEWS[this.state.focus || 'Group'],
       isGroup: !this.state.focus, isVendor: !!this.state.focus,
-      focusChips: ['NetComm', 'Zhone', 'Tellabs'].map((name) => ({ name, wm: ({ NetComm: 'https://res.cloudinary.com/dhgiwtu6g/image/upload/v1795996535/experimental/brand_netcomm_blue_mark_1f39be624d.svg', Zhone: 'https://eikyknk75uf.exactdn.com/wp-content/themes/dzs/dist/images/logo/logo.png?strip=all', Tellabs: 'https://tellabs.com/wp-content/uploads/2020/09/tellabs-logo-white.svg' })[name], logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, fg: this.state.focus === name ? '#06142B' : '#E2EAF6', bg: this.state.focus === name ? '#19C3E6' : 'rgba(11,33,72,0.85)', pick: () => { this.skipClose = true; this.setState({ focus: this.state.focus === name ? null : name }); } })),
+      focusChips: ['NetComm', 'Zhone', 'Tellabs'].map((name) => ({ name, wm: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[name], logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, fg: this.state.focus === name ? '#06142B' : '#E2EAF6', bg: this.state.focus === name ? '#19C3E6' : 'rgba(11,33,72,0.85)', pick: () => { this.skipClose = true; this.setState({ focus: this.state.focus === name ? null : name }); } })),
       sumOpen: !!this.state.sumOpen, sumWS: this.state.sumOpen ? 'normal' : 'nowrap', sumBg: this.state.sumOpen ? '#081B3A' : 'transparent', sumBd: this.state.sumOpen ? 'rgba(79,216,245,0.55)' : 'transparent',
       toggleSum: () => { this.skipClose = true; this.setState({ sumOpen: !this.state.sumOpen }); },
       barsL: [6, 10, 16, 28, 44, 22, 58, 34, 18, 40, 14, 8].map((h, i) => ({ h, o: 0.35 + i * 0.05 })),

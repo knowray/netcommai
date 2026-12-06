@@ -15,6 +15,7 @@ a{color:#0A6E8F}
 .bar{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .logo{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:#fff;text-decoration:none}
 .logo span{color:#19C3E6}
+.brands{display:flex;gap:10px;flex-wrap:wrap}.brands a{display:flex;align-items:center;border:1.5px solid #2F5A94;border-radius:999px;padding:6px 16px}.brands img{height:22px;width:auto;display:block}
 nav{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}
 nav a{color:#C9D6EA;text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:5px 12px}
 nav a.on{color:#fff;background:rgba(255,255,255,0.12);border-color:#19C3E6;font-weight:600}
@@ -74,6 +75,7 @@ dd ul{margin:0;padding-left:18px}
 @media (max-width:899px){
   .top{padding:14px 14px 18px}
   .logo{font-size:22px}
+  .brands a{padding:4px 10px}.brands img{height:16px}
   nav{font-size:13px}nav a{padding:4px 10px}
   .hero h1{font-size:26px}
   main{grid-template-columns:minmax(0,1fr);padding:14px 14px 110px}
@@ -89,6 +91,7 @@ dd ul{margin:0;padding-left:18px}
 <header class="top">
   <div class="bar">
     <a class="logo" href="Main.dc.html">NetComm<span>AI</span></a>
+    <div class="brands"><a href="Products.dc.html"><img src="assets/logo-netcomm.svg" alt="NetComm"></a><a href="Products.dc.html"><img src="assets/logo-zhone.png" alt="Zhone"></a><a href="Products.dc.html"><img src="assets/logo-tellabs.svg" alt="Tellabs"></a></div>
     <nav aria-label="Main">
       <a href="Products.dc.html">Products</a><a href="Builder.dc.html">Solutions</a><a href="Map.dc.html">Playground</a><a href="Services.dc.html">AI services</a><a href="Handoff.dc.html">Talk to a specialist</a><a href="Teams.dc.html">For our teams</a><a class="on" href="Tech.dc.html">Field assistant</a>
     </nav>
