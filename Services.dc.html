@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -80,12 +80,13 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
     </div>
     <span></span>
   </div>
-    <span style="position:relative;z-index:6;font-size:13px;color:#C9D6EA;margin-top:12px">For customers already running NetComm</span>
+    <span style="position:relative;z-index:6;font-size:13px;color:#C9D6EA;margin-top:12px">{{audLabel}}</span>
     <div style="position:relative;z-index:6;display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
       <div style="display:flex;flex-direction:column;gap:8px;max-width:820px">
-        <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:600;line-height:1.1">AI for the network you already trust us in</h1>
-        <span style="font-size:16px;color:#C9D6EA;line-height:1.4">Every business should be using some AI. Most don't know where to start. We'll work it out with you, on the network you already trust us on.</span>
+        <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:600;line-height:1.1">{{audTitle}}</h1>
+        <span style="font-size:16px;color:#C9D6EA;line-height:1.4">{{audSub}}</span>
       </div>
+      <div role="group" aria-label="Who the services are for" style="display:flex;gap:6px;flex-shrink:0;margin-right:250px"><button onClick="{{pickCust}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{custBg}};color:{{custFg}}">For customers</button><button onClick="{{pickTeam}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{teamBg}};color:{{teamFg}}">For our teams</button></div>
     </div>
   </div>
 
@@ -112,7 +113,7 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, aud: 'cust' }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }
@@ -137,20 +138,40 @@ class Component extends DCLogic {
     };
   }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
+  audVals() {
+    const t = this.state.aud === 'team';
+    return {
+      audLabel: t ? 'For the group’s own teams · proven here first, then offered to customers' : 'For customers already running NetComm, Zhone and Tellabs',
+      audTitle: t ? 'AI working for our own teams first' : 'AI for the network you already trust us in',
+      audSub: t ? 'Every service starts inside the group, on our own sales, proposals, support and engineering work. What proves itself here becomes a service for customers.' : 'Every business should be using some AI. Most don’t know where to start. We’ll work it out with you, on the network you already trust us on.',
+      custBg: t ? 'transparent' : '#19C3E6', custFg: t ? '#FFFFFF' : '#06142B', teamBg: t ? '#19C3E6' : 'transparent', teamFg: t ? '#06142B' : '#FFFFFF',
+      pickCust: () => { this.skipClose = true; this.setState({ aud: 'cust' }); },
+      pickTeam: () => { this.skipClose = true; this.setState({ aud: 'team' }); }
+    };
+  }
   renderVals() {
+    const TEAM = [
+      { t: 'Front-door answers', d: 'Answers carriers, installers and enterprises 24/7 across the NetComm, Zhone and Tellabs sites, then hands a one-page brief to the right team.', who: 'Available now · Sales and marketing' },
+      { t: 'Tender and RFP drafter', d: 'First drafts from approved product knowledge and past winning bids; gaps flagged, pricing left to people.', who: 'Available now · Proposals' },
+      { t: 'Case summaries and early warning', d: 'A read-only summary before an engineer picks up the case, and a flag on customers whose service is slipping.', who: 'Available now · Support' },
+      { t: 'Win/loss capture', d: 'Short forms when a deal closes in Salesforce, turned into why we win, why we lose and what to build.', who: 'Available now · Sales' },
+      { t: 'Rapid response', d: 'Security or industry news to an approved position, then a blog, posts, a sales email and a video script, in hours.', who: 'Available now · Marketing' },
+      { t: 'Field lessons keeper', d: 'Fixes and install lessons kept as searchable notes as people work, so know-how stays when people move on.', who: 'Available now · Engineering' }
+    ];
     if (!this._armed) { this._armed = true; this.armBanner(); }
     return {
       resetView: () => this.resetView(),
       ...this.panelVals(['AI help desk', 'Network upgrades', 'Front door']),
       ...this.topbarVals(),
-      svc: [
+      ...this.audVals(),
+      svc: (this.state.aud === 'team' ? TEAM : [
         { t: 'AI help desk for your customers', d: 'Answers your subscribers 24/7 from your own material, and hands off to your staff.', who: 'For operators and ISPs' },
-        { t: 'Network health watch', d: 'Spots trouble on your network gear early and explains it in plain words.', who: 'Runs with Zhone orchestration' },
+        { t: 'Network health watch', d: 'Spots trouble on your network gear early and explains it in plain words.', who: 'Runs on Zhone XtremeAI' },
         { t: 'AI front door for your broadband customers', d: 'An assistant for your subscribers that knows your network: plans and coverage, outages in their area, and step-by-step help with their gateway from live device data (TR-369), handing off to support with the details attached. The same assistant helps your field and NOC teams with configs, fixes and install guides.', who: 'For operators and ISPs \u00b7 your data stays inside your network' },
         { t: 'AI for secure Optical LAN buildings', d: 'Thousands of cameras, sensors, access points and building systems on one secure fibre network. AI watches them, summarises alarms, flags tampering on alarmed fibre and tests changes on a digital twin first.', who: 'Hospitals, campuses, factories, federal sites' },
         { t: 'AI for selling network upgrades', d: 'Campaigns built from what your network already knows: homes on older Wi-Fi ready for Wi-Fi 7, areas fixed wireless can reach, businesses outgrowing their link. Upgrade offers and follow-ups drafted for your team to approve.', who: 'For operators, ISPs and integrators' },
         { t: 'Build something new', d: 'Not on the list? Tell us the problem and NetComm’s team shapes it with you.', who: 'Start with a short trial' }
-      ]
+      ])
     };
   }
 }
