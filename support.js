@@ -506,7 +506,7 @@
     '<button type="button" class="nc-vg-x" aria-label="Hide the voice guide">✕</button>';
   const txt = box.querySelector('.nc-vg-t');
   const tog = box.querySelector('.nc-vg-tog');
-  function paintTog() { tog.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; }
+  function paintTog() { tog.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; if (page !== 'Map') syncSpk(20); }
   paintTog();
 
   function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big); }
@@ -562,6 +562,8 @@
   }
   let plays = 0;
   const PLAY_LIMIT = 2;
+  function spkState() { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) return !c.state.spkOff; } catch (e) { /* none */ } return null; }
+  function syncSpk(n) { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) { if (!!c.state.spkOff === on) c.setState({ spkOff: !on }); return; } } catch (e) { /* none */ } if ((n || 0) < 20) setTimeout(() => syncSpk((n || 0) + 1), 150); }
   function micGreen() { try { const c = window.ncComp; if (c && c.state && ('micOn' in c.state)) return !!c.state.micOn; } catch (e) { /* no mic */ } return true; }
   function intro() {
     if (!micGreen()) { stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
@@ -584,6 +586,7 @@
     setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 9000);
     let arrived = false;
     try { arrived = sessionStorage.getItem('ncVoiceNav') === '1'; sessionStorage.removeItem('ncVoiceNav'); } catch (e) { /* storage blocked */ }
+    if (page !== 'Map') syncSpk(0);
     if (on) setTimeout(() => { if (!box.classList.contains('talk')) intro(); }, arrived ? 700 : 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
@@ -595,7 +598,14 @@
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
     if (label === 'microphone on or off') { setTimeout(() => intro(), 80); return; }
-    if (label === 'voice mode on or off' && page !== 'Map') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); caption('Voice guide off.'); } return; }
+    if (label === 'voice mode on or off' && page !== 'Map') {
+      // Let the page flip its own speaker icon first, then follow it: green = voice on, red = off.
+      setTimeout(() => {
+        const st = spkState(); on = st === null ? !on : st; store.set(on); paintTog();
+        if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); box.classList.remove('talk'); caption('Voice guide off.'); }
+      }, 60);
+      return;
+    }
     if (!on) return;
     if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.', null, 'go-pdf'); return; }
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
