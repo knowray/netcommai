@@ -94,6 +94,12 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
     <div role="tablist" style="display:flex;gap:28px;border-bottom:1px solid #DCE5F1;align-items:center"><button onClick="{{tab_svc}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_svc}};color:{{tc_svc}};padding:10px 2px;cursor:pointer">Services</button><button onClick="{{tab_ag}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_ag}};color:{{tc_ag}};padding:10px 2px;cursor:pointer">Agents</button><a href="Teams.dc.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#0A6E8F;text-decoration:none">What our own teams use →</a></div>
     <sc-if value="{{onSvc}}" hint-placeholder-val="{{ true }}">
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+      <section style="grid-column:3;grid-row:1;background:#06142B;border:1.5px solid #19C3E6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;color:#E2EAF6">
+        <span style="align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;color:#06142B;background:#19C3E6;border-radius:999px;padding:3px 10px">ZHONE XTREMEAI</span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:#FFFFFF">{{xTitle}}</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px"><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12.5px;font-weight:600;color:#7FE3F7">Sentinels</span><span style="font-size:11px;line-height:1.3;color:#C9D6EA">Agents on every device</span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12.5px;font-weight:600;color:#7FE3F7">EyeQ</span><span style="font-size:11px;line-height:1.3;color:#C9D6EA">Health score, forecasts</span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12.5px;font-weight:600;color:#7FE3F7">Automation</span><span style="font-size:11px;line-height:1.3;color:#C9D6EA">Provisioning, approved</span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12.5px;font-weight:600;color:#7FE3F7">Impact</span><span style="font-size:11px;line-height:1.3;color:#C9D6EA">Root cause, fewer alarms</span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12.5px;font-weight:600;color:#7FE3F7">Omni</span><span style="font-size:11px;line-height:1.3;color:#C9D6EA">Planning, BEAD, CRTC</span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12.5px;font-weight:600;color:#7FE3F7">Worx</span><span style="font-size:11px;line-height:1.3;color:#C9D6EA">NOC in the tech’s pocket</span></div></div>
+        <a href="https://zhone.com/zhone-xtremeai/" target="_blank" rel="noopener" style="margin-top:auto;align-self:flex-start;font-size:12px;font-weight:600;color:#06142B;background:#19C3E6;border-radius:999px;padding:5px 12px;text-decoration:none">See XtremeAI on zhone.com</a>
+      </section>
       <sc-for list="{{svc}}" as="s" hint-placeholder-count="6">
         <div style="background:#FFFFFF;border:1.5px solid {{s.bc}};border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;line-height:1.2;color:#06142B">{{s.t}}</span><span style="flex-shrink:0;display:{{s.hd}};font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 9px;background:#FFE7A8;color:#6B4300">HOTTEST</span></div>
@@ -101,6 +107,19 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><sc-for list="{{s.chips}}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:{{c.bg}};color:{{c.fg}}">{{c.n}}</span></sc-for></div>
         </div>
       </sc-for>
+      <section style="grid-column:1/-1;background:linear-gradient(120deg,#0A2250 0%,#06142B 70%);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;color:#E2EAF6">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#FFC857">OUR AI TEAM, ON YOUR PROJECT</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;color:#FFFFFF;line-height:1.2">{{tmTitle}}</span>
+          <span style="font-size:14px;line-height:1.5;color:#C9D6EA">{{tmText}}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><span style="font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:rgba(25,195,230,0.14);color:#7FE3F7;border:1px solid rgba(127,227,247,0.35)">Any model: commercial or open source</span><span style="font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:rgba(25,195,230,0.14);color:#7FE3F7;border:1px solid rgba(127,227,247,0.35)">In the cloud or on your own servers</span><span style="font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:rgba(25,195,230,0.14);color:#7FE3F7;border:1px solid rgba(127,227,247,0.35)">Voice agents</span><span style="font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:rgba(25,195,230,0.14);color:#7FE3F7;border:1px solid rgba(127,227,247,0.35)">Answers from your own documents</span><span style="font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:rgba(25,195,230,0.14);color:#7FE3F7;border:1px solid rgba(127,227,247,0.35)">Built with your team, owned by you</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(127,227,247,0.25);border-radius:14px;padding:16px 18px">
+          <span style="font-size:13px;font-weight:600;color:#7FE3F7">The questions everyone is asking</span>
+          <span style="font-size:13px;line-height:1.55;color:#E2EAF6">Which model? Open source or commercial? Cloud or our own servers? How do we make it answer from our own documents? How do we put a voice agent on our phone line? Our teams answer these for the group every day.</span>
+          <a href="Handoff.dc.html" style="align-self:flex-start;font-size:14px;font-weight:600;color:#06142B;background:#FFC857;border-radius:999px;padding:8px 16px;text-decoration:none">Talk with us; we’ll tell you if we can help</a>
+        </div>
+      </section>
     </div>
     </sc-if>
     <sc-if value="{{onAg}}" hint-placeholder-val="{{ false }}">
@@ -160,7 +179,7 @@ class Component extends DCLogic {
   audVals() {
     const v = this.state.aud === 'biz' ? 'biz' : 'isp', t = this.state.tab === 'ag' ? 'ag' : 'svc';
     const TX = {
-      isp: ['For operators and ISPs on NetComm, Zhone and Tellabs', 'AI for the network you already trust us in', 'Six services that answer every call, keep the network healthy and grow the business, on the network you already run.'],
+      isp: ['For operators and ISPs on NetComm, Zhone and Tellabs', 'AI for the network you already trust us in', 'Services that answer every call, keep the network healthy and grow the business, on the network you already run.'],
       biz: ['For hotels, campuses, hospitals and offices', 'AI for the building network you run', 'A voice that answers every call, a network that watches itself, and a safe first step into AI, on the Optical LAN and Wi-Fi you already have.']
     };
     const out = { audLabel: TX[v][0], audTitle: TX[v][1], audSub: TX[v][2], onSvc: t === 'svc', onAg: t === 'ag' };
@@ -176,16 +195,14 @@ class Component extends DCLogic {
       S('A network that explains and fixes itself', 'One health score for the whole network, root cause instead of alarm storms, and fixes ready to run. A person approves every change.', ['XtremeAI']),
       S('Know who will call, leave or upgrade', 'Every week, from your own network data: the homes about to complain, the ones about to leave, and the ones ready for a faster plan.', ['XtremeAI']),
       S('Win the funding, then prove it', 'Applications and BEAD, CRTC and UBF reports drafted from real network data, with coverage maps before and after.', ['XtremeAI', 'Zhone']),
-      S('A home bundle subscribers pay for', 'Managed Wi-Fi 7 plus 5G backup internet, run from one screen, so home Wi-Fi becomes a reason to stay.', ['NetComm']),
-      S('Our teams coach yours', 'Group marketing, support and field teams train yours, and ISPs share what works on one community board.', ['Group team'])
+      S('A home bundle subscribers pay for', 'Managed Wi-Fi 7 plus 5G backup internet, run from one screen, so home Wi-Fi becomes a reason to stay.', ['NetComm'])
     ];
     const BIZ = [
       S('AI voice front desk', 'Answers every call in the caller’s language: bookings, room requests, wake-up calls, appointments and directions. Hands to staff with the notes when a person is needed.', ['Tellabs', 'Group team'], true),
       S('A building network that watches itself', 'Problems found and explained in plain words before guests, patients or students notice. A person approves every change.', ['Tellabs', 'XtremeAI']),
       S('Secure without an IT department', 'When security news breaks: does it affect us, and what do we do? Patches, firmware and a record of every change.', ['Tellabs']),
       S('Ready for the busy season', 'Capacity forecasts before events and peak weeks, and a costed upgrade plan for Wi-Fi 7 and new wings.', ['XtremeAI', 'NetComm', 'Zhone']),
-      S('Private AI for your staff', 'Staff ask questions of your own manuals, policies and contracts. It runs on your own servers, so nothing leaves the building.', []),
-      S('Start with a 30-day trial', 'A readiness check, one department, short training films for staff, and a clear yes or no at the end.', ['Group team'])
+      S('Private AI for your staff', 'Staff ask questions of your own manuals, policies and contracts. It runs on your own servers, so nothing leaves the building.', [])
     ];
     const AISP = [
       ['Voice agent', 'Answers subscriber calls 24/7 and books installs and visits.'],
@@ -216,6 +233,8 @@ class Component extends DCLogic {
       ...this.audVals(),
       xTitle: bz ? 'AI for your building network' : 'AI for your network',
       agents: (bz ? ABIZ : AISP).map(([n, d]) => ({ n, d })),
+      tmTitle: bz ? 'Tell us what you need. Our team builds it with yours.' : 'Your AI project, built by the team that builds ours.',
+      tmText: bz ? 'In the building or in the business: a voice agent on your phone line, private AI for your staff, automation for the office. The same group engineers who build AI for NetComm, Zhone and Tellabs come in, build it with your people, and leave you running it. You choose the models; we advise.' : 'In your network or in your business: voice agents, private AI, automation, integration with the systems you run. The same group engineers who build AI for NetComm, Zhone and Tellabs come in, build it with your people, and leave you running it. You choose the models; we advise.',
       svc: bz ? BIZ : ISP
     };
   }
