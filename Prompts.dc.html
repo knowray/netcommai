@@ -168,8 +168,10 @@ class Component extends DCLogic {
       ...this.topbarVals(),
       filters: ['All', 'Sales', 'Marketing', 'Proposals', 'Support', 'Engineering', 'Operations', 'Compliance'].map((t) => ({ t, fg: t === f ? '#FFFFFF' : '#06142B', bg: t === f ? '#0A6E8F' : '#FFFFFF', pick: () => { this.skipClose = true; this.setState({ filter: t }); } })),
       biz: mk([
+        ['Sales', 'This deal just closed lost. Summarise the rep\u2019s form, the customer\u2019s form and the call notes: why we lost, what to change, what to build.', 'L'],
         ['Sales', 'Rank this operator\u2019s streets by experience score and customer value, and draft the upgrade pitch for the ten worst.', 'L'],
-        ['Sales', 'Brief me on this account before my call, from our approved material.', 4],
+        ['Marketing', 'A gateway vulnerability is in the news. Draft our position for approval, then the blog, a post per buyer type, a sales email and a video script.', 'L'],
+        ['Marketing', 'Read today\u2019s competitor news, Broadband Forum updates and funding rule changes. Keep only what matters and brief me in five lines.', 'L'],
         ['Marketing', 'Find customers whose Wi-Fi is slipping and draft a premium Wi-Fi 7 offer for them, for my approval.', 'L'],
         ['Marketing', 'Script a 60-second training film on this product in our house style.', 'L'],
         ['Proposals', 'List everything else this order needs: install, power, backhaul, optics, training, spares and support.', 'L'],
@@ -178,9 +180,10 @@ class Component extends DCLogic {
       techp: mk([
         ['Support', 'Which customers are likely to call this week, and what would fix it before they do?', 'L'],
         ['Support', 'Summarise this case, the likely cause and next steps, read-only.', 5],
+        ['Operations', 'Show every AI agent on this network: what it did, what it cost and what is waiting for approval.', 'L'],
         ['Engineering', 'Score every 50 m square in this area for speed and latency, weight it by users and traffic, and say: tune, add fibre or add fixed wireless.', 'L'],
         ['Engineering', 'Write up this fix as a field lesson others can search.', 4],
-        ['Operations', 'Show every AI agent on this network: what it did, what it cost and what is waiting for approval.', 'L'],
+        ['Operations', 'Sort these 300 news items with the low-cost model and send only the top ten to the strong model to write up.', 'L'],
         ['Compliance', 'Check this agent design against the Broadband Forum\u2019s AI-agent work and TR-369, and list the gaps.', 'L']
       ])
     };
