@@ -620,7 +620,7 @@
   // Clicks anywhere on the page (capture, so page handlers can't hide them from us).
   document.addEventListener('click', (e) => {
     const el = e.target.closest && e.target.closest('a,button,[role=button]');
-    if (!box.contains(e.target) && !box.classList.contains('talk')) box.classList.add('min'); // a click anywhere tucks the caption away
+    if (!box.contains(e.target)) box.classList.add('min'); // a click anywhere tucks the caption away
     if (!el && pendingIntro && !box.contains(e.target)) { intro(); return; }
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
