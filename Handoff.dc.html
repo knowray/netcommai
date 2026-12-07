@@ -102,7 +102,12 @@ a{color:#0A6E8F}a:hover{color:#06142B}
         <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">PRODUCTS</span><span style="font-size:15px;color:#06142B;line-height:1.5">Zhone Velocity · NetComm AurusPRO · NetComm NF71 · Tellabs Optical LAN</span></div>
         <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8;align-items:center"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700">WHAT YOU'D LIKE<br><span style="font-weight:500;letter-spacing:0;color:#4A5B78">Pick any</span></span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{wants}}" as="w" hint-placeholder-count="4"><button onClick="{{w.pick}}" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;border-radius:999px;padding:6px 14px;cursor:pointer;background:{{w.bg}};color:{{w.fg}};border:1.5px solid {{w.bd}}">{{w.t}}</button></sc-for></div></div>
       <textarea rows="3" aria-label="Additional comments for the specialist" placeholder="Additional comments for the specialist…" style="margin-top:14px;box-sizing:border-box;width:100%;min-height:86px;resize:none;border:1.5px solid #06142B;border-radius:16px;padding:12px 16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#06142B;background:#FFFFFF;outline:none"></textarea>
-      <span style="margin-top:auto;font-size:12.5px;color:#4A5B78">Answers come from the group's approved material. Pricing and final design come from the team.</span>
+      <sc-if value="{{hasReq}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;background:{{reqBg}};border:1px solid {{reqBd}};border-radius:14px;padding:12px 14px;font-size:13.5px;color:#06142B;line-height:1.5">{{reqText}}</div></sc-if>
+      <div style="margin-top:auto;padding-top:14px;display:flex;gap:10px;align-items:center">
+        <button onClick="{{doSend}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:700;border:none;border-radius:12px;padding:12px 22px;cursor:pointer;background:#06142B;color:#FFFFFF">{{sendLbl}}</button>
+        <button onClick="{{doReview}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;border:1px solid #B9C7DB;border-radius:12px;padding:12px 22px;cursor:pointer;background:#FFFFFF;color:#06142B">Review request</button>
+        <span style="margin-left:auto;font-size:12px;color:#4A5B78;max-width:280px;text-align:right">Pricing and final design come from the team.</span>
+      </div>
     </section>
 
     <aside style="background:#06142B;color:#FFFFFF;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px">
@@ -156,10 +161,11 @@ a{color:#0A6E8F}a:hover{color:#06142B}
       </div>
 
 
-      <div style="margin-top:auto;display:flex;gap:12px">
-        <button style="background:#06142B;color:#FFFFFF;border:none;border-radius:12px;padding:14px 22px;font-weight:600;font-size:15px;font-family:Inter,sans-serif">Approve and send</button>
-        <button style="background:#FFFFFF;color:#06142B;border:1px solid #B9C7DB;border-radius:12px;padding:14px 22px;font-size:15px;font-family:Inter,sans-serif">Edit draft</button>
-        <button style="background:#FFFFFF;color:#06142B;border:1px solid #B9C7DB;border-radius:12px;padding:14px 22px;font-size:15px;font-family:Inter,sans-serif">Book a call</button>
+      <sc-if value="{{hasTeam}}" hint-placeholder-val="{{ false }}"><div style="margin-top:auto;background:rgba(43,212,125,0.1);border:1px solid rgba(43,212,125,0.5);border-radius:14px;padding:12px 14px;font-size:14px;color:#06142B;line-height:1.5">{{teamText}}</div></sc-if>
+      <div style="margin-top:12px;display:flex;gap:12px">
+        <button onClick="{{tSend}}" style="cursor:pointer;background:#06142B;color:#FFFFFF;border:none;border-radius:12px;padding:14px 22px;font-weight:600;font-size:15px;font-family:Inter,sans-serif">Approve and send</button>
+        <button onClick="{{tEdit}}" style="cursor:pointer;background:#FFFFFF;color:#06142B;border:1px solid #B9C7DB;border-radius:12px;padding:14px 22px;font-size:15px;font-family:Inter,sans-serif">Edit draft</button>
+        <button onClick="{{tBook}}" style="cursor:pointer;background:#FFFFFF;color:#06142B;border:1px solid #B9C7DB;border-radius:12px;padding:14px 22px;font-size:15px;font-family:Inter,sans-serif">Book a call</button>
       </div>
     </section>
 
@@ -188,7 +194,7 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, view: 'cust', want: ['Call', 'Datasheets'], conn: null, ah: false }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, view: 'cust', want: ['Call', 'Datasheets'], conn: null, ah: false, req: null, cmt: '', tAct: null }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }
@@ -229,6 +235,17 @@ class Component extends DCLogic {
       doChat: () => { this.skipClose = true; this.setState({ conn: 'chat' }); },
       doBook: () => { this.skipClose = true; this.setState({ conn: 'book' }); },
       hasConn: !!this.state.conn,
+      hasReq: !!this.state.req,
+      reqBg: this.state.req === 'sent' ? 'rgba(43,212,125,0.1)' : '#EAF7FB', reqBd: this.state.req === 'sent' ? 'rgba(43,212,125,0.55)' : '#9ED8EA',
+      reqText: this.state.req === 'sent' ? '✓ Sent. The regional sales engineer has your request, and a copy is on its way to your inbox. You’ll hear back ' + (this.state.ah ? 'from 8:00 your time.' : 'within the hour.') + ' (Sample)' : 'Ready to send: rural broadband for about 500 homes plus a school campus · Zhone Velocity, NetComm AurusPRO and NF71, Tellabs Optical LAN · You asked for: ' + ((this.state.want || []).join(', ') || 'nothing picked yet') + (this.state.cmt ? ' · Your note: “' + this.state.cmt + '”' : '') + '. Edit anything above, then send.',
+      sendLbl: this.state.req === 'sent' ? 'Sent ✓' : 'Send to specialist',
+      doReview: () => { this.skipClose = true; const t = document.querySelector('textarea[aria-label="Additional comments for the specialist"]'); this.setState({ req: 'review', cmt: t ? t.value.trim() : '' }); },
+      doSend: () => { this.skipClose = true; const t = document.querySelector('textarea[aria-label="Additional comments for the specialist"]'); this.setState({ req: 'sent', cmt: t ? t.value.trim() : '' }); },
+      hasTeam: !!this.state.tAct,
+      teamText: ({ send: '✓ Approved and sent to the customer, with the datasheets and the brief. Logged in the CRM. (Sample)', edit: 'Draft open for editing. Changes are saved to the CRM record before anything is sent. (Sample)', book: 'Call booked: tomorrow 8:30 the customer’s time; invitation sent with the brief attached. (Sample)' })[this.state.tAct] || '',
+      tSend: () => { this.skipClose = true; this.setState({ tAct: 'send' }); },
+      tEdit: () => { this.skipClose = true; this.setState({ tAct: 'edit' }); },
+      tBook: () => { this.skipClose = true; this.setState({ tAct: 'book' }); },
       setDay: () => { this.skipClose = true; this.setState({ ah: false, conn: null }); },
       setAh: () => { this.skipClose = true; this.setState({ ah: true, conn: null }); },
       dBg: !this.state.ah ? '#19C3E6' : 'transparent', dFg: !this.state.ah ? '#06142B' : '#C9D6EA',
