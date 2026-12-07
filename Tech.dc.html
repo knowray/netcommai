@@ -85,7 +85,7 @@ dd ul{margin:0;padding-left:18px}
   dl{grid-template-columns:90px minmax(0,1fr)}
 }
 </style>
-<script src="./support.js?v=20261206c"></script>
+<script src="./support.js?v=20261206d"></script>
 </head>
 <body>
 <div data-shot-root>
@@ -276,7 +276,8 @@ dd ul{margin:0;padding-left:18px}
   }
   let speakOn = false;
   function speakIfOn(t) { if (speakOn) speak(t); }
-  function speak(t) { try { const u = new SpeechSynthesisUtterance(t); u.rate = 1.02; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+  function maleVoice() { try { const en = (speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang)); return en.find((v) => /(Andrew|Brian|Christopher|Guy|Eric).*(Natural|Online)|(Natural|Online).*(Andrew|Brian|Christopher|Guy|Eric)/.test(v.name)) || en.find((v) => /Google UK English Male|Microsoft (David|Mark)|Daniel|Alex/.test(v.name)) || null; } catch (e) { return null; } }
+  function speak(t) { try { const u = new SpeechSynthesisUtterance(t); const mv = maleVoice(); if (mv) u.voice = mv; u.rate = 1.02; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
   function readBack() { const s = summary(); addMsg('ai', 'Here\'s the report so far. ' + s + ' Is that right?'); speak(s); setChips(['Yes, that\'s right', 'Customer signed on the tablet', 'Mounting photo taken']); }
 
   async function makeReport() {

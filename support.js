@@ -462,7 +462,7 @@
     Teams: 'Opening the teams\' workspace.', Tech: 'Opening the field assistant.', Prompts: 'Opening the prompt library.', Today: 'Here\'s the site today, and with NetCommAI.'
   };
   const store = {
-    get() { try { return localStorage.getItem('ncVoice') === 'on'; } catch (e) { return false; } },
+    get() { try { return localStorage.getItem('ncVoice') !== 'off'; } catch (e) { return true; } },
     set(v) { try { localStorage.setItem('ncVoice', v ? 'on' : 'off'); } catch (e) { /* storage blocked */ } }
   };
   let on = store.get();
@@ -512,6 +512,7 @@
   function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big); }
   let gen = 0;
   let audio = null;
+  let pendingIntro = false;
   const CLIPS = ['vg-main', 'vg-products', 'vg-builder', 'vg-map', 'vg-services', 'vg-handoff', 'vg-teams', 'vg-tech',
     'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on'];
   function stopAll() { if (synth) synth.cancel(); if (audio) { try { audio.pause(); } catch (e) { /* ignore */ } audio = null; } }
@@ -550,7 +551,7 @@
         if (fell || my !== gen) return; fell = true; audio = null;
         if (err && err.name === 'NotAllowedError') {
           // Browser blocked autoplay (page just opened): show the line and invite a tap, no robot voice.
-          caption(t, true); box.classList.remove('talk'); box.classList.add('ask');
+          caption(t, true); box.classList.remove('talk'); box.classList.add('ask'); pendingIntro = true;
           if (done) done();
           return;
         }
@@ -573,7 +574,7 @@
     }
     if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
   }
-  function intro() { box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase()); }
+  function intro() { pendingIntro = false; box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase()); }
 
   box.querySelector('.nc-vg-play').addEventListener('click', (e) => { e.stopPropagation(); intro(); });
   tog.addEventListener('click', (e) => {
@@ -588,17 +589,18 @@
     setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 9000);
     let arrived = false;
     try { arrived = sessionStorage.getItem('ncVoiceNav') === '1'; sessionStorage.removeItem('ncVoiceNav'); } catch (e) { /* storage blocked */ }
-    if (arrived && on) setTimeout(() => intro(), 700);
+    if (on) setTimeout(() => { if (!box.classList.contains('talk')) intro(); }, arrived ? 700 : 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
   // Clicks anywhere on the page (capture, so page handlers can't hide them from us).
   document.addEventListener('click', (e) => {
     const el = e.target.closest && e.target.closest('a,button,[role=button]');
+    if (!el && pendingIntro && !box.contains(e.target)) { intro(); return; }
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
     if (label === 'microphone on or off') { intro(); return; }
-    if (label === 'voice mode on or off') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); caption('Voice guide off.'); } return; }
+    if (label === 'voice mode on or off' && page !== 'Map') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); caption('Voice guide off.'); } return; }
     if (!on) return;
     if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.', null, 'go-pdf'); return; }
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
@@ -606,6 +608,7 @@
     if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.'); return; }
     if (/^(ubf|bead|bcp)/i.test((el.textContent || '').trim())) { say('Here is the broadband funding your customers can tap in ' + ({ u: 'Canada', b: /bcp/i.test(el.textContent) ? 'Australia' : 'the United States' })[(el.textContent.trim()[0] || '').toLowerCase()] + '.'); return; }
     const href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
+    if (pendingIntro && !/\.dc\.html/.test(href)) { intro(); return; }
     const m = href.match(/^([A-Za-z]+)\.dc\.html/);
     if (m && GO[m[1]] && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault(); e.stopPropagation();
