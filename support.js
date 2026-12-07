@@ -566,6 +566,28 @@
   function syncSpk(n) { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) { if (!!c.state.spkOff === on) c.setState({ spkOff: !on }); return; } } catch (e) { /* none */ } if ((n || 0) < 20) setTimeout(() => syncSpk((n || 0) + 1), 150); }
   // Show the page's sound wave while Brian is talking.
   try { new MutationObserver(() => { const c = window.ncComp; const t = box.classList.contains('talk'); if (c && c.state && ('micOn' in c.state) && !!c.state.talking !== t) c.setState({ talking: t }); }).observe(box, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* no observer */ }
+  // The mic only does dictation: green = listening and typing into the page's text box, red = off.
+  let rec = null;
+  function dictBox() {
+    const all = [...document.querySelectorAll('input[type=text],textarea')].filter((f) => !f.closest('.nc-shot,.nc-vg') && f.offsetParent);
+    return all[0] || null;
+  }
+  function micRed() { try { const c = window.ncComp; if (c && c.state && c.state.micOn) c.setState({ micOn: false }); } catch (e) { /* none */ } }
+  function dictate(start) {
+    if (!start) { if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } } rec = null; return; }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { caption('Speech-to-text needs Chrome, Edge or Safari. You can still type.'); return; }
+    gen++; stopAll(); box.classList.remove('talk');
+    const field = dictBox();
+    const base = field && field.value ? field.value.trim() + ' ' : '';
+    const r = new SR(); r.lang = navigator.language || 'en-CA'; r.interimResults = true; r.continuous = true;
+    r.onresult = (e) => { let t = ''; for (const res of e.results) t += res[0].transcript; if (field) { field.value = base + t; field.dispatchEvent(new Event('input', { bubbles: true })); } else caption('You said: ' + t, true); };
+    r.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') caption('Allow the microphone in your browser to speak instead of typing.'); };
+    r.onend = () => { if (rec === r) { rec = null; micRed(); } };
+    rec = r;
+    if (field) { try { field.focus(); } catch (e) { /* ignore */ } } else caption('Listening…', true);
+    try { r.start(); } catch (e) { rec = null; micRed(); }
+  }
   function micGreen() { try { const c = window.ncComp; if (c && c.state && ('micOn' in c.state)) return !!c.state.micOn; } catch (e) { /* no mic */ } return true; }
   function intro(fromMic) {
     if (fromMic && !micGreen()) { gen++; stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
@@ -599,7 +621,7 @@
     if (!el && pendingIntro && !box.contains(e.target)) { intro(); return; }
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
-    if (label === 'microphone on or off') { setTimeout(() => intro(true), 80); return; }
+    if (label === 'microphone on or off') { if (page !== 'Tech') setTimeout(() => dictate(micGreen()), 80); return; }
     if (label === 'voice mode on or off' && page !== 'Map') {
       // Let the page flip its own speaker icon first, then follow it: green = voice on, red = off.
       setTimeout(() => {
