@@ -86,7 +86,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
         <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:600;line-height:1.1">{{audTitle}}</h1>
         <span style="font-size:16px;color:#C9D6EA;line-height:1.4">{{audSub}}</span>
       </div>
-      <div role="group" aria-label="Who the services are for" style="display:flex;gap:6px;flex-shrink:0;margin-right:250px"><button onClick="{{pickCust}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{custBg}};color:{{custFg}}">For customers</button><button onClick="{{pickTeam}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{teamBg}};color:{{teamFg}}">For our teams</button></div>
+      <div role="group" aria-label="Who the services are for" style="display:flex;gap:6px;flex-shrink:0;margin-right:250px"><button onClick="{{pick_isp}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_isp}};color:{{fg_isp}}">For ISPs</button><button onClick="{{pick_biz}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_biz}};color:{{fg_biz}}">For businesses</button><button onClick="{{pick_team}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_team}};color:{{fg_team}}">For our teams</button></div>
     </div>
   </div>
 
@@ -130,7 +130,7 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, aud: 'cust' }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, aud: 'isp' }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }
@@ -156,15 +156,15 @@ class Component extends DCLogic {
   }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
   audVals() {
-    const t = this.state.aud === 'team';
-    return {
-      audLabel: t ? 'For the group’s own teams' : 'For customers of NetComm, Zhone and Tellabs',
-      audTitle: t ? 'AI working for our own teams first' : 'AI for the network you already trust us in',
-      audSub: t ? 'Every service starts inside the group, on our own sales, proposals, support and engineering work. What proves itself here becomes a service for customers.' : 'Every business should be using some AI. Most don’t know where to start. We’ll work it out with you, on the network you already trust us on.',
-      custBg: t ? 'transparent' : '#19C3E6', custFg: t ? '#FFFFFF' : '#06142B', teamBg: t ? '#19C3E6' : 'transparent', teamFg: t ? '#06142B' : '#FFFFFF',
-      pickCust: () => { this.skipClose = true; this.setState({ aud: 'cust' }); },
-      pickTeam: () => { this.skipClose = true; this.setState({ aud: 'team' }); }
+    const v = this.state.aud;
+    const TX = {
+      isp: ['For operators and ISPs on NetComm, Zhone and Tellabs', 'AI for the network you already trust us in', 'Win and keep subscribers, run the network, win funding. Every business should be using some AI; we’ll work it out with you, on the network you already trust us on.'],
+      biz: ['For hotels, campuses, hospitals and offices', 'AI for the building network you run', 'You don’t sell subscribers. You need a network that stays up, staff who get answers fast, and a safe first step into AI, on the Optical LAN and Wi-Fi you already bought from us.'],
+      team: ['For the group’s own teams', 'AI working for our own teams first', 'Every service starts inside the group, on our own sales, proposals, support and engineering work. What proves itself here becomes a service for customers.']
     };
+    const out = { audLabel: TX[v][0], audTitle: TX[v][1], audSub: TX[v][2] };
+    ['isp', 'biz', 'team'].forEach((k) => { out['bg_' + k] = v === k ? '#19C3E6' : 'transparent'; out['fg_' + k] = v === k ? '#06142B' : '#FFFFFF'; out['pick_' + k] = () => { this.skipClose = true; this.setState({ aud: k }); }; });
+    return out;
   }
   renderVals() {
     const SRC = { NetCommAI: ['#E6F6FB', '#0A5A73'], XtremeAI: ['#06142B', '#7FE3F7'], NetComm: ['#E7EEF8', '#33415C'], Zhone: ['#E7EEF8', '#33415C'], Tellabs: ['#E7EEF8', '#33415C'], 'Group team': ['#FFF1DB', '#7A4A00'] };
@@ -177,7 +177,29 @@ class Component extends DCLogic {
       G('Run the business', 'Agents for your own sales, support and office work, so a small team does more.', 'Each team switches on what it needs', [['Staff assistant for quotes and procedures', 'NetCommAI'], ['Case summaries before every support call', 'NetCommAI'], ['Win/loss from every closed deal', 'NetCommAI'], ['One board that watches every agent', 'NetCommAI']]),
       G('Grow with the group', 'Our teams coach yours, and ISPs learn from each other.', 'Start with a short trial', [['Marketing coaches your marketers', 'Group team'], ['Support coaches your help desk', 'Group team'], ['Training films for installers and staff', 'Group team'], ['A community board for ISPs', 'Group team']])
     ];
-    const T = { Sales: ['#E3F6EC', '#14653A'], Marketing: ['#FFF1DB', '#7A4A00'], Proposals: ['#EDE9FB', '#4B3A8C'], Support: ['#E6F6FB', '#0A5A73'], Engineering: ['#E7EEF8', '#33415C'], Operations: ['#FDE8EC', '#8A2234'], Compliance: ['#EEF5E1', '#3F5A12'] };
+    const BIZ = [
+      G('Answer guests and visitors', 'Front-desk questions answered day and night, in their language, and handed to staff when it matters.', 'Hotels, clinics, campuses', [['24/7 AI front desk for guests and visitors', 'NetCommAI'], ['Wi-Fi help that answers before they call', 'NetCommAI'], ['Requests routed to the right staff member', 'NetCommAI'], ['Weekly summary of reviews and complaints', 'NetCommAI']]),
+      G('Keep the building network up', 'Problems found and explained before guests, patients or students notice.', 'On the Optical LAN you already run', [['Health alerts before anyone notices', 'XtremeAI'], ['Root cause in plain words for your IT person', 'XtremeAI'], ['Optical LAN management and updates', 'Tellabs'], ['Changes made only after a person approves', 'XtremeAI']]),
+      G('Stay secure and compliant', 'Fewer surprises from security news, privacy rules and audits.', 'Plain answers, no jargon', [['Security news: does it affect us?', 'NetCommAI'], ['Privacy and card-payment rule watch', 'NetCommAI'], ['A log of every change and who approved it', 'XtremeAI'], ['Firmware and patch reminders', 'Tellabs']]),
+      G('Plan upgrades and new builds', 'Know what to upgrade, when, and what it will cost, before peak season.', 'Renovations, new wings, events', [['Capacity forecast for busy seasons and events', 'XtremeAI'], ['Upgrade plan drafted for your budget', 'NetCommAI'], ['Wi-Fi 7 refresh', 'NetComm'], ['Coverage map before and after', 'Zhone']]),
+      G('Run the office', 'General agents that save every department hours each week.', 'Each department switches on what it needs', [['Staff assistant for policies and procedures', 'NetCommAI'], ['Meeting and email summaries', 'NetCommAI'], ['Quotes, letters and reports drafted', 'NetCommAI'], ['Invoice and expense checks', 'NetCommAI']]),
+      G('Start safely with AI', 'A first step that keeps your data private and your staff on side.', 'Start with a short trial', [['AI readiness check of your business', 'Group team'], ['Private AI on your own servers', 'XtremeAI'], ['Short training films for staff', 'Group team'], ['30-day trial on one department', 'Group team']])
+    ];
+    const AGB = [
+      ['Front desk', 'Guest and visitor answers', 'Hours, Wi-Fi, directions and bookings, any time, any language.'],
+      ['Front desk', 'Request router', 'Turns a guest or visitor request into a ticket for the right person.'],
+      ['Sales', 'Quote and proposal drafter', 'Group bookings, events and contracts, drafted from your templates.'],
+      ['Sales', 'Follow-up writer', 'Drafts the next email after every enquiry, ready to send.'],
+      ['Office', 'Meeting summaries', 'Decisions and to-dos from every meeting, sent to the people who own them.'],
+      ['Office', 'Inbox triage', 'Sorts shared inboxes and drafts the routine replies.'],
+      ['Finance', 'Invoice checker', 'Flags duplicate, late or unusual invoices before they are paid.'],
+      ['Finance', 'Monthly report writer', 'Plain-language monthly report from your own numbers.'],
+      ['HR', 'Policy and onboarding helper', 'New staff ask questions and get answers from your handbook.'],
+      ['HR', 'Training quizzes', 'Short quizzes from your procedures, so training sticks.'],
+      ['IT', 'Network issue explainer', 'Why the Wi-Fi was slow, in words a manager understands.'],
+      ['IT', 'Vendor and contract watch', 'Renewals, warranties and support dates, flagged in time.']
+    ];
+    const T = { 'Front desk': ['#E6F6FB', '#0A5A73'], Office: ['#E7EEF8', '#33415C'], Finance: ['#EEF5E1', '#3F5A12'], HR: ['#FFF1DB', '#7A4A00'], IT: ['#EDE9FB', '#4B3A8C'], Sales: ['#E3F6EC', '#14653A'], Marketing: ['#FFF1DB', '#7A4A00'], Proposals: ['#EDE9FB', '#4B3A8C'], Support: ['#E6F6FB', '#0A5A73'], Engineering: ['#E7EEF8', '#33415C'], Operations: ['#FDE8EC', '#8A2234'], Compliance: ['#EEF5E1', '#3F5A12'] };
     const AG = [
       ['Sales', 'Buying signals', 'Spots accounts showing intent: tenders, funding wins, hiring, news.'],
       ['Sales', 'CRM on autopilot', 'Keeps Salesforce up to date and drafts follow-ups to send.'],
@@ -192,7 +214,7 @@ class Component extends DCLogic {
       ['Compliance', 'Release and rule watch', 'Rule changes by market, including the US router rules.'],
       ['Operations', 'Agent tracker', 'Every agent: what it did, what it cost, what waits for approval.']
     ];
-    const tm = this.state.aud === 'team';
+    const tm = this.state.aud === 'team', bz = this.state.aud === 'biz';
     const TEAM = [
       { t: 'Front-door answers', d: 'Answers carriers, installers and enterprises 24/7 across the NetComm, Zhone and Tellabs sites, then hands a one-page brief to the right team.', who: 'Available now · Sales and marketing' },
       { t: 'Tender and RFP drafter', d: 'First drafts from approved product knowledge and past winning bids; gaps flagged, pricing left to people.', who: 'Available now · Proposals' },
@@ -207,11 +229,11 @@ class Component extends DCLogic {
       ...this.panelVals(['AI help desk', 'Network upgrades', 'Front door']),
       ...this.topbarVals(),
       ...this.audVals(),
-      agTitle: tm ? 'Every agent our teams use' : 'Agents your teams can switch on',
-      agSub: tm ? 'The same agents shown on the teams page, running on the group’s own work first.' : 'The agents our own teams run, set up for your sales, marketing, proposals and support. Each team chooses which to switch on.',
-      xTitle: tm ? 'Network agents we sell' : 'AI for your network',
-      agents: AG.map(([team, n, d]) => ({ team, n, d, bg: T[team][0], fg: T[team][1] })),
-      svc: (this.state.aud === 'team' ? TEAM.map((x) => ({ ...x, items: [] })) : GOALS),
+      agTitle: tm ? 'Every agent our teams use' : bz ? 'General agents any business can switch on' : 'Agents your teams can switch on',
+      agSub: tm ? 'The same agents shown on the teams page, running on the group’s own work first.' : bz ? 'No subscriber tools here: everyday agents for the front desk, office, finance, HR and IT.' : 'The agents our own teams run, set up for your sales, marketing, proposals and support. Each team chooses which to switch on.',
+      xTitle: tm ? 'Network agents we sell' : bz ? 'AI for your building network' : 'AI for your network',
+      agents: (bz ? AGB : AG).map(([team, n, d]) => ({ team, n, d, bg: T[team][0], fg: T[team][1] })),
+      svc: (tm ? TEAM.map((x) => ({ ...x, items: [] })) : bz ? BIZ : GOALS),
     };
   }
 }
