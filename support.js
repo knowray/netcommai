@@ -598,6 +598,7 @@
     if (plays >= PLAY_LIMIT) { caption('You\'ve heard this page\'s intro twice. Refresh the page to hear it again.'); box.classList.remove('talk'); return; }
     plays += 1;
     pendingIntro = false;
+    try { sessionStorage.setItem('ncHeard_' + page, '1'); } catch (e) { /* storage blocked */ }
     box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase());
   }
 
@@ -615,7 +616,10 @@
     let arrived = false;
     try { arrived = sessionStorage.getItem('ncVoiceNav') === '1'; sessionStorage.removeItem('ncVoiceNav'); } catch (e) { /* storage blocked */ }
     syncSpk(0);
-    if (on) setTimeout(() => { if (!box.classList.contains('talk')) intro(); }, arrived ? 700 : 1200);
+    let heard = false;
+    try { heard = sessionStorage.getItem('ncHeard_' + page) === '1'; } catch (e) { /* storage blocked */ }
+    if (on && heard) caption('Welcome back. Tap ▶ to hear about this page again.');
+    if (on && !heard) setTimeout(() => { if (!box.classList.contains('talk')) intro(); }, arrived ? 700 : 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
