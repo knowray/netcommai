@@ -161,27 +161,27 @@ class Component extends DCLogic {
     if (!this._armed) { this._armed = true; this.armBanner(); }
     const T = { Sales: ['#E3F6EC', '#14653A'], Marketing: ['#FFF1DB', '#7A4A00'], Proposals: ['#EDE9FB', '#4B3A8C'], Support: ['#E6F6FB', '#0A5A73'], Engineering: ['#E7EEF8', '#33415C'], Operations: ['#FDE8EC', '#8A2234'], Compliance: ['#EEF5E1', '#3F5A12'] };
     const f = this.state.filter || 'All';
-    const mk = (list) => list.filter((q) => f === 'All' || q[0] === f).map(([team, t, n]) => ({ team, t, used: 'Reused by ' + n + ' teams', bg: T[team][0], fg: T[team][1], label: this.state.copied === t ? 'Copied' : 'Copy', copy: () => { this.skipClose = true; this.setState({ copied: t }); } }));
+    const mk = (list) => list.filter((q) => f === 'All' || q[0] === f).map(([team, t, n]) => ({ team, t, used: n === 'L' ? '★ Leading edge' : 'Reused by ' + n + ' teams', bg: T[team][0], fg: T[team][1], label: this.state.copied === t ? 'Copied' : 'Copy', copy: () => { this.skipClose = true; this.setState({ copied: t }); } }));
     return {
       resetView: () => this.resetView(),
       ...this.panelVals(['Sales prompts', 'Technical prompts', 'Share a prompt']),
       ...this.topbarVals(),
       filters: ['All', 'Sales', 'Marketing', 'Proposals', 'Support', 'Engineering', 'Operations', 'Compliance'].map((t) => ({ t, fg: t === f ? '#FFFFFF' : '#06142B', bg: t === f ? '#0A6E8F' : '#FFFFFF', pick: () => { this.skipClose = true; this.setState({ filter: t }); } })),
       biz: mk([
+        ['Sales', 'Rank this operator\u2019s streets by experience score and customer value, and draft the upgrade pitch for the ten worst.', 'L'],
         ['Sales', 'Brief me on this account before my call, from our approved material.', 4],
-        ['Sales', 'Draft a follow-up email from these call notes; leave pricing to me.', 3],
-        ['Marketing', 'Turn this week’s top front-door questions into a three-email campaign.', 2],
-        ['Marketing', 'Rewrite this datasheet as a plain-language web page for installers.', 3],
-        ['Proposals', 'Draft this tender section from approved product knowledge and flag anything we can’t confirm.', 2],
-        ['Proposals', 'Which past winning answers fit this tender question?', 2]
+        ['Marketing', 'Find customers whose Wi-Fi is slipping and draft a premium Wi-Fi 7 offer for them, for my approval.', 'L'],
+        ['Marketing', 'Script a 60-second training film on this product in our house style.', 'L'],
+        ['Proposals', 'List everything else this order needs: install, power, backhaul, optics, training, spares and support.', 'L'],
+        ['Proposals', 'Draft this tender section from approved product knowledge and flag anything we can\u2019t confirm.', 2]
       ]),
       techp: mk([
+        ['Support', 'Which customers are likely to call this week, and what would fix it before they do?', 'L'],
         ['Support', 'Summarise this case, the likely cause and next steps, read-only.', 5],
-        ['Support', 'Compare this device’s settings with the recommended profile and list the differences.', 3],
+        ['Engineering', 'Score every 50 m square in this area for speed and latency, weight it by users and traffic, and say: tune, add fibre or add fixed wireless.', 'L'],
         ['Engineering', 'Write up this fix as a field lesson others can search.', 4],
-        ['Engineering', 'Which group products would this rural design need, and why?', 3],
-        ['Operations', 'Which AI agents touched this gateway this week, and who approved each action?', 2],
-        ['Compliance', 'What changed in this market’s rules this month that affects our products?', 2]
+        ['Operations', 'Show every AI agent on this network: what it did, what it cost and what is waiting for approval.', 'L'],
+        ['Compliance', 'Check this agent design against the Broadband Forum\u2019s AI-agent work and TR-369, and list the gaps.', 'L']
       ])
     };
   }
