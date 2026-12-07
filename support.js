@@ -518,7 +518,6 @@
   function stopAll() { if (synth) synth.cancel(); if (audio) { try { audio.pause(); } catch (e) { /* ignore */ } audio = null; } }
   function say(t, done, clip) {
     const my = ++gen;
-    try { window.ncComp && window.ncComp.stopTour && window.ncComp.stopTour(); } catch (e) { /* no tour */ }
     const parts = (t.match(/[^.!?]+[.!?]*/g) || [t]).map((p) => p.trim()).filter(Boolean);
     let finished = false;
     const end = () => { if (finished) return; finished = true; box.classList.remove('talk'); if (done) done(); };
