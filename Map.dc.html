@@ -537,7 +537,7 @@ class Component extends DCLogic {
     return { name: 'Build it', on: ['Build it'], build: true, title: 'The group’s products, linked', steps: [...parts.map((q) => S(q.k, q.d, q.b + ' · ' + q.n)), S('CUSTOMERS', cust, '')], foot: 'Swap any part, cut any link, and see which system raises the alarm, or whether customers notice first. (Sample)' };
   }
   buildVals() {
-    const LOGO = { NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' };
+    const LOGO = { NetComm: 'assets/logo-netcomm-mark.svg', Zhone: 'assets/logo-zhone-mark.png', Tellabs: 'assets/logo-tellabs-mark.svg' };
     const { SL, bs, parts, cust } = this.buildData();
     const bk = this.state.bk, bf = !!this.state.bf;
     const lost = (i) => bk != null && i > bk;
@@ -579,7 +579,7 @@ class Component extends DCLogic {
     return { bwN: N, bwL: L };
   }
   bwVals() {
-    const LOGO = { NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' };
+    const LOGO = { NetComm: 'assets/logo-netcomm-mark.svg', Zhone: 'assets/logo-zhone-mark.png', Tellabs: 'assets/logo-tellabs-mark.svg' };
     const st = this.state, N = st.bwN || [], L = st.bwL || [];
     const W = 150, H = 92, by = {}; N.forEach((n) => { by[n.id] = n; });
     const lines = L.filter((l) => by[l[0]] && by[l[1]]).map((l) => { const a = by[l[0]], b = by[l[1]], dx = b.x - a.x, dy = b.y - a.y;
@@ -601,7 +601,7 @@ class Component extends DCLogic {
     const mgrs = [...new Set(PP.map((n) => n.m).filter(Boolean))];
     const sheetVals = { bwSheet: !!st.bw && !!st.bwSheet, bwCanvas: !st.bwSheet, bwSheetLbl: st.bwSheet ? '← Back to the design' : 'Make the solution sheet',
       bwSheetT: () => { this.skipClose = true; this._bwDrag = null; this.setState({ bwSheet: !this.state.bwSheet, bwLm: false, bwFrom: null }); },
-      shLogos: brandsUsed.map((b) => ({ n: b, logo: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[b] })),
+      shLogos: brandsUsed.map((b) => ({ n: b, logo: ({ NetComm: 'assets/logo-netcomm-mark.svg', Zhone: 'assets/logo-zhone-mark.png', Tellabs: 'assets/logo-tellabs-mark.svg' })[b] })),
       shTitle: PP.map((n) => n.b + ' ' + n.name).join(' + ') + (cuN ? ' for ' + cuN.name.toLowerCase() : ''),
       shSub: PP.length + ' parts from ' + brandsUsed.length + (brandsUsed.length === 1 ? ' company' : ' companies') + ' in the group, one design, one bill of materials (sample)',
       shChain: [...PP.map((n) => ({ k: n.k, n: n.name, bd: '#C3D1E4' })), ...(cuN ? [{ k: 'CUSTOMERS', n: cuN.name, bd: '#9FDDEC' }] : [])].map((c, i, a) => ({ ...c, arrow: i < a.length - 1 })),
