@@ -564,9 +564,11 @@
   const PLAY_LIMIT = 2;
   function spkState() { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) return !c.state.spkOff; } catch (e) { /* none */ } return null; }
   function syncSpk(n) { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) { if (!!c.state.spkOff === on) c.setState({ spkOff: !on }); return; } } catch (e) { /* none */ } if ((n || 0) < 20) setTimeout(() => syncSpk((n || 0) + 1), 150); }
+  // Show the page's sound wave while Brian is talking.
+  try { new MutationObserver(() => { const c = window.ncComp; const t = box.classList.contains('talk'); if (c && c.state && ('micOn' in c.state) && !!c.state.talking !== t) c.setState({ talking: t }); }).observe(box, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* no observer */ }
   function micGreen() { try { const c = window.ncComp; if (c && c.state && ('micOn' in c.state)) return !!c.state.micOn; } catch (e) { /* no mic */ } return true; }
-  function intro() {
-    if (!micGreen()) { gen++; stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
+  function intro(fromMic) {
+    if (fromMic && !micGreen()) { gen++; stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
     if (plays >= PLAY_LIMIT) { caption('You\'ve heard this page\'s intro twice. Refresh the page to hear it again.'); box.classList.remove('talk'); return; }
     plays += 1;
     pendingIntro = false;
@@ -597,7 +599,7 @@
     if (!el && pendingIntro && !box.contains(e.target)) { intro(); return; }
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
-    if (label === 'microphone on or off') { setTimeout(() => intro(), 80); return; }
+    if (label === 'microphone on or off') { setTimeout(() => intro(true), 80); return; }
     if (label === 'voice mode on or off' && page !== 'Map') {
       // Let the page flip its own speaker icon first, then follow it: green = voice on, red = off.
       setTimeout(() => {
