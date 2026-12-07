@@ -422,7 +422,7 @@ body{margin:0}
           <div style="display:flex;align-items:center;gap:10px;padding-right:40px;border-bottom:2px solid #06142B;padding-bottom:10px">
             <span style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700">NetComm<span style="color:#19C3E6">AI</span></span>
             <span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:#0A6E8F">SOLUTION SHEET</span>
-            <span style="margin-left:auto;display:flex;gap:6px"><sc-for list="{{shLogos}}" as="g" hint-placeholder-count="3"><span style="height:22px;border-radius:6px;background:#06142B;display:inline-flex;align-items:center;gap:5px;padding:0 8px 0 5px"><img src="{{g.logo}}" alt="" style="width:13px;height:13px;object-fit:contain"><span style="font-size:11px;font-weight:700;color:#FFFFFF">{{g.n}}</span></span></sc-for></span>
+            <span style="margin-left:auto;display:flex;gap:6px"><sc-for list="{{shLogos}}" as="g" hint-placeholder-count="3"><span style="height:22px;border-radius:6px;background:#06142B;display:inline-flex;align-items:center;gap:5px;padding:0 8px"><img src="{{g.logo}}" alt="{{g.n}}" style="height:13px;width:auto;max-width:64px;object-fit:contain"></span></sc-for></span>
           </div>
           <div style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;line-height:1.2">{{shTitle}}</span><span style="font-size:12.5px;color:#4A5B78">{{shSub}}</span></div>
           <div style="display:flex;align-items:center;gap:6px;background:#F3F7FC;border-radius:12px;padding:10px 12px;flex-wrap:wrap">
@@ -602,7 +602,7 @@ class Component extends DCLogic {
     const mgrs = [...new Set(PP.map((n) => n.m).filter(Boolean))];
     const sheetVals = { bwSheet: !!st.bw && !!st.bwSheet, bwCanvas: !st.bwSheet, bwSheetLbl: st.bwSheet ? '← Back to the design' : 'Make the solution sheet',
       bwSheetT: () => { this.skipClose = true; this._bwDrag = null; this.setState({ bwSheet: !this.state.bwSheet, bwLm: false, bwFrom: null }); },
-      shLogos: brandsUsed.map((b) => ({ n: b, logo: LOGO[b] })),
+      shLogos: brandsUsed.map((b) => ({ n: b, logo: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[b] })),
       shTitle: PP.map((n) => n.b + ' ' + n.name).join(' + ') + (cuN ? ' for ' + cuN.name.toLowerCase() : ''),
       shSub: PP.length + ' parts from ' + brandsUsed.length + (brandsUsed.length === 1 ? ' company' : ' companies') + ' in the group, one design, one bill of materials (sample)',
       shChain: [...PP.map((n) => ({ k: n.k, n: n.name, bd: '#C3D1E4' })), ...(cuN ? [{ k: 'CUSTOMERS', n: cuN.name, bd: '#9FDDEC' }] : [])].map((c, i, a) => ({ ...c, arrow: i < a.length - 1 })),
