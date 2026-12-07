@@ -107,7 +107,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
         <a href="https://zhone.com/zhone-xtremeai/" target="_blank" rel="noopener" style="margin-top:auto;align-self:flex-start;font-size:12px;font-weight:600;color:#06142B;background:#19C3E6;border-radius:999px;padding:5px 12px;text-decoration:none">See XtremeAI on zhone.com</a>
       </section>
       <sc-for list="{{svc}}" as="s" hint-placeholder-count="6">
-        <div style="background:#FFFFFF;border:1.5px solid {{s.bc}};border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+        <div style="grid-column:{{s.gc}};background:#FFFFFF;border:1.5px solid {{s.bc}};border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;line-height:1.2;color:#06142B">{{s.t}}</span><span style="flex-shrink:0;display:{{s.hd}};font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 9px;background:#FFE7A8;color:#6B4300">HOTTEST</span></div>
           <span style="font-size:14px;color:#33415C;line-height:1.5">{{s.d}}</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><sc-for list="{{s.chips}}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:{{c.bg}};color:{{c.fg}}">{{c.n}}</span></sc-for></div>
@@ -194,11 +194,10 @@ class Component extends DCLogic {
   }
   renderVals() {
     const SRC = { XtremeAI: ['#06142B', '#7FE3F7'], NetComm: ['#E7EEF8', '#33415C'], Zhone: ['#E7EEF8', '#33415C'], Tellabs: ['#E7EEF8', '#33415C'], 'Group team': ['#FFF1DB', '#7A4A00'] };
-    const S = (t, d, chips, hot) => ({ t, d, hd: hot ? 'inline-block' : 'none', bc: hot ? '#19C3E6' : '#C3D1E4', chips: chips.map((n) => ({ n, bg: SRC[n][0], fg: SRC[n][1] })) });
+    const S = (t, d, chips, hot) => ({ t, d, gc: hot ? 'span 2' : 'auto', hd: hot ? 'inline-block' : 'none', bc: hot ? '#19C3E6' : '#C3D1E4', chips: chips.map((n) => ({ n, bg: SRC[n][0], fg: SRC[n][1] })) });
     const ISP = [
       S('AI voice agent on your support line', 'Answers every subscriber call, day and night, in a natural voice. Knows if their street has an outage, books the install or the tech visit, and hands to a person with the notes already written.', ['XtremeAI', 'Group team'], true),
       S('A network that explains and fixes itself', 'One health score for the whole network, root cause instead of alarm storms, and fixes ready to run. A person approves every change.', ['XtremeAI']),
-      S('Know who will call, leave or upgrade', 'Every week, from your own network data: the homes about to complain, the ones about to leave, and the ones ready for a faster plan.', ['XtremeAI']),
       S('Win the funding, then prove it', 'Applications and BEAD, CRTC and UBF reports drafted from real network data, with coverage maps before and after.', ['XtremeAI', 'Zhone']),
       S('A home bundle subscribers pay for', 'Managed Wi-Fi 7 plus 5G backup internet, run from one screen, so home Wi-Fi becomes a reason to stay.', ['NetComm']),
       S('Ready-made agents come with it', 'Agents for marketing, sales, proposals, support and the office run on top of whatever we install. Switch on the ones you want; see them on the Agents tab.', [])
@@ -208,7 +207,6 @@ class Component extends DCLogic {
       S('A building network that watches itself', 'Problems found and explained in plain words before guests, patients or students notice. A person approves every change.', ['Tellabs', 'XtremeAI']),
       S('Secure without an IT department', 'When security news breaks: does it affect us, and what do we do? Patches, firmware and a record of every change.', ['Tellabs']),
       S('Ready for the busy season', 'Capacity forecasts before events and peak weeks, and a costed upgrade plan for Wi-Fi 7 and new wings.', ['XtremeAI', 'NetComm', 'Zhone']),
-      S('Private AI for your staff', 'Staff ask questions of your own manuals, policies and contracts. It runs on your own servers, so nothing leaves the building.', []),
       S('Ready-made agents come with it', 'Agents for the front desk, office, finance and HR run on top of whatever we install. Switch on the ones you want; see them on the Agents tab.', [])
     ];
     const AISP = [
