@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Products panel</title>
-<script src="./support.js?v=20261207f"></script>
+<script src="./support.js?v=20261207g"></script>
 </head>
 <body>
 <x-dc>
@@ -123,7 +123,7 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: true, brand: null, banner: true }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }

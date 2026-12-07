@@ -467,7 +467,7 @@
     get() { try { return localStorage.getItem('ncVoice') !== 'off'; } catch (e) { return true; } },
     set(v) { try { localStorage.setItem('ncVoice', v ? 'on' : 'off'); } catch (e) { /* storage blocked */ } }
   };
-  let on = store.get();
+  let on = true; // speaker always starts green on every page
   let voice = null;
   function pickVoice() {
     if (!synth) return;
@@ -508,7 +508,7 @@
     '<button type="button" class="nc-vg-x" aria-label="Hide the voice guide">✕</button>';
   const txt = box.querySelector('.nc-vg-t');
   const tog = box.querySelector('.nc-vg-tog');
-  function paintTog() { tog.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; if (page !== 'Map') syncSpk(20); }
+  function paintTog() { tog.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; syncSpk(20); }
   paintTog();
 
   function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big); }
@@ -564,8 +564,8 @@
   }
   let plays = 0;
   const PLAY_LIMIT = 2;
-  function spkState() { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) return !c.state.spkOff; } catch (e) { /* none */ } return null; }
-  function syncSpk(n) { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) { if (!!c.state.spkOff === on) c.setState({ spkOff: !on }); return; } } catch (e) { /* none */ } if ((n || 0) < 20) setTimeout(() => syncSpk((n || 0) + 1), 150); }
+  function spkState() { try { const c = window.ncComp; if (c && c.state) { if ('spkOff' in c.state) return !c.state.spkOff; if ('rd' in c.state) return !!c.state.rd; } } catch (e) { /* none */ } return null; }
+  function syncSpk(n) { try { const c = window.ncComp; if (c && c.state) { if ('spkOff' in c.state) { if (!!c.state.spkOff === on) c.setState({ spkOff: !on }); return; } if ('rd' in c.state) { if (!!c.state.rd !== on) c.setState({ rd: on }); return; } } } catch (e) { /* none */ } if ((n || 0) < 20) setTimeout(() => syncSpk((n || 0) + 1), 150); }
   // Show the page's sound wave while Brian is talking.
   try { new MutationObserver(() => { const c = window.ncComp; const t = box.classList.contains('talk'); if (c && c.state && ('micOn' in c.state) && !!c.state.talking !== t) c.setState({ talking: t }); }).observe(box, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* no observer */ }
   // The mic only does dictation: green = listening and typing into the page's text box, red = off.
@@ -612,7 +612,7 @@
     setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 9000);
     let arrived = false;
     try { arrived = sessionStorage.getItem('ncVoiceNav') === '1'; sessionStorage.removeItem('ncVoiceNav'); } catch (e) { /* storage blocked */ }
-    if (page !== 'Map') syncSpk(0);
+    syncSpk(0);
     if (on) setTimeout(() => { if (!box.classList.contains('talk')) intro(); }, arrived ? 700 : 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
@@ -620,11 +620,12 @@
   // Clicks anywhere on the page (capture, so page handlers can't hide them from us).
   document.addEventListener('click', (e) => {
     const el = e.target.closest && e.target.closest('a,button,[role=button]');
+    if (!box.contains(e.target)) box.classList.add('min'); // a click anywhere tucks the caption away
     if (!el && pendingIntro && !box.contains(e.target)) { intro(); return; }
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
     if (label === 'microphone on or off') { if (page !== 'Tech') setTimeout(() => dictate(micGreen()), 80); return; }
-    if (label === 'voice mode on or off' && page !== 'Map') {
+    if (label === 'voice mode on or off') {
       // Let the page flip its own speaker icon first, then follow it: green = voice on, red = off.
       setTimeout(() => {
         const st = spkState(); on = st === null ? !on : st; store.set(on); paintTog();

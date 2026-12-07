@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>NetCommAI home</title>
-<script src="./support.js?v=20261207f"></script>
+<script src="./support.js?v=20261207g"></script>
 </head>
 <body>
 <x-dc>
@@ -147,7 +147,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { brand: null, banner: true, micOn: false, focus: null, ctry: null, spkOff: true }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { brand: null, banner: true, micOn: false, focus: null, ctry: null, spkOff: false }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   startTour() {
     if (this._tourStarted) return; this._tourStarted = true;
