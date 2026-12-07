@@ -91,7 +91,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
   </div>
 
   <div style="flex-grow:1;background:#F3F7FC;padding:0 48px 24px;display:flex;flex-direction:column;gap:16px">
-    <div role="tablist" style="display:flex;gap:28px;border-bottom:1px solid #DCE5F1;align-items:center"><button onClick="{{tab_svc}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_svc}};color:{{tc_svc}};padding:10px 2px;cursor:pointer">Services</button><button onClick="{{tab_ag}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_ag}};color:{{tc_ag}};padding:10px 2px;cursor:pointer">Agents</button><a href="Teams.dc.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#0A6E8F;text-decoration:none">What our own teams use →</a></div>
+    <div role="tablist" style="display:flex;gap:28px;border-bottom:1px solid #DCE5F1;align-items:center"><button onClick="{{tab_svc}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_svc}};color:{{tc_svc}};padding:10px 2px;cursor:pointer">Services</button><button onClick="{{tab_ag}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_ag}};color:{{tc_ag}};padding:10px 2px;cursor:pointer">Agents</button><button onClick="{{tab_free}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_free}};color:{{tc_free}};padding:10px 2px;cursor:pointer">Free tools</button><a href="Teams.dc.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#0A6E8F;text-decoration:none">What our own teams use →</a></div>
     <sc-if value="{{onSvc}}" hint-placeholder-val="{{ true }}">
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
       <section style="grid-column:1 / 3;grid-row:1;background:#FFFFFF;border:2px solid #19C3E6;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
@@ -130,8 +130,24 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
     </sc-if>
     <sc-if value="{{onAg}}" hint-placeholder-val="{{ false }}">
     <div style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:start">
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-        <sc-for list="{{agents}}" as="a" hint-placeholder-count="8"><div style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;color:#06142B">{{a.n}}</span><span style="font-size:13px;line-height:1.45;color:#4A5B78">{{a.d}}</span></div></sc-for>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:#06142B">{{agHead}}</span>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><sc-for list="{{agents}}" as="a" hint-placeholder-count="6"><div style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;color:#06142B">{{a.n}}</span><span style="font-size:13px;line-height:1.45;color:#4A5B78">{{a.d}}</span></div></sc-for></div>
+        <sc-if value="{{hasComp}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:#06142B">Funding and compliance</span><span style="font-size:12.5px;color:#4A5B78">Drafts for your team and counsel to sign off. The agent never certifies.</span></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><sc-for list="{{compAgents}}" as="a" hint-placeholder-count="6"><div style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;color:#06142B">{{a.n}}</span><span style="font-size:13px;line-height:1.45;color:#4A5B78">{{a.d}}</span></div></sc-for></div>
+        </sc-if>
+    <sc-if value="{{onFree}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;background:#FFFFFF;border:1.5px solid #19C3E6;border-radius:16px;padding:14px 20px">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#06142B">{{freeTitle}}</span><span style="font-size:13.5px;color:#33415C;line-height:1.45">Free for any operator, on any network. Take what helps. When you want it installed and running for you, we’re here.</span></div>
+        <a href="Handoff.dc.html" style="flex-shrink:0;font-size:14px;font-weight:600;color:#06142B;background:#19C3E6;border-radius:999px;padding:9px 16px;text-decoration:none">Have it set up for you</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+        <sc-for list="{{tools}}" as="f" hint-placeholder-count="8"><div style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><span style="align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:2px 8px;background:{{f.bg}};color:{{f.fg}}">{{f.k}}</span><span style="font-size:15px;font-weight:600;color:#06142B;line-height:1.3">{{f.n}}</span><span style="font-size:12.5px;line-height:1.45;color:#4A5B78">{{f.d}}</span><span style="margin-top:auto;font-size:12px;color:#0A6E8F;font-weight:600">{{f.why}}</span></div></sc-for>
+      </div>
+    </div>
+    </sc-if>
       </div>
     <section style="background:#06142B;border:1px solid #19C3E6;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;color:#E2EAF6">
       <span style="align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;color:#06142B;background:#19C3E6;border-radius:999px;padding:3px 10px">ZHONE XTREMEAI</span>
@@ -182,14 +198,14 @@ class Component extends DCLogic {
   }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
   audVals() {
-    const v = this.state.aud === 'biz' ? 'biz' : 'isp', t = this.state.tab === 'ag' ? 'ag' : 'svc';
+    const v = this.state.aud === 'biz' ? 'biz' : 'isp', t = ['ag', 'free'].includes(this.state.tab) ? this.state.tab : 'svc';
     const TX = {
       isp: ['For operators and ISPs on NetComm, Zhone and Tellabs', 'AI for the network you already trust us in', 'Services that answer every call, keep the network healthy and grow the business, on the network you already run.'],
       biz: ['For hotels, campuses, hospitals and offices', 'AI for the building network you run', 'A voice that answers every call, a network that watches itself, and a safe first step into AI, on the Optical LAN and Wi-Fi you already have.']
     };
-    const out = { audLabel: TX[v][0], audTitle: TX[v][1], audSub: TX[v][2], onSvc: t === 'svc', onAg: t === 'ag' };
+    const out = { audLabel: TX[v][0], audTitle: TX[v][1], audSub: TX[v][2], onSvc: t === 'svc', onAg: t === 'ag', onFree: t === 'free' };
     ['isp', 'biz'].forEach((k) => { out['bg_' + k] = v === k ? '#19C3E6' : 'transparent'; out['fg_' + k] = v === k ? '#06142B' : '#FFFFFF'; out['pick_' + k] = () => { this.skipClose = true; this.setState({ aud: k }); }; });
-    ['svc', 'ag'].forEach((k) => { out['tb_' + k] = t === k ? '#19C3E6' : 'transparent'; out['tc_' + k] = t === k ? '#06142B' : '#6A7C99'; out['tab_' + k] = () => { this.skipClose = true; this.setState({ tab: k }); }; });
+    ['svc', 'ag', 'free'].forEach((k) => { out['tb_' + k] = t === k ? '#19C3E6' : 'transparent'; out['tc_' + k] = t === k ? '#06142B' : '#6A7C99'; out['tab_' + k] = () => { this.skipClose = true; this.setState({ tab: k }); }; });
     return out;
   }
   renderVals() {
@@ -215,9 +231,15 @@ class Component extends DCLogic {
       ['Outage notifier', 'Tells affected homes before they call, and again when it’s fixed.'],
       ['Churn radar', 'Flags the subscribers likely to leave, with the reason.'],
       ['Upgrade finder', 'Finds homes ready for a faster plan or Wi-Fi 7.'],
-      ['Funding writer', 'Drafts applications and compliance reports from network data.'],
-      ['Tender drafter', 'First drafts of business and municipal bids.'],
       ['Field tech helper', 'The fix, the history and the parts, on the technician’s phone.']
+    ];
+    const ACOMP = [
+      ['Challenge-window responder', 'Watches funding challenge windows, matches location lists to your coverage, and drafts the evidence pack.'],
+      ['Grant contract reviewer', 'Reads a subgrant agreement and flags cure, termination and materiality clauses for your counsel.'],
+      ['Compliance calendar and reports', 'Semiannual reports, permits, environmental milestones and performance tests, with reminders before each deadline.'],
+      ['Domestic-content (BABA) checker', 'Tags each item on your bill of materials as certified, waived or unknown, and keeps the certificates.'],
+      ['Broadband label and map helper', 'Builds the required plan labels and the coverage-map filing evidence.'],
+      ['Canada: CRTC and funding watch', 'Wholesale-rate cost model, filing and intervention drafts, and new funding calls.']
     ];
     const ABIZ = [
       ['Voice front desk', 'Answers calls 24/7 in the caller’s language and routes requests.'],
@@ -229,6 +251,28 @@ class Component extends DCLogic {
       ['Quote and contract drafter', 'Group bookings, events and contracts from your templates.'],
       ['Invoice checker', 'Flags duplicate, late or unusual invoices before payment.']
     ];
+    const K = { Template: ['#E6F6FB', '#0A5A73'], Checklist: ['#EEF5E1', '#3F5A12'], 'Starter agent': ['#06142B', '#7FE3F7'], Script: ['#FFF1DB', '#7A4A00'] };
+    const FT = (k, n, d, why) => ({ k, n, d, why, bg: K[k][0], fg: K[k][1] });
+    const TISP = [
+      FT('Script', 'Help desk script for “my internet is slow”', 'Step by step: line, gateway, Wi-Fi, device. Most calls closed in one go.', 'Your most common support call'),
+      FT('Template', 'Outage notices', 'Text, email and voice messages for planned work, outages and all-clear.', 'Fewer calls during outages'),
+      FT('Template', 'Price-change letter', 'Explains a rate change plainly, with the upgrade or loyalty option.', 'Raising rates without losing people'),
+      FT('Template', 'Move-out and new-tenant letters', 'Catch the customer who moves and the tenant who arrives.', 'Churn when people move'),
+      FT('Checklist', 'Funding challenge-window checklist', 'What to gather, by when, for a location challenge or rebuttal.', 'Funding paperwork'),
+      FT('Template', 'Broadband plan label', 'The required label for each plan in the current format.', 'Label rules'),
+      FT('Checklist', 'Silent-churn exit survey', 'Five questions that tell you why people really leave.', 'Subscribers who leave without calling'),
+      FT('Starter agent', 'Answers from your own manuals', 'A starter agent your staff can ask about your procedures and products.', 'The top AI use among rural ISPs')
+    ];
+    const TBIZ = [
+      FT('Script', 'Guest Wi-Fi help card', 'The four steps that fix most guest Wi-Fi problems, ready to print.', 'Front-desk Wi-Fi questions'),
+      FT('Script', 'Phone greeting and call flow', 'What a voice agent says, and when it hands over to staff.', 'Missed calls'),
+      FT('Checklist', 'Security news checklist', 'Does this affect us, who checks it, what to tell staff.', 'No IT department'),
+      FT('Template', 'Staff AI-use policy', 'One page on what staff may and may not put into AI tools.', 'Using AI safely'),
+      FT('Checklist', 'Busy-season network check', 'What to test before events and peak weeks.', 'Slow Wi-Fi when it matters'),
+      FT('Template', 'Upgrade request for your board', 'A one-page case for Wi-Fi or network upgrades, with costs.', 'Getting budget approved'),
+      FT('Starter agent', 'Policy assistant', 'Staff ask questions of your handbook and get sourced answers.', 'New-staff questions'),
+      FT('Starter agent', 'Inbox sorter', 'Sorts a shared inbox and drafts routine replies for review.', 'Office time')
+    ];
     const bz = this.state.aud === 'biz';
     if (!this._armed) { this._armed = true; this.armBanner(); }
     return {
@@ -238,6 +282,11 @@ class Component extends DCLogic {
       ...this.audVals(),
       xTitle: bz ? 'AI for your building network' : 'AI for your network',
       agents: (bz ? ABIZ : AISP).map(([n, d]) => ({ n, d })),
+      agHead: bz ? 'Agents for your business' : 'Run and grow',
+      hasComp: !bz,
+      compAgents: ACOMP.map(([n, d]) => ({ n, d })),
+      freeTitle: bz ? 'Free tools for your business' : 'Free tools for small operators',
+      tools: bz ? TBIZ : TISP,
       tmTitle: 'What runs for our own teams, set up for yours.',
       tmText: 'We use AI every day across the group: in sales and marketing, in R&D, in testing on our own networks and the operator networks we support, and in technical support. You get what’s already proven, set up by the people who run it, alongside the network AI in XtremeAI. You choose the models; we advise.',
       svc: bz ? BIZ : ISP
