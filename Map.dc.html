@@ -461,7 +461,7 @@ class Component extends DCLogic {
   componentWillUnmount() { clearTimeout(this._bannerTimer); try { window.speechSynthesis.cancel(); } catch (e) {} }
   femaleVoice() { try { const vs = window.speechSynthesis.getVoices() || []; const en = vs.filter((v) => /^en/i.test(v.lang));
     const nat = en.find((v) => /^en[-_]US/i.test(v.lang) && /(Natural|Neural|Online)/i.test(v.name) && /(Andrew|Brian|Christopher|Guy|Eric)/.test(v.name)); if (nat) return nat;
-    for (const n of ['Google UK English Male', 'Microsoft David', 'Microsoft Mark', 'Daniel', 'Alex', 'Fred']) { const v = en.find((x) => x.name === n || x.name.indexOf(n) === 0); if (v) return v; }
+    for (const n of ['Google UK English Male', 'Daniel', 'Google US English']) { const v = en.find((x) => x.name === n || x.name.indexOf(n) === 0); if (v) return v; }
     const prem = en.find((v) => /(Premium|Enhanced)/i.test(v.name)); if (prem) return prem; return null; } catch (e) { return null; } }
   voiceList() { try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang)); } catch (e) { return []; } }
   pickedVoice() { const L = this.voiceList(); const r = L.find((v) => /Richard/i.test(v.name)); if (r) return r; return this.femaleVoice(); }
