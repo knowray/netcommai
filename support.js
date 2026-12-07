@@ -532,7 +532,7 @@
       caption(t, true); box.classList.remove('talk'); end(); settle();
     };
     if (clip && CLIPS.indexOf(clip) >= 0) {
-      const a = new Audio('assets/voice/' + clip + '.mp3?v=20261207c');
+      const a = new Audio('assets/voice/' + clip + '.mp3?v=20261207h');
       audio = a;
       let fell = false;
       const fallback = (err) => {
