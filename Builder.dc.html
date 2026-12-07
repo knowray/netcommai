@@ -244,7 +244,7 @@ class Component extends DCLogic {
       closeAll: () => { if (this.skipClose) { this.skipClose = false; return; } if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); else if (this.state.sol !== -1) this.setState({ sol: -1, chip: null, country: null }); },
       bars: [6, 12, 16, 9, 18, 11, 15, 8, 13, 5].map((h) => ({ h })),
       details: [{ k: 'THE BUSINESS WIN', v: S.dwin }, { k: 'HOW IT ROLLS OUT', v: S.plan }, { k: 'THE MONEY SIDE', v: S.money }, { k: 'ALREADY PROVEN', v: S.ref }],
-      chips: S.chain.map((c) => { const p = c.co.split(' \u00b7 '); return { brand: p[0], product: p.slice(1).join(' \u00b7 ') || c.name, wm: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[name], logo: ({ NetComm: 'assets/logo-netcomm-mark.svg', Zhone: 'assets/logo-zhone-mark.png', Tellabs: 'assets/logo-tellabs-mark.svg' })[p[0]] || '' }; }),
+      chips: S.chain.map((c) => { const p = c.co.split(' \u00b7 '); return { brand: p[0], product: p.slice(1).join(' \u00b7 ') || c.name, wm: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[name], logo: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[p[0]] || '' }; }),
       diagram: S.dg,
       also: S.also,
       run: S.run,
