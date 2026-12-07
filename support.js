@@ -566,7 +566,7 @@
   function syncSpk(n) { try { const c = window.ncComp; if (c && c.state && ('spkOff' in c.state)) { if (!!c.state.spkOff === on) c.setState({ spkOff: !on }); return; } } catch (e) { /* none */ } if ((n || 0) < 20) setTimeout(() => syncSpk((n || 0) + 1), 150); }
   function micGreen() { try { const c = window.ncComp; if (c && c.state && ('micOn' in c.state)) return !!c.state.micOn; } catch (e) { /* no mic */ } return true; }
   function intro() {
-    if (!micGreen()) { stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
+    if (!micGreen()) { gen++; stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
     if (plays >= PLAY_LIMIT) { caption('You\'ve heard this page\'s intro twice. Refresh the page to hear it again.'); box.classList.remove('talk'); return; }
     plays += 1;
     pendingIntro = false;
