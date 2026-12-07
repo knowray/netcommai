@@ -514,7 +514,7 @@
   let audio = null;
   let pendingIntro = false;
   const CLIPS = ['vg-main', 'vg-products', 'vg-builder', 'vg-map', 'vg-services', 'vg-handoff', 'vg-teams', 'vg-tech',
-    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on', 'br-netcomm', 'br-zhone', 'br-tellabs'];
+    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on', 'br-netcomm', 'br-zhone', 'br-tellabs', 'fund-ca'];
   function stopAll() { if (synth) synth.cancel(); if (audio) { try { audio.pause(); } catch (e) { /* ignore */ } audio = null; } }
   function say(t, done, clip) {
     const my = ++gen;
@@ -526,22 +526,9 @@
     stopAll();
     if (!on) { caption(t, true); box.classList.remove('talk'); if (done) setTimeout(done, 400); return; }
     const speakSynth = () => {
+      // No recorded Brian clip for this line: show the words, stay silent (no robot voice).
       if (my !== gen) return;
-      if (!synth) { caption(t, true); end(); return; }
-      let i = 0;
-      const next = () => {
-        if (finished || my !== gen) return;
-        if (i >= parts.length) { end(); settle(); return; }
-        const line = parts[i++];
-        caption(line, true);
-        const u = new SpeechSynthesisUtterance(line);
-        if (voice) u.voice = voice;
-        u.rate = 1.02; u.pitch = 1.0;
-        u.onstart = () => box.classList.add('talk');
-        u.onend = next; u.onerror = next;
-        synth.speak(u);
-      };
-      next();
+      caption(t, true); box.classList.remove('talk'); end(); settle();
     };
     if (clip && CLIPS.indexOf(clip) >= 0) {
       const a = new Audio('assets/voice/' + clip + '.mp3');
@@ -606,7 +593,7 @@
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
     const brand = el.querySelector && el.querySelector('img[alt="NetComm"],img[alt="Zhone"],img[alt="Tellabs"]');
     if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.', null, 'br-' + brand.alt.toLowerCase()); return; }
-    if (/^(ubf|bead|bcp)/i.test((el.textContent || '').trim())) { say('Here is the broadband funding your customers can tap in ' + ({ u: 'Canada', b: /bcp/i.test(el.textContent) ? 'Australia' : 'the United States' })[(el.textContent.trim()[0] || '').toLowerCase()] + '.'); return; }
+    if (/^(ubf|bead|bcp)/i.test((el.textContent || '').trim())) { const tx = (el.textContent || '').trim(); const c = /^ubf/i.test(tx) ? 'ca' : /^bcp/i.test(tx) ? 'au' : 'us'; say('Here is the broadband funding your customers can tap in ' + ({ ca: 'Canada', us: 'the United States', au: 'Australia' })[c] + '.', null, 'fund-' + c); return; }
     const href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
     if (pendingIntro && !/\.dc\.html/.test(href)) { intro(); return; }
     const m = href.match(/^([A-Za-z]+)\.dc\.html/);
