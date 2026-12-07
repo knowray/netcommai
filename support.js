@@ -541,7 +541,7 @@
         if (fell || my !== gen) return; fell = true; audio = null;
         if (err && err.name === 'NotAllowedError') {
           // Browser blocked autoplay (page just opened): show the line and invite a tap, no robot voice.
-          caption(t, true); box.classList.remove('talk'); box.classList.add('ask'); pendingIntro = true; plays = Math.max(0, plays - 1);
+          caption(t, true); box.classList.remove('talk'); box.classList.add('ask'); pendingIntro = true; plays = Math.max(0, plays - 1); try { sessionStorage.removeItem('ncHeard_' + page); } catch (e2) { /* storage blocked */ }
           if (done) done();
           return;
         }
