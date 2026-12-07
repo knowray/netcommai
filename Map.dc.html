@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>How it all fits</title>
-<script src="./support.js?v=20261206e"></script>
+<script src="./support.js?v=20261206f"></script>
 </head>
 <body>
 <x-dc>
@@ -465,7 +465,7 @@ class Component extends DCLogic {
     const prem = en.find((v) => /(Premium|Enhanced)/i.test(v.name)); if (prem) return prem; return null; } catch (e) { return null; } }
   voiceList() { try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang)); } catch (e) { return []; } }
   pickedVoice() { const L = this.voiceList(); const r = L.find((v) => /Richard/i.test(v.name)); if (r) return r; return this.femaleVoice(); }
-  readOut(text) { this._rdText = text; try { const ss = window.speechSynthesis; ss.cancel(); const clean = String(text).replace(/\(Sample\)/g, '').replace(/→/g, ', then').replace(/·/g, ' ').replace(/Zhone/g, 'Zone').replace(/NetCommAI/g, 'NetComm A.I.').replace(/\s+/g, ' ').trim(); const fv = this.pickedVoice();
+  readOut(text) { this._rdText = text; return; /* browser read-aloud off: robotic without a live ElevenLabs voice */ try { const ss = window.speechSynthesis; ss.cancel(); const clean = String(text).replace(/\(Sample\)/g, '').replace(/→/g, ', then').replace(/·/g, ' ').replace(/Zhone/g, 'Zone').replace(/NetCommAI/g, 'NetComm A.I.').replace(/\s+/g, ' ').trim(); const fv = this.pickedVoice();
     const u = new SpeechSynthesisUtterance(clean); u.lang = 'en-US'; if (fv) { u.voice = fv; u.lang = fv.lang; } u.rate = 1.05; u.pitch = 0.9; ss.speak(u); } catch (e) {} }
   componentDidUpdate() { if (this.state.rd && this._curText && this._curText !== this._rdText) this.readOut(this._curText); }
   topbarVals() {
