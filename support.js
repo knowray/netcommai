@@ -537,7 +537,7 @@
         if (fell || my !== gen) return; fell = true; audio = null;
         if (err && err.name === 'NotAllowedError') {
           // Browser blocked autoplay (page just opened): show the line and invite a tap, no robot voice.
-          caption(t, true); box.classList.remove('talk'); box.classList.add('ask'); pendingIntro = true;
+          caption(t, true); box.classList.remove('talk'); box.classList.add('ask'); pendingIntro = true; plays = Math.max(0, plays - 1);
           if (done) done();
           return;
         }
@@ -560,7 +560,16 @@
     }
     if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
   }
-  function intro() { pendingIntro = false; box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase()); }
+  let plays = 0;
+  const PLAY_LIMIT = page === 'Map' ? 2 : Infinity;
+  function micGreen() { try { const c = window.ncComp; if (c && c.state && ('micOn' in c.state)) return !!c.state.micOn; } catch (e) { /* no mic */ } return true; }
+  function intro() {
+    if (!micGreen()) { stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
+    if (plays >= PLAY_LIMIT) return;
+    plays += 1;
+    pendingIntro = false;
+    box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase());
+  }
 
   box.querySelector('.nc-vg-play').addEventListener('click', (e) => { e.stopPropagation(); intro(); });
   tog.addEventListener('click', (e) => {
@@ -585,7 +594,7 @@
     if (!el && pendingIntro && !box.contains(e.target)) { intro(); return; }
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
-    if (label === 'microphone on or off') { intro(); return; }
+    if (label === 'microphone on or off') { setTimeout(() => intro(), 80); return; }
     if (label === 'voice mode on or off' && page !== 'Map') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); caption('Voice guide off.'); } return; }
     if (!on) return;
     if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.', null, 'go-pdf'); return; }
