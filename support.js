@@ -530,7 +530,7 @@
       caption(t, true); box.classList.remove('talk'); end(); settle();
     };
     if (clip && CLIPS.indexOf(clip) >= 0) {
-      const a = new Audio('assets/voice/' + clip + '.mp3?v=20261206j');
+      const a = new Audio('assets/voice/' + clip + '.mp3?v=20261207c');
       audio = a;
       let fell = false;
       const fallback = (err) => {
@@ -610,7 +610,14 @@
     if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.', null, 'go-pdf'); return; }
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
     const brand = el.querySelector && el.querySelector('img[alt="NetComm"],img[alt="Zhone"],img[alt="Tellabs"]');
-    if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.', null, 'br-' + brand.alt.toLowerCase()); return; }
+    if (brand) {
+      const BR = {
+        NetComm: 'Here is NetComm. NetComm products: AurusPRO 5G fixed wireless, the NF71 Wi-Fi 7 gateway, and G.fast to carry fibre speeds over existing copper.',
+        Zhone: 'Here is Zhone. Zhone products: Velocity OLTs, Helix Wi-Fi 7 ONTs, and Xtreme orchestration to run the whole fibre network.',
+        Tellabs: 'Here is Tellabs. Tellabs products: Optical LAN, with OLTs in the core, ONT 180C terminals at the desk, and the Panorama manager to run it all.'
+      };
+      say(BR[brand.alt] || ('Here is ' + brand.alt + '.'), null, 'br-' + brand.alt.toLowerCase()); return;
+    }
     if (/^(ubf|bead|bcp)/i.test((el.textContent || '').trim())) { const tx = (el.textContent || '').trim(); const c = /^ubf/i.test(tx) ? 'ca' : /^bcp/i.test(tx) ? 'au' : 'us'; say('Here is the broadband funding your customers can tap in ' + ({ ca: 'Canada', us: 'the United States', au: 'Australia' })[c] + '.', null, 'fund-' + c); return; }
     const href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
     if (pendingIntro && !/\.dc\.html/.test(href)) { intro(); return; }
