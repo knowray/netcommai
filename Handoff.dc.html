@@ -101,7 +101,7 @@ a{color:#0A6E8F}a:hover{color:#06142B}
         <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">SUGGESTED SOLUTION</span><span style="font-size:15px;color:#06142B;line-height:1.5">Zhone fibre to the town, NetComm fixed wireless to the homes with Wi-Fi 7 inside, and Tellabs Optical LAN for the school.</span></div>
         <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">PRODUCTS</span><span style="font-size:15px;color:#06142B;line-height:1.5">Zhone Velocity · NetComm AurusPRO · NetComm NF71 · Tellabs Optical LAN</span></div>
         <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8;align-items:center"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700">WHAT YOU'D LIKE<br><span style="font-weight:500;letter-spacing:0;color:#4A5B78">Pick any</span></span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{wants}}" as="w" hint-placeholder-count="4"><button onClick="{{w.pick}}" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;border-radius:999px;padding:6px 14px;cursor:pointer;background:{{w.bg}};color:{{w.fg}};border:1.5px solid {{w.bd}}">{{w.t}}</button></sc-for></div></div>
-      <textarea rows="3" aria-label="Additional comments for the specialist" placeholder="Additional comments for the specialist…" style="margin-top:14px;box-sizing:border-box;width:100%;min-height:86px;resize:none;border:1.5px solid #06142B;border-radius:16px;padding:12px 16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#06142B;background:#FFFFFF;outline:none"></textarea>
+      <textarea rows="3" aria-label="Additional comments for the specialist" placeholder="Additional comments for the specialist…" style="margin-top:14px;box-sizing:border-box;width:100%;min-height:86px;resize:none;border:1.5px solid #06142B;border-radius:16px;padding:12px 16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#06142B;background:#FFFFFF;outline:none">{{cmt}}</textarea>
       <sc-if value="{{hasReq}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;background:{{reqBg}};border:1px solid {{reqBd}};border-radius:14px;padding:12px 14px;font-size:13.5px;color:#06142B;line-height:1.5">{{reqText}}</div></sc-if>
       <div style="margin-top:auto;padding-top:14px;display:flex;gap:10px;align-items:center">
         <button onClick="{{doSend}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:700;border:none;border-radius:12px;padding:12px 22px;cursor:pointer;background:#06142B;color:#FFFFFF">{{sendLbl}}</button>
@@ -220,6 +220,7 @@ class Component extends DCLogic {
   }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
   renderVals() {
+    if (!this._cmtL) { this._cmtL = true; document.addEventListener('input', (e) => { if (e.target && e.target.getAttribute && e.target.getAttribute('aria-label') === 'Additional comments for the specialist') this.state.cmt = e.target.value; }); }
     if (!this._armed) { this._armed = true; this.armBanner(); }
     return {
       resetView: () => this.resetView(),
@@ -236,6 +237,7 @@ class Component extends DCLogic {
       doBook: () => { this.skipClose = true; this.setState({ conn: 'book' }); },
       hasConn: !!this.state.conn,
       hasReq: !!this.state.req,
+      cmt: this.state.cmt || '',
       reqBg: this.state.req === 'sent' ? 'rgba(43,212,125,0.1)' : '#EAF7FB', reqBd: this.state.req === 'sent' ? 'rgba(43,212,125,0.55)' : '#9ED8EA',
       reqText: this.state.req === 'sent' ? '✓ Sent. The regional sales engineer has your request, and a copy is on its way to your inbox. You’ll hear back ' + (this.state.ah ? 'from 8:00 your time.' : 'within the hour.') + ' (Sample)' : 'Ready to send (edit anything above first): rural broadband for about 500 homes plus a school campus · Zhone Velocity, NetComm AurusPRO and NF71, Tellabs Optical LAN · You asked for: ' + ((this.state.want || []).join(', ') || 'nothing picked yet') + (this.state.cmt ? ' · Your note: “' + this.state.cmt + '”' : ''),
       sendLbl: this.state.req === 'sent' ? 'Sent ✓' : 'Send to specialist',
