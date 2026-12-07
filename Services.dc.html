@@ -80,9 +80,9 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
     </div>
     <span></span>
   </div>
-    <span style="position:relative;z-index:6;font-size:13px;color:#C9D6EA;margin-top:12px">{{audLabel}}</span>
     <div style="position:relative;z-index:6;display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
-      <div style="display:flex;flex-direction:column;gap:8px;max-width:820px">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:820px;margin-top:14px">
+        <span style="font-size:13px;color:#7FE3F7;font-weight:600">{{audLabel}}</span>
         <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:600;line-height:1.1">{{audTitle}}</h1>
         <span style="font-size:16px;color:#C9D6EA;line-height:1.4">{{audSub}}</span>
       </div>
@@ -157,7 +157,7 @@ class Component extends DCLogic {
   audVals() {
     const t = this.state.aud === 'team';
     return {
-      audLabel: t ? 'For the group’s own teams · proven here first, then offered to customers' : 'For customers already running NetComm, Zhone and Tellabs',
+      audLabel: t ? 'For the group’s own teams' : 'For customers of NetComm, Zhone and Tellabs',
       audTitle: t ? 'AI working for our own teams first' : 'AI for the network you already trust us in',
       audSub: t ? 'Every service starts inside the group, on our own sales, proposals, support and engineering work. What proves itself here becomes a service for customers.' : 'Every business should be using some AI. Most don’t know where to start. We’ll work it out with you, on the network you already trust us on.',
       custBg: t ? 'transparent' : '#19C3E6', custFg: t ? '#FFFFFF' : '#06142B', teamBg: t ? '#19C3E6' : 'transparent', teamFg: t ? '#06142B' : '#FFFFFF',
