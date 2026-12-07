@@ -514,7 +514,7 @@
   let audio = null;
   let pendingIntro = false;
   const CLIPS = ['vg-main', 'vg-products', 'vg-builder', 'vg-map', 'vg-services', 'vg-handoff', 'vg-teams', 'vg-tech',
-    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on', 'br-netcomm', 'br-zhone', 'br-tellabs', 'fund-ca'];
+    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on', 'br-netcomm', 'br-zhone', 'br-tellabs', 'fund-ca', 'vg-index'];
   function stopAll() { if (synth) synth.cancel(); if (audio) { try { audio.pause(); } catch (e) { /* ignore */ } audio = null; } }
   function say(t, done, clip) {
     const my = ++gen;
@@ -530,7 +530,7 @@
       caption(t, true); box.classList.remove('talk'); end(); settle();
     };
     if (clip && CLIPS.indexOf(clip) >= 0) {
-      const a = new Audio('assets/voice/' + clip + '.mp3');
+      const a = new Audio('assets/voice/' + clip + '.mp3?v=20261206j');
       audio = a;
       let fell = false;
       const fallback = (err) => {
