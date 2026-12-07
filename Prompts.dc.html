@@ -161,7 +161,7 @@ class Component extends DCLogic {
     if (!this._armed) { this._armed = true; this.armBanner(); }
     const T = { Sales: ['#E3F6EC', '#14653A'], Marketing: ['#FFF1DB', '#7A4A00'], Proposals: ['#EDE9FB', '#4B3A8C'], Support: ['#E6F6FB', '#0A5A73'], Engineering: ['#E7EEF8', '#33415C'], Operations: ['#FDE8EC', '#8A2234'], Compliance: ['#EEF5E1', '#3F5A12'] };
     const f = this.state.filter || 'All';
-    const mk = (list) => list.filter((q) => f === 'All' || q[0] === f).map(([team, t, n]) => ({ team, t, used: n === 'L' ? '★ Leading edge: what award-winning operators do' : 'Reused by ' + n + ' teams', bg: T[team][0], fg: T[team][1], label: this.state.copied === t ? 'Copied' : 'Copy', copy: () => { this.skipClose = true; this.setState({ copied: t }); } }));
+    const mk = (list) => list.filter((q) => f === 'All' || q[0] === f).map(([team, t, n]) => ({ team, t, used: n === 'L' ? '★ Leading edge' : 'Reused by ' + n + ' teams', bg: T[team][0], fg: T[team][1], label: this.state.copied === t ? 'Copied' : 'Copy', copy: () => { this.skipClose = true; this.setState({ copied: t }); } }));
     return {
       resetView: () => this.resetView(),
       ...this.panelVals(['Sales prompts', 'Technical prompts', 'Share a prompt']),
