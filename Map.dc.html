@@ -601,7 +601,7 @@ class Component extends DCLogic {
     const mgrs = [...new Set(PP.map((n) => n.m).filter(Boolean))];
     const sheetVals = { bwSheet: !!st.bw && !!st.bwSheet, bwCanvas: !st.bwSheet, bwSheetLbl: st.bwSheet ? '← Back to the design' : 'Make the solution sheet',
       bwSheetT: () => { this.skipClose = true; this._bwDrag = null; this.setState({ bwSheet: !this.state.bwSheet, bwLm: false, bwFrom: null }); },
-      shLogos: brandsUsed.map((b) => ({ n: b, logo: ({ NetComm: 'assets/logo-netcomm-mark.svg', Zhone: 'assets/logo-zhone-mark.png', Tellabs: 'assets/logo-tellabs-mark.svg' })[b] })),
+      shLogos: brandsUsed.map((b) => ({ n: b, logo: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[b] })),
       shTitle: PP.map((n) => n.b + ' ' + n.name).join(' + ') + (cuN ? ' for ' + cuN.name.toLowerCase() : ''),
       shSub: PP.length + ' parts from ' + brandsUsed.length + (brandsUsed.length === 1 ? ' company' : ' companies') + ' in the group, one design, one bill of materials (sample)',
       shChain: [...PP.map((n) => ({ k: n.k, n: n.name, bd: '#C3D1E4' })), ...(cuN ? [{ k: 'CUSTOMERS', n: cuN.name, bd: '#9FDDEC' }] : [])].map((c, i, a) => ({ ...c, arrow: i < a.length - 1 })),
