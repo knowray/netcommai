@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>NetCommAI home</title>
-<script src="./support.js?v=20261207c"></script>
+<script src="./support.js?v=20261207d"></script>
 </head>
 <body>
 <x-dc>
@@ -147,7 +147,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { brand: null, banner: true, micOn: true, focus: null, ctry: null, spkOff: true }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { brand: null, banner: true, micOn: false, focus: null, ctry: null, spkOff: true }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   startTour() {
     if (this._tourStarted) return; this._tourStarted = true;
@@ -199,7 +199,7 @@ class Component extends DCLogic {
       toggleSum: () => { this.skipClose = true; this.setState({ sumOpen: !this.state.sumOpen }); },
       barsL: [6, 10, 16, 28, 44, 22, 58, 34, 18, 40, 14, 8].map((h, i) => ({ h, o: 0.35 + i * 0.05 })),
       barsR: [8, 14, 40, 18, 34, 58, 22, 44, 28, 16, 10, 6].map((h, i) => ({ h, o: 0.9 - i * 0.05 })),
-      micFill: this.state.micOn ? '#4FD8F5' : '#2C6E8F', waveOn: this.state.micOn ? 'on' : '', micOn: !!this.state.micOn, micOff: !this.state.micOn, micBg: this.state.micOn ? '#2BD47D' : 'rgba(255,107,107,0.15)', spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); },
+      micFill: this.state.micOn ? '#4FD8F5' : '#2C6E8F', waveOn: (this.state.micOn || this.state.talking) ? 'on' : '', micOn: !!this.state.micOn, micOff: !this.state.micOn, micBg: this.state.micOn ? '#2BD47D' : 'rgba(255,107,107,0.15)', spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); },
       listenLabel: this.state.micOn ? 'LISTENING…' : 'TAP THE MIC TO SPEAK',
       toggleMic: () => { this.skipClose = true; this.setState({ micOn: !this.state.micOn }); }
     };
