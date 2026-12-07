@@ -168,7 +168,7 @@
     if (narrow) b.style.position = 'static';
     document.body.appendChild(b);
     if (!narrow) document.body.style.paddingBottom = '40px';
-    document.documentElement.style.background = /Main\.dc\.html|\/$/.test(location.pathname) ? '#FFFFFF' : '#06142B';
+    document.documentElement.style.background = '#06142B';
   }
 
   /* ---------- Screenshot to PDF ---------- */
