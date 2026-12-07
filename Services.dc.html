@@ -86,28 +86,28 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
         <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:600;line-height:1.1">{{audTitle}}</h1>
         <span style="font-size:16px;color:#C9D6EA;line-height:1.4">{{audSub}}</span>
       </div>
-      <div role="group" aria-label="Who the services are for" style="display:flex;gap:6px;flex-shrink:0;margin-right:250px"><button onClick="{{pick_isp}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_isp}};color:{{fg_isp}}">For ISPs</button><button onClick="{{pick_biz}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_biz}};color:{{fg_biz}}">For businesses</button><button onClick="{{pick_team}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_team}};color:{{fg_team}}">For our teams</button></div>
+      <div role="group" aria-label="Who the services are for" style="display:flex;gap:6px;flex-shrink:0;margin-right:250px"><button onClick="{{pick_isp}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_isp}};color:{{fg_isp}}">For ISPs</button><button onClick="{{pick_biz}}" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid #19C3E6;background:{{bg_biz}};color:{{fg_biz}}">For businesses</button></div>
     </div>
   </div>
 
-  <div style="flex-grow:1;padding:16px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start;background:#F3F7FC">
-    <sc-for list="{{svc}}" as="s" hint-placeholder-count="6">
-      <div style="background:#FFFFFF;border:1.5px solid #C3D1E4;border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:5px">
-        <div style="display:flex;align-items:center;gap:10px"><div style="flex-shrink:0;width:32px;height:32px;border-radius:9px;background:#EAF7FB;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6E8F" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M8 12h8M12 8v8"></path></svg></div><span style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;line-height:1.2">{{s.t}}</span></div>
-        <span style="font-size:13px;color:#33415C;line-height:1.4">{{s.d}}</span>
-        <sc-for list="{{s.items}}" as="it" hint-placeholder-count="0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #EEF2F8"><span style="font-size:13px;font-weight:600;color:#06142B">{{it.n}}</span><span style="flex-shrink:0;font-size:10.5px;font-weight:600;border-radius:999px;padding:{{it.pad}};background:{{it.bg}};color:{{it.fg}}">{{it.src}}</span></div></sc-for>
-        <span style="font-size:12.5px;color:#0A6E8F;font-weight:600">{{s.who}}</span>
+  <div style="flex-grow:1;background:#F3F7FC;padding:0 48px 24px;display:flex;flex-direction:column;gap:16px">
+    <div role="tablist" style="display:flex;gap:28px;border-bottom:1px solid #DCE5F1;align-items:center"><button onClick="{{tab_svc}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_svc}};color:{{tc_svc}};padding:10px 2px;cursor:pointer">Services</button><button onClick="{{tab_ag}}" style="font-family:Inter,sans-serif;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid {{tb_ag}};color:{{tc_ag}};padding:10px 2px;cursor:pointer">Agents</button><a href="Teams.dc.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#0A6E8F;text-decoration:none">What our own teams use →</a></div>
+    <sc-if value="{{onSvc}}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+      <sc-for list="{{svc}}" as="s" hint-placeholder-count="6">
+        <div style="background:#FFFFFF;border:1.5px solid {{s.bc}};border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;line-height:1.2;color:#06142B">{{s.t}}</span><span style="flex-shrink:0;display:{{s.hd}};font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 9px;background:#FFE7A8;color:#6B4300">HOTTEST</span></div>
+          <span style="font-size:14px;color:#33415C;line-height:1.5">{{s.d}}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><sc-for list="{{s.chips}}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:{{c.bg}};color:{{c.fg}}">{{c.n}}</span></sc-for></div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{onAg}}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:start">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <sc-for list="{{agents}}" as="a" hint-placeholder-count="8"><div style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;color:#06142B">{{a.n}}</span><span style="font-size:13px;line-height:1.45;color:#4A5B78">{{a.d}}</span></div></sc-for>
       </div>
-    </sc-for>
-  </div>
-  <div style="padding:6px 48px 20px;background:#F3F7FC;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:start">
-    <section style="display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600">{{agTitle}}</span><a href="Agents.dc.html" style="font-size:13px;font-weight:600;color:#0A6E8F;text-decoration:none;white-space:nowrap">See every agent →</a></div>
-      <span style="font-size:13px;color:#33415C;margin-top:-6px">{{agSub}}</span>
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
-        <sc-for list="{{agents}}" as="a" hint-placeholder-count="12"><div style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:3px"><span style="align-self:flex-start;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:{{a.bg}};color:{{a.fg}}">{{a.team}}</span><span style="font-size:13.5px;font-weight:600;color:#06142B">{{a.n}}</span><span style="font-size:12px;line-height:1.35;color:#4A5B78">{{a.d}}</span></div></sc-for>
-      </div>
-    </section>
     <section style="background:#06142B;border:1px solid #19C3E6;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;color:#E2EAF6">
       <span style="align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;color:#06142B;background:#19C3E6;border-radius:999px;padding:3px 10px">ZHONE XTREMEAI</span>
       <span style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:#FFFFFF;margin-top:4px">{{xTitle}}</span>
@@ -115,6 +115,8 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
       <div style="display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid rgba(127,227,247,0.2)"><span style="font-size:13px;font-weight:600;color:#7FE3F7">XtremeAI Sentinels</span><span style="font-size:11.5px;line-height:1.35;color:#C9D6EA">AI agents on every device, any vendor</span></div><div style="display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid rgba(127,227,247,0.2)"><span style="font-size:13px;font-weight:600;color:#7FE3F7">XtremeAI EyeQ</span><span style="font-size:11.5px;line-height:1.35;color:#C9D6EA">Network health score and capacity forecasts</span></div><div style="display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid rgba(127,227,247,0.2)"><span style="font-size:13px;font-weight:600;color:#7FE3F7">XtremeAI Automation</span><span style="font-size:11.5px;line-height:1.35;color:#C9D6EA">Provisioning, with a person approving</span></div><div style="display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid rgba(127,227,247,0.2)"><span style="font-size:13px;font-weight:600;color:#7FE3F7">XtremeAI Impact</span><span style="font-size:11.5px;line-height:1.35;color:#C9D6EA">Root cause and fewer alarms, into Salesforce or Jira</span></div><div style="display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid rgba(127,227,247,0.2)"><span style="font-size:13px;font-weight:600;color:#7FE3F7">XtremeAI Omni</span><span style="font-size:11.5px;line-height:1.35;color:#C9D6EA">Optical planning, speed tests, BEAD and CRTC reports</span></div><div style="display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid rgba(127,227,247,0.2)"><span style="font-size:13px;font-weight:600;color:#7FE3F7">XtremeAI Worx</span><span style="font-size:11.5px;line-height:1.35;color:#C9D6EA">The NOC in the field technician’s pocket</span></div>
       <a href="https://zhone.com/zhone-xtremeai/" target="_blank" rel="noopener" style="margin-top:8px;align-self:flex-start;font-size:12.5px;font-weight:600;color:#06142B;background:#19C3E6;border-radius:999px;padding:6px 12px;text-decoration:none">See XtremeAI on zhone.com</a>
     </section>
+    </div>
+    </sc-if>
   </div>
   <div aria-hidden="true" style="position:absolute;right:14px;bottom:8px;z-index:30;pointer-events:none;font-family:Inter,sans-serif;font-size:11px;color:#C9D6EA;background:rgba(6,20,43,0.6);border-radius:999px;padding:3px 10px">Concept mockup · sample data · for discussion only</div>
 </div>
@@ -156,84 +158,65 @@ class Component extends DCLogic {
   }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
   audVals() {
-    const v = this.state.aud;
+    const v = this.state.aud === 'biz' ? 'biz' : 'isp', t = this.state.tab === 'ag' ? 'ag' : 'svc';
     const TX = {
-      isp: ['For operators and ISPs on NetComm, Zhone and Tellabs', 'AI for the network you already trust us in', 'Win and keep subscribers, run the network, win funding. Every business should be using some AI; we’ll work it out with you, on the network you already trust us on.'],
-      biz: ['For hotels, campuses, hospitals and offices', 'AI for the building network you run', 'You don’t sell subscribers. You need a network that stays up, staff who get answers fast, and a safe first step into AI, on the Optical LAN and Wi-Fi you already bought from us.'],
-      team: ['For the group’s own teams', 'AI working for our own teams first', 'Every service starts inside the group, on our own sales, proposals, support and engineering work. What proves itself here becomes a service for customers.']
+      isp: ['For operators and ISPs on NetComm, Zhone and Tellabs', 'AI for the network you already trust us in', 'Six services that answer every call, keep the network healthy and grow the business, on the network you already run.'],
+      biz: ['For hotels, campuses, hospitals and offices', 'AI for the building network you run', 'A voice that answers every call, a network that watches itself, and a safe first step into AI, on the Optical LAN and Wi-Fi you already have.']
     };
-    const out = { audLabel: TX[v][0], audTitle: TX[v][1], audSub: TX[v][2] };
-    ['isp', 'biz', 'team'].forEach((k) => { out['bg_' + k] = v === k ? '#19C3E6' : 'transparent'; out['fg_' + k] = v === k ? '#06142B' : '#FFFFFF'; out['pick_' + k] = () => { this.skipClose = true; this.setState({ aud: k }); }; });
+    const out = { audLabel: TX[v][0], audTitle: TX[v][1], audSub: TX[v][2], onSvc: t === 'svc', onAg: t === 'ag' };
+    ['isp', 'biz'].forEach((k) => { out['bg_' + k] = v === k ? '#19C3E6' : 'transparent'; out['fg_' + k] = v === k ? '#06142B' : '#FFFFFF'; out['pick_' + k] = () => { this.skipClose = true; this.setState({ aud: k }); }; });
+    ['svc', 'ag'].forEach((k) => { out['tb_' + k] = t === k ? '#19C3E6' : 'transparent'; out['tc_' + k] = t === k ? '#06142B' : '#6A7C99'; out['tab_' + k] = () => { this.skipClose = true; this.setState({ tab: k }); }; });
     return out;
   }
   renderVals() {
-    const SRC = { NetCommAI: ['#E6F6FB', '#0A5A73'], XtremeAI: ['#06142B', '#7FE3F7'], NetComm: ['#E7EEF8', '#33415C'], Zhone: ['#E7EEF8', '#33415C'], Tellabs: ['#E7EEF8', '#33415C'], 'Group team': ['#FFF1DB', '#7A4A00'] };
-    const G = (t, d, who, items) => ({ t, d, who, items: items.map(([n, src]) => src === 'NetCommAI' ? ({ n, src: '', bg: 'transparent', fg: 'transparent', pad: '0' }) : ({ n, src, bg: SRC[src][0], fg: SRC[src][1], pad: '2px 8px' })) });
-    const GOALS = [
-      G('Win new subscribers', 'Find the homes and businesses ready to buy, and reach them first.', 'For operators and ISPs', [['AI front door for your subscribers', 'NetCommAI'], ['Upgrade finder from your own network data', 'XtremeAI'], ['Campaigns in a box, under your brand', 'NetCommAI'], ['Buying signals for business customers', 'NetCommAI']]),
-      G('Keep subscribers happy', 'Fix problems before customers call, and make home Wi-Fi a reason to stay.', 'Fewer calls, fewer truck rolls, less churn', [['24/7 AI help desk for your subscribers', 'NetCommAI'], ['Complaint prevention: who will call this week', 'XtremeAI'], ['Managed Wi-Fi 7 gateways over TR-369', 'NetComm'], ['Backup internet over 5G fixed wireless', 'NetComm']]),
-      G('Run the network', 'One AI that watches, explains and fixes the network, with a person approving every change.', 'Private AI, on your servers or as SaaS', [['Network health score and capacity forecasts', 'XtremeAI'], ['Root cause and fewer alarms', 'XtremeAI'], ['Provisioning with approvals', 'XtremeAI'], ['Field technician app', 'XtremeAI']]),
-      G('Win funding and bids', 'More applications won, with less of your team’s time.', 'UBF, BEAD and state programs', [['Funding application helper', 'NetCommAI'], ['BEAD and CRTC compliance reports', 'XtremeAI'], ['Tender and RFP drafter', 'NetCommAI'], ['Before-and-after coverage maps', 'Zhone']]),
-      G('Run the business', 'Agents for your own sales, support and office work, so a small team does more.', 'Each team switches on what it needs', [['Staff assistant for quotes and procedures', 'NetCommAI'], ['Case summaries before every support call', 'NetCommAI'], ['Win/loss from every closed deal', 'NetCommAI'], ['One board that watches every agent', 'NetCommAI']]),
-      G('Grow with the group', 'Our teams coach yours, and ISPs learn from each other.', 'Start with a short trial', [['Marketing coaches your marketers', 'Group team'], ['Support coaches your help desk', 'Group team'], ['Training films for installers and staff', 'Group team'], ['A community board for ISPs', 'Group team']])
+    const SRC = { XtremeAI: ['#06142B', '#7FE3F7'], NetComm: ['#E7EEF8', '#33415C'], Zhone: ['#E7EEF8', '#33415C'], Tellabs: ['#E7EEF8', '#33415C'], 'Group team': ['#FFF1DB', '#7A4A00'] };
+    const S = (t, d, chips, hot) => ({ t, d, hd: hot ? 'inline-block' : 'none', bc: hot ? '#19C3E6' : '#C3D1E4', chips: chips.map((n) => ({ n, bg: SRC[n][0], fg: SRC[n][1] })) });
+    const ISP = [
+      S('AI voice agent on your support line', 'Answers every subscriber call, day and night, in a natural voice. Knows if their street has an outage, books the install or the tech visit, and hands to a person with the notes already written.', ['XtremeAI', 'Group team'], true),
+      S('A network that explains and fixes itself', 'One health score for the whole network, root cause instead of alarm storms, and fixes ready to run. A person approves every change.', ['XtremeAI']),
+      S('Know who will call, leave or upgrade', 'Every week, from your own network data: the homes about to complain, the ones about to leave, and the ones ready for a faster plan.', ['XtremeAI']),
+      S('Win the funding, then prove it', 'Applications and BEAD, CRTC and UBF reports drafted from real network data, with coverage maps before and after.', ['XtremeAI', 'Zhone']),
+      S('A home bundle subscribers pay for', 'Managed Wi-Fi 7 plus 5G backup internet, run from one screen, so home Wi-Fi becomes a reason to stay.', ['NetComm']),
+      S('Our teams coach yours', 'Group marketing, support and field teams train yours, and ISPs share what works on one community board.', ['Group team'])
     ];
     const BIZ = [
-      G('Answer guests and visitors', 'Front-desk questions answered day and night, in their language, and handed to staff when it matters.', 'Hotels, clinics, campuses', [['24/7 AI front desk for guests and visitors', 'NetCommAI'], ['Wi-Fi help that answers before they call', 'NetCommAI'], ['Requests routed to the right staff member', 'NetCommAI'], ['Weekly summary of reviews and complaints', 'NetCommAI']]),
-      G('Keep the building network up', 'Problems found and explained before guests, patients or students notice.', 'On the Optical LAN you already run', [['Health alerts before anyone notices', 'XtremeAI'], ['Root cause in plain words for your IT person', 'XtremeAI'], ['Optical LAN management and updates', 'Tellabs'], ['Changes made only after a person approves', 'XtremeAI']]),
-      G('Stay secure and compliant', 'Fewer surprises from security news, privacy rules and audits.', 'Plain answers, no jargon', [['Security news: does it affect us?', 'NetCommAI'], ['Privacy and card-payment rule watch', 'NetCommAI'], ['A log of every change and who approved it', 'XtremeAI'], ['Firmware and patch reminders', 'Tellabs']]),
-      G('Plan upgrades and new builds', 'Know what to upgrade, when, and what it will cost, before peak season.', 'Renovations, new wings, events', [['Capacity forecast for busy seasons and events', 'XtremeAI'], ['Upgrade plan drafted for your budget', 'NetCommAI'], ['Wi-Fi 7 refresh', 'NetComm'], ['Coverage map before and after', 'Zhone']]),
-      G('Run the office', 'General agents that save every department hours each week.', 'Each department switches on what it needs', [['Staff assistant for policies and procedures', 'NetCommAI'], ['Meeting and email summaries', 'NetCommAI'], ['Quotes, letters and reports drafted', 'NetCommAI'], ['Invoice and expense checks', 'NetCommAI']]),
-      G('Start safely with AI', 'A first step that keeps your data private and your staff on side.', 'Start with a short trial', [['AI readiness check of your business', 'Group team'], ['Private AI on your own servers', 'XtremeAI'], ['Short training films for staff', 'Group team'], ['30-day trial on one department', 'Group team']])
+      S('AI voice front desk', 'Answers every call in the caller’s language: bookings, room requests, wake-up calls, appointments and directions. Hands to staff with the notes when a person is needed.', ['Tellabs', 'Group team'], true),
+      S('A building network that watches itself', 'Problems found and explained in plain words before guests, patients or students notice. A person approves every change.', ['Tellabs', 'XtremeAI']),
+      S('Secure without an IT department', 'When security news breaks: does it affect us, and what do we do? Patches, firmware and a record of every change.', ['Tellabs']),
+      S('Ready for the busy season', 'Capacity forecasts before events and peak weeks, and a costed upgrade plan for Wi-Fi 7 and new wings.', ['XtremeAI', 'NetComm', 'Zhone']),
+      S('Private AI for your staff', 'Staff ask questions of your own manuals, policies and contracts. It runs on your own servers, so nothing leaves the building.', []),
+      S('Start with a 30-day trial', 'A readiness check, one department, short training films for staff, and a clear yes or no at the end.', ['Group team'])
     ];
-    const AGB = [
-      ['Front desk', 'Guest and visitor answers', 'Hours, Wi-Fi, directions and bookings, any time, any language.'],
-      ['Front desk', 'Request router', 'Turns a guest or visitor request into a ticket for the right person.'],
-      ['Sales', 'Quote and proposal drafter', 'Group bookings, events and contracts, drafted from your templates.'],
-      ['Sales', 'Follow-up writer', 'Drafts the next email after every enquiry, ready to send.'],
-      ['Office', 'Meeting summaries', 'Decisions and to-dos from every meeting, sent to the people who own them.'],
-      ['Office', 'Inbox triage', 'Sorts shared inboxes and drafts the routine replies.'],
-      ['Finance', 'Invoice checker', 'Flags duplicate, late or unusual invoices before they are paid.'],
-      ['Finance', 'Monthly report writer', 'Plain-language monthly report from your own numbers.'],
-      ['HR', 'Policy and onboarding helper', 'New staff ask questions and get answers from your handbook.'],
-      ['HR', 'Training quizzes', 'Short quizzes from your procedures, so training sticks.'],
-      ['IT', 'Network issue explainer', 'Why the Wi-Fi was slow, in words a manager understands.'],
-      ['IT', 'Vendor and contract watch', 'Renewals, warranties and support dates, flagged in time.']
+    const AISP = [
+      ['Voice agent', 'Answers subscriber calls 24/7 and books installs and visits.'],
+      ['Help desk chat', 'Website and app answers under your own brand.'],
+      ['Outage notifier', 'Tells affected homes before they call, and again when it’s fixed.'],
+      ['Churn radar', 'Flags the subscribers likely to leave, with the reason.'],
+      ['Upgrade finder', 'Finds homes ready for a faster plan or Wi-Fi 7.'],
+      ['Funding writer', 'Drafts applications and compliance reports from network data.'],
+      ['Tender drafter', 'First drafts of business and municipal bids.'],
+      ['Field tech helper', 'The fix, the history and the parts, on the technician’s phone.']
     ];
-    const T = { 'Front desk': ['#E6F6FB', '#0A5A73'], Office: ['#E7EEF8', '#33415C'], Finance: ['#EEF5E1', '#3F5A12'], HR: ['#FFF1DB', '#7A4A00'], IT: ['#EDE9FB', '#4B3A8C'], Sales: ['#E3F6EC', '#14653A'], Marketing: ['#FFF1DB', '#7A4A00'], Proposals: ['#EDE9FB', '#4B3A8C'], Support: ['#E6F6FB', '#0A5A73'], Engineering: ['#E7EEF8', '#33415C'], Operations: ['#FDE8EC', '#8A2234'], Compliance: ['#EEF5E1', '#3F5A12'] };
-    const AG = [
-      ['Sales', 'Buying signals', 'Spots accounts showing intent: tenders, funding wins, hiring, news.'],
-      ['Sales', 'CRM on autopilot', 'Keeps Salesforce up to date and drafts follow-ups to send.'],
-      ['Sales', 'Win/loss capture', 'Why deals are won and lost, from short forms and call notes.'],
-      ['Proposals', 'Tender and RFP responder', 'First drafts from approved knowledge; gaps flagged, no prices.'],
-      ['Marketing', 'Campaign from real questions', 'This week’s customer questions become next week’s campaign.'],
-      ['Marketing', 'Market research by country', 'Demand, rules and competitors, market by market.'],
-      ['Marketing', 'Rapid response', 'News to an approved position to a full content pack, in hours.'],
-      ['Marketing', 'Content gaps', 'Questions the website can’t answer yet.'],
-      ['Support', 'Case summary', 'Read-only summary and likely fix before an engineer picks up.'],
-      ['Engineering', 'Field lessons', 'Fixes and install lessons kept where everyone can find them.'],
-      ['Compliance', 'Release and rule watch', 'Rule changes by market, including the US router rules.'],
-      ['Operations', 'Agent tracker', 'Every agent: what it did, what it cost, what waits for approval.']
+    const ABIZ = [
+      ['Voice front desk', 'Answers calls 24/7 in the caller’s language and routes requests.'],
+      ['Guest and visitor chat', 'Wi-Fi, hours, directions and bookings, on any screen.'],
+      ['Request router', 'Turns a call or message into a ticket for the right person.'],
+      ['Network explainer', 'Why the Wi-Fi was slow, in words a manager understands.'],
+      ['Security news check', 'Does this week’s news affect us, and what to do.'],
+      ['Policy assistant', 'Staff questions answered from your own handbook.'],
+      ['Quote and contract drafter', 'Group bookings, events and contracts from your templates.'],
+      ['Invoice checker', 'Flags duplicate, late or unusual invoices before payment.']
     ];
-    const tm = this.state.aud === 'team', bz = this.state.aud === 'biz';
-    const TEAM = [
-      { t: 'Front-door answers', d: 'Answers carriers, installers and enterprises 24/7 across the NetComm, Zhone and Tellabs sites, then hands a one-page brief to the right team.', who: 'Available now · Sales and marketing' },
-      { t: 'Tender and RFP drafter', d: 'First drafts from approved product knowledge and past winning bids; gaps flagged, pricing left to people.', who: 'Available now · Proposals' },
-      { t: 'Case summaries and early warning', d: 'A read-only summary before an engineer picks up the case, and a flag on customers whose service is slipping.', who: 'Available now · Support' },
-      { t: 'Win/loss capture', d: 'Short forms when a deal closes in Salesforce, turned into why we win, why we lose and what to build.', who: 'Available now · Sales' },
-      { t: 'Rapid response', d: 'Security or industry news to an approved position, then a blog, posts, a sales email and a video script, in hours.', who: 'Available now · Marketing' },
-      { t: 'Field lessons keeper', d: 'Fixes and install lessons kept as searchable notes as people work, so know-how stays when people move on.', who: 'Available now · Engineering' }
-    ];
+    const bz = this.state.aud === 'biz';
     if (!this._armed) { this._armed = true; this.armBanner(); }
     return {
       resetView: () => this.resetView(),
-      ...this.panelVals(['AI help desk', 'Network upgrades', 'Front door']),
+      ...this.panelVals(['Voice agent', 'Network health', 'Free trial']),
       ...this.topbarVals(),
       ...this.audVals(),
-      agTitle: tm ? 'Every agent our teams use' : bz ? 'General agents any business can switch on' : 'Agents your teams can switch on',
-      agSub: tm ? 'The same agents shown on the teams page, running on the group’s own work first.' : bz ? 'No subscriber tools here: everyday agents for the front desk, office, finance, HR and IT.' : 'The agents our own teams run, set up for your sales, marketing, proposals and support. Each team chooses which to switch on.',
-      xTitle: tm ? 'Network agents we sell' : bz ? 'AI for your building network' : 'AI for your network',
-      agents: (bz ? AGB : AG).map(([team, n, d]) => ({ team, n, d, bg: T[team][0], fg: T[team][1] })),
-      svc: (tm ? TEAM.map((x) => ({ ...x, items: [] })) : bz ? BIZ : GOALS),
+      xTitle: bz ? 'AI for your building network' : 'AI for your network',
+      agents: (bz ? ABIZ : AISP).map(([n, d]) => ({ n, d })),
+      svc: bz ? BIZ : ISP
     };
   }
 }
