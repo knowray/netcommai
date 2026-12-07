@@ -576,7 +576,7 @@
   box.querySelector('.nc-vg-play').addEventListener('click', (e) => { e.stopPropagation(); intro(); });
   tog.addEventListener('click', (e) => {
     e.stopPropagation(); on = !on; store.set(on); paintTog();
-    if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); box.classList.remove('talk'); caption('Voice guide off.'); }
+    if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { gen++; stopAll(); box.classList.remove('talk'); caption('Voice guide off.'); }
   });
   box.querySelector('.nc-vg-x').addEventListener('click', (e) => { e.stopPropagation(); stopAll(); box.remove(); });
 
@@ -602,7 +602,7 @@
       // Let the page flip its own speaker icon first, then follow it: green = voice on, red = off.
       setTimeout(() => {
         const st = spkState(); on = st === null ? !on : st; store.set(on); paintTog();
-        if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); box.classList.remove('talk'); caption('Voice guide off.'); }
+        if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { gen++; stopAll(); box.classList.remove('talk'); caption('Voice guide off.'); }
       }, 60);
       return;
     }
