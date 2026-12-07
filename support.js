@@ -561,11 +561,11 @@
     if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
   }
   let plays = 0;
-  const PLAY_LIMIT = page === 'Map' ? 2 : Infinity;
+  const PLAY_LIMIT = 2;
   function micGreen() { try { const c = window.ncComp; if (c && c.state && ('micOn' in c.state)) return !!c.state.micOn; } catch (e) { /* no mic */ } return true; }
   function intro() {
     if (!micGreen()) { stopAll(); box.classList.remove('talk'); caption('The mic is off. Tap it to turn the voice back on.'); return; }
-    if (plays >= PLAY_LIMIT) { caption('You\'ve heard the Playground intro. Refresh the page to hear it again.'); box.classList.remove('talk'); return; }
+    if (plays >= PLAY_LIMIT) { caption('You\'ve heard this page\'s intro twice. Refresh the page to hear it again.'); box.classList.remove('talk'); return; }
     plays += 1;
     pendingIntro = false;
     box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase());
