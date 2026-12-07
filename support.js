@@ -514,7 +514,7 @@
   let audio = null;
   let pendingIntro = false;
   const CLIPS = ['vg-main', 'vg-products', 'vg-builder', 'vg-map', 'vg-services', 'vg-handoff', 'vg-teams', 'vg-tech',
-    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on'];
+    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on', 'br-netcomm', 'br-zhone', 'br-tellabs'];
   function stopAll() { if (synth) synth.cancel(); if (audio) { try { audio.pause(); } catch (e) { /* ignore */ } audio = null; } }
   function say(t, done, clip) {
     const my = ++gen;
@@ -605,7 +605,7 @@
     if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.', null, 'go-pdf'); return; }
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
     const brand = el.querySelector && el.querySelector('img[alt="NetComm"],img[alt="Zhone"],img[alt="Tellabs"]');
-    if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.'); return; }
+    if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.', null, 'br-' + brand.alt.toLowerCase()); return; }
     if (/^(ubf|bead|bcp)/i.test((el.textContent || '').trim())) { say('Here is the broadband funding your customers can tap in ' + ({ u: 'Canada', b: /bcp/i.test(el.textContent) ? 'Australia' : 'the United States' })[(el.textContent.trim()[0] || '').toLowerCase()] + '.'); return; }
     const href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
     if (pendingIntro && !/\.dc\.html/.test(href)) { intro(); return; }
