@@ -470,7 +470,7 @@
   function pickVoice() {
     if (!synth) return;
     const vs = synth.getVoices().filter((v) => /^en/i.test(v.lang));
-    const pref = [/Natural/i, /Google UK English Female/i, /Samantha/i, /Google US English/i, /Karen|Catherine/i, /en-GB/i];
+    const pref = [/(Guy|Andrew|Christopher|Davis|Eric|Brian).*Natural/i, /Natural.*(Guy|Andrew|Christopher|Davis|Eric|Brian)/i, /Google UK English Male/i, /Daniel|Alex|Fred|Aaron/i, /Microsoft (David|Mark)/i, /Natural/i, /en-US/i];
     for (const re of pref) { const v = vs.find((x) => re.test(x.name) || re.test(x.lang)); if (v) { voice = v; return; } }
     voice = vs[0] || null;
   }
@@ -490,6 +490,8 @@
     '.nc-vg button{flex-shrink:0;border:1px solid rgba(79,216,245,0.5);background:rgba(25,195,230,0.12);color:#FFFFFF;border-radius:999px;padding:5px 11px;font:600 12px Inter,Arial,sans-serif;cursor:pointer}',
     '.nc-vg button.nc-vg-x{border:none;background:none;color:#8FA3C2;padding:4px 6px;font-size:15px}',
     '.nc-vg.min .nc-vg-t{display:none}',
+    '.nc-vg.ask .nc-vg-play{animation:ncask 1.2s ease-in-out infinite;background:#19C3E6;color:#06142B}',
+    '@keyframes ncask{0%,100%{box-shadow:0 0 0 0 rgba(25,195,230,0.7)}50%{box-shadow:0 0 0 8px rgba(25,195,230,0)}}',
     '@media (max-width:767px){.nc-vg,.nc-vg.big{bottom:12px;left:12px;max-width:calc(100vw - 150px);font-size:12px}}'
   ].join('');
   document.head.appendChild(css);
@@ -544,7 +546,16 @@
       const a = new Audio('assets/voice/' + clip + '.mp3');
       audio = a;
       let fell = false;
-      const fallback = () => { if (fell || my !== gen) return; fell = true; audio = null; speakSynth(); };
+      const fallback = (err) => {
+        if (fell || my !== gen) return; fell = true; audio = null;
+        if (err && err.name === 'NotAllowedError') {
+          // Browser blocked autoplay (page just opened): show the line and invite a tap, no robot voice.
+          caption(t, true); box.classList.remove('talk'); box.classList.add('ask');
+          if (done) done();
+          return;
+        }
+        speakSynth();
+      };
       caption(parts[0], true);
       a.addEventListener('loadedmetadata', () => {
         if (my !== gen) return;
@@ -554,7 +565,7 @@
       });
       a.onplay = () => box.classList.add('talk');
       a.onended = () => { if (my === gen) { end(); settle(); } };
-      a.onerror = fallback;
+      a.onerror = () => fallback();
       const pr = a.play();
       if (pr && pr.catch) pr.catch(fallback);
     } else {
@@ -562,7 +573,7 @@
     }
     if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
   }
-  function intro() { on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase()); }
+  function intro() { box.classList.remove('ask'); on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase()); }
 
   box.querySelector('.nc-vg-play').addEventListener('click', (e) => { e.stopPropagation(); intro(); });
   tog.addEventListener('click', (e) => {
