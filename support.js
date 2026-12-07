@@ -509,38 +509,67 @@
 
   function caption(t, big) { txt.textContent = t; box.classList.remove('min'); box.classList.toggle('big', !!big); }
   let gen = 0;
-  function say(t, done) {
+  let audio = null;
+  const CLIPS = ['vg-main', 'vg-products', 'vg-builder', 'vg-map', 'vg-services', 'vg-handoff', 'vg-teams', 'vg-tech',
+    'go-main', 'go-products', 'go-builder', 'go-map', 'go-services', 'go-handoff', 'go-teams', 'go-tech', 'go-pdf', 'voice-on'];
+  function stopAll() { if (synth) synth.cancel(); if (audio) { try { audio.pause(); } catch (e) { /* ignore */ } audio = null; } }
+  function say(t, done, clip) {
     const my = ++gen;
     try { window.ncComp && window.ncComp.stopTour && window.ncComp.stopTour(); } catch (e) { /* no tour */ }
-    const parts = t.match(/[^.!?]+[.!?]*/g) || [t];
+    const parts = (t.match(/[^.!?]+[.!?]*/g) || [t]).map((p) => p.trim()).filter(Boolean);
     let finished = false;
     const end = () => { if (finished) return; finished = true; box.classList.remove('talk'); if (done) done(); };
-    if (!synth || !on) { caption(t, true); box.classList.remove('talk'); if (done) setTimeout(done, 400); return; }
-    synth.cancel();
-    let i = 0;
-    const next = () => {
-      if (finished || my !== gen) return;
-      if (i >= parts.length) { end(); setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 6000); return; }
-      const line = parts[i++].trim();
-      caption(line, true);
-      const u = new SpeechSynthesisUtterance(line);
-      if (voice) u.voice = voice;
-      u.rate = 1.02; u.pitch = 1.0;
-      u.onstart = () => box.classList.add('talk');
-      u.onend = next; u.onerror = next;
-      synth.speak(u);
+    const settle = () => setTimeout(() => { if (my === gen && !box.classList.contains('talk')) box.classList.add('min'); }, 6000);
+    stopAll();
+    if (!on) { caption(t, true); box.classList.remove('talk'); if (done) setTimeout(done, 400); return; }
+    const speakSynth = () => {
+      if (my !== gen) return;
+      if (!synth) { caption(t, true); end(); return; }
+      let i = 0;
+      const next = () => {
+        if (finished || my !== gen) return;
+        if (i >= parts.length) { end(); settle(); return; }
+        const line = parts[i++];
+        caption(line, true);
+        const u = new SpeechSynthesisUtterance(line);
+        if (voice) u.voice = voice;
+        u.rate = 1.02; u.pitch = 1.0;
+        u.onstart = () => box.classList.add('talk');
+        u.onend = next; u.onerror = next;
+        synth.speak(u);
+      };
+      next();
     };
-    next();
+    if (clip && CLIPS.indexOf(clip) >= 0) {
+      const a = new Audio('assets/voice/' + clip + '.mp3');
+      audio = a;
+      let fell = false;
+      const fallback = () => { if (fell || my !== gen) return; fell = true; audio = null; speakSynth(); };
+      caption(parts[0], true);
+      a.addEventListener('loadedmetadata', () => {
+        if (my !== gen) return;
+        const total = parts.reduce((n, p) => n + p.length, 0) || 1;
+        let at = 0;
+        parts.forEach((p, k) => { const when = at; setTimeout(() => { if (my === gen && !finished) caption(p, true); }, when * 1000); at += a.duration * (p.length / total); if (k === 0) { /* first already shown */ } });
+      });
+      a.onplay = () => box.classList.add('talk');
+      a.onended = () => { if (my === gen) { end(); settle(); } };
+      a.onerror = fallback;
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(fallback);
+    } else {
+      speakSynth();
+    }
     if (done) setTimeout(end, Math.min(4500, 900 + t.length * 55));
   }
-  function intro() { on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main); }
+  function intro() { on = true; store.set(true); paintTog(); say(INTRO[page] || INTRO.Main, null, 'vg-' + (INTRO[page] ? page : 'Main').toLowerCase()); }
 
   box.querySelector('.nc-vg-play').addEventListener('click', (e) => { e.stopPropagation(); intro(); });
   tog.addEventListener('click', (e) => {
     e.stopPropagation(); on = !on; store.set(on); paintTog();
-    if (on) say('Voice guide on. I\'ll talk you through the page.'); else { if (synth) synth.cancel(); box.classList.remove('talk'); caption('Voice guide off.'); }
+    if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); box.classList.remove('talk'); caption('Voice guide off.'); }
   });
-  box.querySelector('.nc-vg-x').addEventListener('click', (e) => { e.stopPropagation(); if (synth) synth.cancel(); box.remove(); });
+  box.querySelector('.nc-vg-x').addEventListener('click', (e) => { e.stopPropagation(); stopAll(); box.remove(); });
 
   function mount() {
     document.body.appendChild(box);
@@ -548,7 +577,7 @@
     setTimeout(() => { if (!box.classList.contains('talk')) box.classList.add('min'); }, 9000);
     let arrived = false;
     try { arrived = sessionStorage.getItem('ncVoiceNav') === '1'; sessionStorage.removeItem('ncVoiceNav'); } catch (e) { /* storage blocked */ }
-    if (arrived && on) setTimeout(() => say(INTRO[page] || INTRO.Main), 700);
+    if (arrived && on) setTimeout(() => intro(), 700);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
@@ -558,9 +587,9 @@
     if (!el || box.contains(el)) return;
     const label = (el.getAttribute('aria-label') || '').toLowerCase();
     if (label === 'microphone on or off') { intro(); return; }
-    if (label === 'voice mode on or off') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.'); else { if (synth) synth.cancel(); caption('Voice guide off.'); } return; }
+    if (label === 'voice mode on or off') { on = !on; store.set(on); paintTog(); if (on) say('Voice guide on. Tap the mic any time and I\'ll talk you through the page.', null, 'voice-on'); else { stopAll(); caption('Voice guide off.'); } return; }
     if (!on) return;
-    if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.'); return; }
+    if (el.classList.contains('nc-shot-btn')) { say('Preparing your PDF.', null, 'go-pdf'); return; }
     if (/make pdf/i.test(el.textContent || '')) { say('Your PDF is on its way.'); return; }
     const brand = el.querySelector && el.querySelector('img[alt="NetComm"],img[alt="Zhone"],img[alt="Tellabs"]');
     if (brand) { say('Here is ' + brand.alt + '. The panels now show ' + brand.alt + '\'s products and solutions.'); return; }
@@ -570,7 +599,7 @@
     if (m && GO[m[1]] && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault(); e.stopPropagation();
       try { sessionStorage.setItem('ncVoiceNav', '1'); } catch (err) { /* storage blocked */ }
-      say(GO[m[1]], () => { location.href = href; });
+      say(GO[m[1]], () => { location.href = href; }, 'go-' + m[1].toLowerCase());
     }
   }, true);
 })();
