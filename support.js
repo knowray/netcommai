@@ -482,7 +482,7 @@
 
   const css = document.createElement('style');
   css.textContent = [
-    '.nc-vg{position:fixed;left:12px;bottom:6px;z-index:10002;display:flex;align-items:center;gap:8px;max-width:min(520px,70vw);background:rgba(11,33,72,0.94);border:1px solid rgba(79,216,245,0.55);border-radius:999px;padding:7px 8px 7px 14px;color:#E2EAF6;font:500 13px/1.35 Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.45),0 0 18px rgba(25,195,230,0.25);backdrop-filter:blur(6px)}',
+    '.nc-vg{position:fixed;left:12px;bottom:6px;z-index:10002;display:flex;align-items:center;gap:8px;max-width:min(450px,70vw);background:rgba(11,33,72,0.94);border:1px solid rgba(79,216,245,0.55);border-radius:999px;padding:7px 8px 7px 14px;color:#E2EAF6;font:500 13px/1.35 Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.45),0 0 18px rgba(25,195,230,0.25);backdrop-filter:blur(6px)}',
     '.nc-vg.big{border-radius:16px;bottom:44px}',
     '.nc-vg.min{padding:3px 6px 3px 10px}.nc-vg.min button{padding:3px 9px}',
     '.nc-vg-bars{display:flex;align-items:center;gap:2px;height:16px;flex-shrink:0}',
