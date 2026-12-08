@@ -76,15 +76,15 @@ html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] > [style*="height
 }
 html.nc-m #dc-root [style*="left:48px;top:150px;width:1344px"] > [style*="height:354px"] a[style*="margin-top:auto"] { margin-top: 8px !important; }
 /* order: overview, circle, tonight, next steps, then the four panels */
-html.nc-m #dc-root [style*="left:467px;top:16px"] { order: 1; }
+html.nc-m #dc-root [style*="left:467px;top:12px"] { order: 1; }
 html.nc-m #dc-root [style*="left:472px;top:163px"] { order: 2; }
 html.nc-m #dc-root [style*="left:477px;top:570px"] { order: 3; }
-html.nc-m #dc-root [style*="left:422px;top:660px"] { order: 4; }
+html.nc-m #dc-root [style*="left:467px;top:660px"] { order: 4; }
 html.nc-m #dc-root [style*="left:0px;top:0px;width:452px"] { order: 5; }
 html.nc-m #dc-root [style*="left:892px;top:0px"] { order: 6; }
 html.nc-m #dc-root [style*="left:0px;top:372px"] { order: 7; }
 html.nc-m #dc-root [style*="left:892px;top:372px"] { order: 8; }
-html.nc-m #dc-root [style*="left:467px;top:16px"] a[style*="width:360px"] { width: 100% !important; }
+html.nc-m #dc-root [style*="left:467px;top:12px"] button[style*="width:380px"] { width: 100% !important; }
 html.nc-m #dc-root [style*="left:477px;top:570px"] span { white-space: normal !important; }
 html.nc-m #dc-root [style*="left:472px;top:163px"] {
   height: auto !important; border-radius: 40px !important; padding: 20px 16px !important; gap: 12px !important; justify-content: center !important;
@@ -92,7 +92,7 @@ html.nc-m #dc-root [style*="left:472px;top:163px"] {
 html.nc-m #dc-root [style*="left:472px;top:163px"] [style*="height:72px"] { height: 56px !important; flex-wrap: nowrap !important; justify-content: center !important; }
 html.nc-m #dc-root [style*="left:472px;top:163px"] label { flex-wrap: nowrap !important; }
 html.nc-m #dc-root [style*="left:477px;top:570px"] span { white-space: normal !important; }
-html.nc-m #dc-root [style*="left:422px;top:660px"] { padding: 10px 0 !important; border-radius: 16px !important; gap: 8px !important; }
+html.nc-m #dc-root [style*="left:467px;top:660px"] { padding: 10px 0 !important; border-radius: 16px !important; gap: 8px !important; }
 
 /* ---------- Network Playground (Map) ---------- */
 html.nc-m #dc-root section[style*="width:1344px;height:594px"] {
@@ -121,3 +121,13 @@ html.nc-m #dc-root [style*="top:112px;z-index:7"] { left: 14px !important; right
 
 /* Home compliance flags: two by two on phones */
 html.nc-m #dc-root [style*="repeat(5,minmax(0,1fr));gap:6px"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+/* ---------- Home on phones (Dec 8): logo centred, then headline and example, then the circle and its three company chips; header brands and nav hidden ---------- */
+html.nc-m #dc-root:has([style*="left:48px;top:150px;width:1344px"]) [style*="grid-template-columns:190px"] { padding: 18px 0 4px !important; align-items: center !important; }
+html.nc-m #dc-root:has([style*="left:48px;top:150px;width:1344px"]) [style*="grid-template-columns:190px"] > * { align-items: center !important; }
+html.nc-m #dc-root:has([style*="left:48px;top:150px;width:1344px"]) [style*="grid-template-columns:190px"] > button { align-self: center !important; width: auto !important; font-size: 28px !important; }
+html.nc-m #dc-root:has([style*="left:48px;top:150px;width:1344px"]) [style*="grid-template-columns:190px"] > .nc-brandfade,
+html.nc-m #dc-root:has([style*="left:48px;top:150px;width:1344px"]) [style*="grid-template-columns:190px"] > span { display: none !important; }
+html.nc-m #dc-root [style*="left:467px;top:12px"] { align-items: center !important; }
+html.nc-m #dc-root [style*="left:467px;top:12px"] span[style*="white-space:nowrap"] { font-size: 18px !important; }
+html.nc-m #dc-root [style*="left:472px;top:163px"] [style*="display:flex;gap:6px"] { justify-content: center !important; }

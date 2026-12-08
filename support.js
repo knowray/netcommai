@@ -417,7 +417,7 @@
     } catch (e) { /* ignore */ }
     const mcss = document.createElement('link');
     mcss.rel = 'stylesheet';
-    mcss.href = 'mobile.css';
+    mcss.href = 'mobile.css?v=20261208b';
     mcss.onload = function () { if (root) fit(); };
     document.head.appendChild(mcss);
     root = document.createElement('div');
@@ -496,7 +496,7 @@
     '.nc-vg.min .nc-vg-t{display:none}',
     '.nc-vg.ask .nc-vg-play{animation:ncask 1.2s ease-in-out infinite;background:#19C3E6;color:#06142B}',
     '@keyframes ncask{0%,100%{box-shadow:0 0 0 0 rgba(25,195,230,0.7)}50%{box-shadow:0 0 0 8px rgba(25,195,230,0)}}',
-    '@media (max-width:767px){.nc-vg,.nc-vg.big{bottom:12px;left:12px;max-width:calc(100vw - 150px);font-size:12px}}'
+    '@media (max-width:767px){.nc-vg,.nc-vg.big{bottom:12px;left:12px;max-width:calc(100vw - 24px);font-size:12px;border-radius:999px}.nc-vg .nc-vg-t{display:none}}'
   ].join('');
   document.head.appendChild(css);
 
