@@ -498,7 +498,7 @@ class Component extends DCLogic {
       { t: 'AI Agents for Business', top: [['We install and run AI agents', ' on the network we already support. Start with one, add more.']], chips: 'Voice · Office · Network analysis · Agent watch', bottom: [['Scout, writer and quote,', ' with you approving once.']] }
     ];
   }
-  ccList(a, col) { const d = { bg: 'rgba(10,30,60,0.7)', fw: 600, sh: 'none', ts: 'none' }; const C = { red: { ...d, fg: '#FF6B70', bd: '#FF5A5F' }, green: { ...d, fg: '#34E07F', bd: '#34E07F' }, yellow: { ...d, fg: '#06142B', bd: '#EAFF2E', fw: 700, ts: '0 0 2px #EAFF2E,0 0 4px #EAFF2E,0 0 7px rgba(234,255,46,0.8)' } }[col]; return a.map(([k, t]) => ({ t, ...C, go: () => { this.skipClose = true; this.setState({ pg: k, chip: null, ptext: null }); } })); }
+  ccList(a, col) { const d = { bg: 'rgba(10,30,60,0.7)', fw: 600, sh: 'none', ts: 'none' }; const C = { red: { ...d, fg: '#FF6B70', bd: '#FF5A5F' }, green: { ...d, fg: '#34E07F', bd: '#34E07F' }, yellow: { ...d, fg: '#EAFF2E', bd: '#EAFF2E' } }[col]; return a.map(([k, t]) => ({ t, ...C, go: () => { this.skipClose = true; this.setState({ pg: k, chip: null, ptext: null }); } })); }
   panelCard(p, i, pos) {
     const on = this.state.pg === i;
     return { ...p, ...pos, chips: this.chipList(p.chips, i), chips2: p.chips2 ? this.chipList(p.chips2, i) : [], hasC2: !!p.chips2, lt: p.top.map((l) => ({ a: l[0], b: l[1] })), lb: p.bottom.map((l) => ({ a: l[0], b: l[1] })), tc: on ? '#19C3E6' : '#FFFFFF', go: on ? 'Showing below ↓' : (p.go || 'Start →'), open: () => { this.skipClose = true; const pc = this._pendingChip || null; this._pendingChip = null; this.setState({ pg: i, chip: pc, ptext: null }); } };
