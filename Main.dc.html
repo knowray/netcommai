@@ -146,15 +146,16 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { brand: null, banner: true, micOn: false, focus: null, ctry: null, spkOff: false }; this._init = { ...this.state }; }
-  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
+  constructor(props) { super(props); this.state = { brand: null, banner: (() => { try { return sessionStorage.getItem('ncBannerDone') !== '1'; } catch (e) { return true; } })(), micOn: false, focus: null, ctry: null, spkOff: false }; this._init = { ...this.state }; }
+  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) { this.setState({ banner: false, brand: null }); } try { sessionStorage.setItem('ncBannerDone', '1'); } catch (e) { /* storage blocked */ } }, 30000); }
   startTour() {
     if (this._tourStarted) return; this._tourStarted = true;
+    try { if (sessionStorage.getItem('ncBannerDone') === '1') { this._tourStop = true; return; } } catch (e) { /* storage blocked */ }
     const seq = ['NetComm', 'Zhone', 'Tellabs']; let i = 0;
     const step = () => {
       if (this._tourStop) return;
       if (i < seq.length) { this.setState({ banner: true, focus: seq[i] }); i += 1; this._tour = setTimeout(step, 10000); }
-      else { this._tourStop = true; this.setState({ banner: false, focus: null }); }
+      else { this._tourStop = true; try { sessionStorage.setItem('ncBannerDone', '1'); } catch (e) { /* storage blocked */ } this.setState({ banner: false, focus: null }); }
     };
     this._tour = setTimeout(step, 600);
   }

@@ -188,8 +188,8 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, country: null, sol: -1, brand: null, banner: true }; }
-  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
+  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, country: null, sol: -1, brand: null, banner: (() => { try { return sessionStorage.getItem('ncBannerDone') !== '1'; } catch (e) { return true; } })() }; }
+  armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) { this.setState({ banner: false, brand: null }); } try { sessionStorage.setItem('ncBannerDone', '1'); } catch (e) { /* storage blocked */ } }, 30000); }
   startRotate() { if (this._rot || this._rotStopped) return; this._rot = setInterval(() => this.setState({ sol: ((this.state.sol || 0) + 1) % 4, chip: null }), 6000); }
   stopRotate() { this._rotStopped = true; clearInterval(this._rot); this._rot = null; }
   checkSol() { try { const v = localStorage.getItem('ncai_sol'); if (v != null) { localStorage.removeItem('ncai_sol'); this.setState({ sol: parseInt(v, 10), chip: null, country: null }); } } catch (e) {} }
