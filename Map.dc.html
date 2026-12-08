@@ -498,7 +498,7 @@ class Component extends DCLogic {
       { t: 'AI Agents for Business', top: [['We install and run AI agents', ' on the network we already support. Start with one, add more.']], chips: 'Voice · Office · Network analysis · Agent watch', bottom: [['Scout, writer and quote,', ' with you approving once.']] }
     ];
   }
-  ccList(a, col) { const d = { bg: 'rgba(10,30,60,0.7)', fw: 600, sh: 'none', ts: 'none' }; const C = { red: { ...d, fg: '#FF6B70', bd: '#FF5A5F' }, cyan: { ...d, fg: '#7FE3F7', bd: 'rgba(127,227,247,0.45)' } }[col]; return a.map(([k, t]) => ({ t, ...C, go: () => { this.skipClose = true; this.setState({ pg: k, chip: null, ptext: null }); } })); }
+  ccList(a, col) { const d = { bg: 'rgba(10,30,60,0.7)', fw: 600, sh: 'none', ts: 'none' }; const C = { red: { ...d, fg: '#FF6B70', bd: '#FF5A5F' }, cyan: { ...d, fg: '#7FE3F7', bd: 'rgba(127,227,247,0.45)' }, green: { ...d, fg: '#34E07F', bd: '#34E07F' } }[col]; return a.map(([k, t]) => ({ t, ...C, go: () => { this.skipClose = true; this.setState({ pg: k, chip: null, ptext: null }); } })); }
   panelCard(p, i, pos) {
     const on = this.state.pg === i;
     return { ...p, ...pos, chips: this.chipList(p.chips, i), chips2: p.chips2 ? this.chipList(p.chips2, i) : [], hasC2: !!p.chips2, lt: p.top.map((l) => ({ a: l[0], b: l[1] })), lb: p.bottom.map((l) => ({ a: l[0], b: l[1] })), tc: on ? '#19C3E6' : '#FFFFFF', go: on ? 'Showing below ↓' : (p.go || 'Start →'), open: () => { this.skipClose = true; const pc = this._pendingChip || null; this._pendingChip = null; this.setState({ pg: i, chip: pc, ptext: null }); } };
@@ -711,7 +711,7 @@ class Component extends DCLogic {
       toggleRead: () => { this.skipClose = true; if (this.state.rd) { try { window.speechSynthesis.cancel(); } catch (e) {} this._rdText = null; this.setState({ rd: false }); } else { this.readOut(this._curText); this.setState({ rd: true }); } },
       pgText: this.state.pg != null ? this.demoVals().dmResp : (this.state.chip ? this.state.chip + ': here is a starting point from the group\u2019s approved material. Try it on a safe copy of the network, then change anything. (Sample)' : 'Answers appear here, built from Zhone, NetComm and Tellabs products, with the sources shown.'),
       ccTop1: this.ccList([[1, 'Troubleshoot']], 'red'),
-      ccTop2: this.ccList([[0, 'Build a network'], [4, 'Build an agent']], 'cyan'),
+      ccTop2: this.ccList([[0, 'Build a network'], [4, 'Build an agent']], 'green'),
       ccBot1: this.ccList([[3, 'Sales funnel'], [2, 'Marketing plan']], 'cyan'),
       ccBot2: this.ccList([[5, 'Business agents']], 'cyan'),
       pgLeft: [1, 4, 0].map((k, i) => this.panelCard(this.PANELS[k], k, { top: i * 204, pl: 22, pr: i === 1 ? 62 : 34 })),
