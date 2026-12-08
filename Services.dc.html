@@ -214,7 +214,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const SRC = { XtremeAI: ['#06142B', '#7FE3F7'], NetComm: ['#E7EEF8', '#33415C'], Zhone: ['#E7EEF8', '#33415C'], Tellabs: ['#E7EEF8', '#33415C'], 'Group team': ['#FFF1DB', '#7A4A00'] };
-    const S = (t, d, chips, hot, x = {}) => ({ t, d, tools: (x.tools || []).map((n) => ({ n })), hasTools: !!x.tools, flow: (x.flow || []).map((n, i) => ({ n, ar: i ? '→' : '' })), hasFlow: !!x.flow, gc: hot ? 'span 2' : 'auto', hd: hot ? 'inline-block' : 'none', bc: hot ? '#19C3E6' : '#C3D1E4', chips: chips.map((n) => ({ n, bg: SRC[n][0], fg: SRC[n][1] })) });
+    const S = (t, d, chips, hot, x = {}) => ({ t, d, tools: (x.tools || []).map((n) => ({ n })), hasTools: !!x.tools, flow: (x.flow || []).map((n, i) => ({ n, ar: i ? '→' : '' })), hasFlow: !!x.flow, gc: hot && x.wide !== false ? 'span 2' : 'auto', hd: hot ? 'inline-block' : 'none', bc: hot ? '#19C3E6' : '#C3D1E4', chips: chips.map((n) => ({ n, bg: SRC[n][0], fg: SRC[n][1] })) });
     const ISP = [
       S('AI voice agent on your support line', 'Answers every subscriber call, day and night, in a natural voice. Knows if their street has an outage, books the install or the tech visit, and hands to a person with the notes already written.', ['XtremeAI', 'Group team'], true),
       S('A network that explains and fixes itself', 'One health score for the whole network, root cause instead of alarm storms, and fixes ready to run. A person approves every change.', ['XtremeAI']),
@@ -224,7 +224,8 @@ class Component extends DCLogic {
       { ...S('Ready-made agents, network to front office', 'Network agents through XtremeAI for monitoring, provisioning, root cause and the field tech’s app, plus agents for marketing, sales, proposals, support and the office. They run on top of whatever we set up and plug into your CRM, ERP, team chat and ticketing. Switch on the ones you want; see them on the Agents tab.', ['XtremeAI', 'Group team']), gc: '1 / -1' }
     ];
     const BIZ = [
-      S('AI voice front desk', 'Answers every call in the caller’s language: bookings, room requests, wake-up calls, appointments and directions. Hands to staff with the notes when a person is needed.', ['Tellabs', 'Group team'], true),
+      S('AI voice front desk', 'Answers every call in the caller’s language: bookings, room requests, wake-up calls, appointments and directions. Hands to staff with the notes when a person is needed.', ['Tellabs', 'Group team'], true, { wide: false }),
+      S('Connected devices and IoT', 'Every camera, sensor, door lock and access point on the network found, named and watched. A device acting strangely is flagged and cut off before it spreads, and PoE up to 90 W powers them from the same Optical LAN.', ['Tellabs', 'XtremeAI']),
       S('A building network that watches itself', 'Problems found and explained in plain words before guests, patients or students notice. A person approves every change.', ['Tellabs', 'XtremeAI']),
       S('Secure without an IT department', 'When security news breaks: does it affect us, and what do we do? Patches, firmware and a record of every change.', ['Tellabs']),
       S('Ready for the busy season', 'Capacity forecasts before events and peak weeks, and a costed upgrade plan for Wi-Fi 7 and new wings.', ['XtremeAI', 'NetComm', 'Zhone']),
