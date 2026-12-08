@@ -97,9 +97,9 @@ a{color:#0A6E8F}a:hover{color:#06142B}
   <div style="position:relative;z-index:6;flex-grow:1;padding:28px 48px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;min-height:0">
     <section style="background:#FFFFFF;border:1px solid #DCE5F1;border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:4px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><span style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Your request</span><span style="font-size:12.5px;color:#4A5B78">Filled in from your conversation · edit anything</span></div>
-        <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">QUESTION / PROBLEM</span><span style="font-size:15px;color:#06142B;line-height:1.5">Reach about 500 rural homes with no fibre nearby, plus a school campus. Mostly copper today.</span></div>
-        <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">SUGGESTED SOLUTION</span><span style="font-size:15px;color:#06142B;line-height:1.5">Zhone fibre to the town, NetComm fixed wireless to the homes with Wi-Fi 7 inside, and Tellabs Optical LAN for the school.</span></div>
-        <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">PRODUCTS</span><span style="font-size:15px;color:#06142B;line-height:1.5">Zhone Velocity · NetComm AurusPRO · NetComm NF71 · Tellabs Optical LAN</span></div>
+        <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">QUESTION / PROBLEM</span><span style="font-size:15px;color:#06142B;line-height:1.5">{{scQ}}</span></div>
+        <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">SUGGESTED SOLUTION</span><span style="font-size:15px;color:#06142B;line-height:1.5">{{scSol}}</span></div>
+        <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700;padding-top:2px">PRODUCTS</span><span style="font-size:15px;color:#06142B;line-height:1.5">{{scProd}}</span></div>
         <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8;align-items:center"><span style="font-size:12px;letter-spacing:1.1px;color:#0A6E8F;font-weight:700">WHAT YOU'D LIKE<br><span style="font-weight:500;letter-spacing:0;color:#4A5B78">Pick any</span></span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{wants}}" as="w" hint-placeholder-count="4"><button onClick="{{w.pick}}" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;border-radius:999px;padding:6px 14px;cursor:pointer;background:{{w.bg}};color:{{w.fg}};border:1.5px solid {{w.bd}}">{{w.t}}</button></sc-for></div></div>
       <textarea rows="3" aria-label="Additional comments for the specialist" placeholder="Additional comments for the specialist…" style="margin-top:14px;box-sizing:border-box;width:100%;min-height:86px;resize:none;border:1.5px solid #06142B;border-radius:16px;padding:12px 16px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#06142B;background:#FFFFFF;outline:none">{{cmt}}</textarea>
       <sc-if value="{{hasReq}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;background:{{reqBg}};border:1px solid {{reqBd}};border-radius:14px;padding:12px 14px;font-size:13.5px;color:#06142B;line-height:1.5">{{reqText}}</div></sc-if>
@@ -115,7 +115,7 @@ a{color:#0A6E8F}a:hover{color:#06142B}
       <div style="background:#0F2A55;border:1px solid #1C3B6B;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;align-items:center;gap:12px">
           <div style="width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#123A6E,#06142B);border:2px solid #4FD8F5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FE3F7" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></div>
-          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">Regional sales engineer</span><span style="font-size:13px;color:#C9D6EA">NetComm · Canada · fixed wireless and fibre</span></div>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">{{scRole}}</span><span style="font-size:13px;color:#C9D6EA">{{scRoleSub}}</span></div>
         </div>
         <span style="font-size:13px;color:{{avC}};font-weight:600">{{avT}}</span>
         <div style="display:flex;gap:8px">
@@ -138,26 +138,26 @@ a{color:#0A6E8F}a:hover{color:#06142B}
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div style="display:flex;flex-direction:column;gap:6px">
           <span style="font-size:12px;letter-spacing:1.2px;color:#0A6E8F;font-weight:600">NEW QUALIFIED LEAD · ARRIVED 2:14 AM</span>
-          <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600">Regional operator, Canada</h1>
-          <span style="font-size:14px;color:#4A5B78">500 rural homes and one school campus · build next year</span>
+          <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600">{{scWho}}</h1>
+          <span style="font-size:14px;color:#4A5B78">{{scWhoSub}}</span>
         </div>
         <span style="background:#E3F6EC;color:#14653A;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">Ready for sales</span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-        <div style="background:#F3F7FC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#4A5B78">Routed to</span><span style="font-weight:600;font-size:15px">NetComm sales, Canada</span></div>
-        <div style="background:#F3F7FC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#4A5B78">Also informed</span><span style="font-weight:600;font-size:15px">Tellabs (Optical LAN)</span></div>
+        <div style="background:#F3F7FC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#4A5B78">Routed to</span><span style="font-weight:600;font-size:15px">{{scRouted}}</span></div>
+        <div style="background:#F3F7FC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#4A5B78">Also informed</span><span style="font-weight:600;font-size:15px">{{scAlso}}</span></div>
         <div style="background:#F3F7FC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#4A5B78">Group products</span><span style="font-weight:600;font-size:15px">NetComm · Zhone · Tellabs</span></div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:8px">
         <span style="font-size:13px;font-weight:600">What they asked</span>
-        <span style="font-size:14px;color:#33415C;line-height:1.5">Reach about 500 rural homes with no fibre nearby, plus a school campus. Mostly copper today. Asked about fixed wireless, backhaul and Canadian certification.</span>
+        <span style="font-size:14px;color:#33415C;line-height:1.5">{{scAsked}}</span>
       </div>
 
       <div style="background:#06142B;color:#FFFFFF;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between"><span style="font-weight:600;font-size:15px">Draft proposal ready to review</span><span style="font-size:12px;color:#19C3E6">From approved material only</span></div>
-        <span style="font-size:14px;color:#C9D6EA;line-height:1.5">Fibre access to the town, fixed wireless to homes, Wi-Fi 7 gateways inside, Optical LAN for the school. Pricing left blank for the team.</span>
+        <span style="font-size:14px;color:#C9D6EA;line-height:1.5">{{scDraft}}</span>
       </div>
 
 
@@ -194,7 +194,7 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, view: 'cust', want: ['Call', 'Datasheets'], conn: null, ah: false, req: null, cmt: '', tAct: null }; this._init = { ...this.state }; }
+  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, brand: null, banner: true, view: 'cust', want: ['Call'], conn: null, ah: false, req: null, cmt: '', tAct: null }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); }, 25000); }
   componentDidMount() { this.armBanner(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); }
@@ -220,6 +220,14 @@ class Component extends DCLogic {
   }
   resetView() { this.skipClose = true; this.setState({ ...this._init, banner: false }); }
   renderVals() {
+    const SCN = {
+      rural: { q: 'Reach about 500 rural homes with no fibre nearby, plus a school campus. Mostly copper today.', sol: 'Zhone fibre to the town, NetComm fixed wireless to the homes with Wi-Fi 7 inside, and Tellabs Optical LAN for the school.', prod: 'Zhone Velocity · NetComm AurusPRO · NetComm NF71 · Tellabs Optical LAN', wants: ['Call', 'Datasheets', 'Quote', 'Demo', 'Technical review'], role: 'Regional sales engineer', roleSub: 'NetComm · Canada · fixed wireless and fibre', who: 'Regional operator, Canada', whoSub: '500 rural homes and one school campus · build next year', asked: 'Reach about 500 rural homes with no fibre nearby, plus a school campus. Mostly copper today. Asked about fixed wireless, backhaul and Canadian certification.', draft: 'Fibre access to the town, fixed wireless to homes, Wi-Fi 7 gateways inside, Optical LAN for the school. Pricing left blank for the team.', routed: 'NetComm sales, Canada', also: 'Tellabs (Optical LAN)', sum: 'rural broadband for about 500 homes plus a school campus · Zhone Velocity, NetComm AurusPRO and NF71, Tellabs Optical LAN', behind: 'Tellabs Optical LAN team copied for the school', found: 'Fit for fixed wireless plus fibre; Optical LAN for the school', why: 'Canadian operator, sales-ready, multi-company solution' },
+      'free-tools': { q: 'We downloaded the free tools. We want them installed and running for our help desk, not just sitting in a folder.', sol: 'The group\u2019s support team sets up the help desk script, outage notices and the starter knowledge agent on your systems, connects the agent to your own manuals, and trains your help desk.', prod: 'Help desk script · Outage notices · Starter knowledge agent · AI voice agent (optional)', wants: ['Call', 'Setup quote', 'Demo', 'Staff training'], role: 'AI services specialist', roleSub: 'Group AI team · setup and training', who: 'Independent ISP, 3,000 subscribers', whoSub: 'Free tools set-up · help desk of four', asked: 'Wants the free tools running on their own systems, with the starter agent answering from their manuals. Asked about a voice agent for after-hours calls.', draft: 'Setup plan: install the three tools, connect the starter agent to their manuals and ticket system, two short training sessions for the help desk. Quote left blank for the team.', routed: 'Group AI services', also: 'Support team (help desk coaching)', sum: 'set up the free tools and the starter knowledge agent for our help desk', behind: 'Support team copied for help desk training', found: 'A small ISP ready to go from free tools to a paid setup', why: 'Setup and training, with a path to the voice agent and XtremeAI' },
+      'free-tools-biz': { q: 'We like the free tools. We want the policy assistant and the guest Wi-Fi help running for our staff and guests.', sol: 'The group\u2019s AI team installs the policy assistant on your handbook, adds guest Wi-Fi help to your front desk, and trains your staff.', prod: 'Policy assistant · Guest Wi-Fi help · Staff AI-use policy · AI voice front desk (optional)', wants: ['Call', 'Setup quote', 'Demo', 'Staff training'], role: 'AI services specialist', roleSub: 'Group AI team · setup and training', who: 'Hotel group, three properties', whoSub: 'Free tools set-up · Tellabs Optical LAN on site', asked: 'Wants the policy assistant and guest Wi-Fi help running for staff and guests. Asked about a voice front desk for night calls.', draft: 'Setup plan: policy assistant on their handbook, guest Wi-Fi help card at each front desk, one staff training session. Quote left blank for the team.', routed: 'Group AI services', also: 'Tellabs (Optical LAN support)', sum: 'set up the policy assistant and guest Wi-Fi help', behind: 'Tellabs support copied for the Optical LAN sites', found: 'An existing Optical LAN customer ready for an AI setup', why: 'Setup and training, with a path to the voice front desk' },
+      'ai-build': { q: 'We want AI running in our business: which model to use, our own servers or the cloud, answers from our own documents, and a voice agent on our phone line.', sol: 'The group\u2019s AI team scopes it with you: model choice, answers from your own documents and a voice agent, built with your people and handed over to them.', prod: 'Model install · Answers from your documents (RAG) · AI voice agent · XtremeAI (optional)', wants: ['Call', 'Scoping session', 'Demo', 'Quote'], role: 'AI solutions engineer', roleSub: 'Group AI team · models, agents and voice', who: 'Regional operator, Canada', whoSub: 'AI project · own servers preferred', asked: 'Wants a private model on their own servers, answers from their manuals and tickets, and a voice agent for the support line.', draft: 'Scoping plan: model choice for their servers, document search on manuals and tickets, voice agent pilot on the support line. Quote left blank for the team.', routed: 'Group AI services', also: 'Zhone (XtremeAI)', sum: 'an AI project: model, answers from our documents and a voice agent', behind: 'Zhone XtremeAI team copied for the network side', found: 'A fit for a model install plus a voice agent pilot', why: 'Built inside the group first; the same team sets it up' }
+    };
+    let topic = 'rural'; try { topic = new URLSearchParams(location.search).get('topic') || 'rural'; } catch (e) { /* no query */ }
+    const SC = SCN[topic] || SCN.rural;
     if (!this._cmtL) { this._cmtL = true; document.addEventListener('input', (e) => { if (e.target && e.target.getAttribute && e.target.getAttribute('aria-label') === 'Additional comments for the specialist') this.state.cmt = e.target.value; }); }
     if (!this._armed) { this._armed = true; this.armBanner(); }
     return {
@@ -231,15 +239,16 @@ class Component extends DCLogic {
       viewTeam: () => { this.skipClose = true; this.setState({ view: 'team' }); },
       hTitle: this.state.view === 'team' ? 'The right connection' : 'Talk to the right specialist',
       hSub: this.state.view === 'team' ? 'Any hour, the customer reaches the right person in the group, with the question, the solution and a draft already in hand.' : 'Your question, the suggested solution and your request go straight to the right person in the group, now or at a time that suits you.',
-      wants: ['Call', 'Datasheets', 'Quote', 'Demo', 'Technical review'].map((t) => { const w = this.state.want || []; const on = w.includes(t); return { t, bg: on ? '#06142B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#06142B', bd: on ? '#06142B' : '#B9C7DB', pick: () => { this.skipClose = true; this.setState({ want: on ? w.filter((x) => x !== t) : (t === 'Call' && !w.includes('Datasheets') ? [...w, t, 'Datasheets'] : [...w, t]) }); } }; }),
+      wants: SC.wants.map((t) => { const w = this.state.want || []; const on = w.includes(t); return { t, bg: on ? '#06142B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#06142B', bd: on ? '#06142B' : '#B9C7DB', pick: () => { this.skipClose = true; this.setState({ want: on ? w.filter((x) => x !== t) : (t === 'Call' && !w.includes('Datasheets') ? [...w, t, 'Datasheets'] : [...w, t]) }); } }; }),
       doCall: () => { this.skipClose = true; this.setState({ conn: 'call' }); },
       doChat: () => { this.skipClose = true; this.setState({ conn: 'chat' }); },
       doBook: () => { this.skipClose = true; this.setState({ conn: 'book' }); },
       hasConn: !!this.state.conn,
       hasReq: !!this.state.req,
+      scQ: SC.q, scSol: SC.sol, scProd: SC.prod, scRole: SC.role, scRoleSub: SC.roleSub, scWho: SC.who, scWhoSub: SC.whoSub, scAsked: SC.asked, scDraft: SC.draft, scRouted: SC.routed, scAlso: SC.also,
       cmt: this.state.cmt || '',
       reqBg: this.state.req === 'sent' ? 'rgba(43,212,125,0.1)' : '#EAF7FB', reqBd: this.state.req === 'sent' ? 'rgba(43,212,125,0.55)' : '#9ED8EA',
-      reqText: this.state.req === 'sent' ? '✓ Sent. The regional sales engineer has your request, and a copy is on its way to your inbox. You’ll hear back ' + (this.state.ah ? 'from 8:00 your time.' : 'within the hour.') + ' (Sample)' : 'Ready to send (edit anything above first): rural broadband for about 500 homes plus a school campus · Zhone Velocity, NetComm AurusPRO and NF71, Tellabs Optical LAN · You asked for: ' + ((this.state.want || []).join(', ') || 'nothing picked yet') + (this.state.cmt ? ' · Your note: “' + this.state.cmt + '”' : ''),
+      reqText: this.state.req === 'sent' ? '✓ Sent. The ' + SC.role.toLowerCase() + ' has your request, and a copy is on its way to your inbox. You’ll hear back ' + (this.state.ah ? 'from 8:00 your time.' : 'within the hour.') + ' (Sample)' : 'Ready to send (edit anything above first): ' + SC.sum + ' · You asked for: ' + ((this.state.want || []).join(', ') || 'nothing picked yet') + (this.state.cmt ? ' · Your note: “' + this.state.cmt + '”' : ''),
       sendLbl: this.state.req === 'sent' ? 'Sent ✓' : 'Send to specialist',
       doReview: () => { this.skipClose = true; const t = document.querySelector('textarea[aria-label="Additional comments for the specialist"]'); this.setState({ req: 'review', cmt: t ? t.value.trim() : '' }); },
       doSend: () => { this.skipClose = true; const t = document.querySelector('textarea[aria-label="Additional comments for the specialist"]'); this.setState({ req: 'sent', cmt: t ? t.value.trim() : '' }); },
@@ -256,15 +265,15 @@ class Component extends DCLogic {
       avT: this.state.ah ? '● After hours · back at 8:00 your time' : '● Available now · matched to your request',
       callLbl: this.state.ah ? 'First open call' : 'Call now',
       avNote: this.state.ah ? 'Nobody is free right now. Your datasheets go out straight away, and the first open call time is booked for you.' : 'If nobody is free, NetCommAI books the first open time and sends you a confirmation.',
-      connText: this.state.ah && this.state.conn === 'call' ? 'Datasheets sent to your inbox now. Call booked: tomorrow 8:30, your time, with the regional sales engineer, who already has your request. (Sample)' : this.state.ah && this.state.conn === 'chat' ? 'NetCommAI keeps answering now from approved material; the specialist picks up the chat at 8:00. (Sample)' : ({ call: 'Connecting your call to the regional sales engineer. They already have your request and the suggested solution. (Sample)', chat: 'Chat opened with the regional sales engineer. Your request is already in the conversation. (Sample)', book: 'Booked: Tuesday 10:00, your time. A calendar invite and your request are on their way. (Sample)' })[this.state.conn] || '',
-      behind: [{ t: 'Lead created in your CRM, with the full conversation' }, { t: 'Brief attached: question, solution and products' }, { t: 'Matched by region, product and availability' }, { t: 'Tellabs Optical LAN team copied for the school' }, { t: 'Nothing goes to you without a person approving it' }],
+      connText: this.state.ah && this.state.conn === 'call' ? (SC.wants.includes('Datasheets') ? 'Datasheets sent to your inbox now. ' : '') + 'Call booked: tomorrow 8:30, your time, with the ' + SC.role.toLowerCase() + ', who already has your request. (Sample)' : this.state.ah && this.state.conn === 'chat' ? 'NetCommAI keeps answering now from approved material; the specialist picks up the chat at 8:00. (Sample)' : ({ call: 'Connecting your call to the ' + SC.role.toLowerCase() + '. They already have your request and the suggested solution. (Sample)', chat: 'Chat opened with the ' + SC.role.toLowerCase() + '. Your request is already in the conversation. (Sample)', book: 'Booked: Tuesday 10:00, your time. A calendar invite and your request are on their way. (Sample)' })[this.state.conn] || '',
+      behind: [{ t: 'Lead created in your CRM, with the full conversation' }, { t: 'Brief attached: question, solution and products' }, { t: 'Matched by region, product and availability' }, { t: SC.behind }, { t: 'Nothing goes to you without a person approving it' }],
       ...this.panelVals(['CRM', 'Team chat', 'Proposal draft']),
       ...this.topbarVals(),
       layers: [
         { k: 'GOAL', v: 'Qualify the request and route it to the right team' },
         { k: 'TOOLS USED', v: 'Product catalogue, certification list, team directory' },
-        { k: 'WHAT IT FOUND', v: 'Fit for fixed wireless plus fibre; Optical LAN for the school' },
-        { k: 'WHY THIS TEAM', v: 'Canadian operator, sales-ready, multi-company solution' }
+        { k: 'WHAT IT FOUND', v: SC.found },
+        { k: 'WHY THIS TEAM', v: SC.why }
       ]
     };
   }
