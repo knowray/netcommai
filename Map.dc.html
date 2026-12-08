@@ -458,7 +458,7 @@ class Component extends DCLogic {
   }
   constructor(props) { super(props); this.state = { micOn: false, rd: true, brand: null, banner: (() => { try { return sessionStorage.getItem('ncBannerDone') !== '1'; } catch (e) { return true; } })(), pg: null, chip: null, pmenu: false, ptext: null, bs: [0, 0, 0], bk: null, bf: false, bw: false, bwN: [], bwL: [], bwLm: false, bwFrom: null }; this._init = { ...this.state }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) { this.setState({ banner: false, brand: null }); } try { sessionStorage.setItem('ncBannerDone', '1'); } catch (e) { /* storage blocked */ } }, 30000); }
-  componentDidMount() { this.armBanner(); try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => this.forceUpdate(); } catch (e) {} }
+  componentDidMount() { this.armBanner(); this.fromProducts(); try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => this.forceUpdate(); } catch (e) {} }
   componentWillUnmount() { clearTimeout(this._bannerTimer); try { window.speechSynthesis.cancel(); } catch (e) {} }
   femaleVoice() { try { const vs = window.speechSynthesis.getVoices() || []; const en = vs.filter((v) => /^en/i.test(v.lang));
     const nat = en.find((v) => /^en[-_]US/i.test(v.lang) && /(Natural|Neural|Online)/i.test(v.name) && /(Andrew|Brian|Christopher|Guy|Eric)/.test(v.name)); if (nat) return nat;
@@ -545,6 +545,7 @@ class Component extends DCLogic {
     const nodes = parts.map((q, j) => ({ k: q.k, t: q.n, d: q.d, b: q.b, img: q.img, hasLogo: true, logo: LOGO[q.b], op: lost(j) && !bf ? 0.35 : 1,
       bg: lost(j) && !bf ? '#FFF1F1' : '#F3F7FC', bd: lost(j) && !bf ? '#E5484D' : '#DCE5F1', cur: 'pointer', sc: '#0A6E8F', sw: '↻ swap (' + (bs[j] % SL[j].o.length + 1) + ' of ' + SL[j].o.length + ')',
       pick: () => { this.skipClose = true; const nb = [...bs]; nb[j] = (bs[j] + 1) % SL[j].o.length; this.setState({ bs: nb, bk: null, bf: false }); } }));
+    const PK = this.state.picks; if (PK && PK.length) nodes.forEach((n, j) => { if (PK.includes(j)) Object.assign(n, { k: '✓ ' + n.k, bd: '#2BD47D', bg: '#EFFFF5' }); else Object.assign(n, { op: Math.min(n.op, 0.6), d: 'Suggested: ' + n.d }); });
     const MC = { 'Zhone Xtreme': ['solid', '#19C3E6', '#06142B', '#19C3E6'], 'Tellabs Panorama': ['solid', '#7C8CF8', '#FFFFFF', '#5B6CE0'], 'Device care (TR-369)': ['solid', '#9FDDEC', '#0A6E8F', '#EAF7FB'] };
     nodes.forEach((n, j) => { const m = parts[j].m; const alarm = bk != null && !bf && m && Math.min(bk + 1, 2) === j; const c = m ? MC[m] : ['dashed', '#B9C7DB', '#8FA3C2', 'transparent'];
       Object.assign(n, { mt: m ? (alarm ? '\u26a0 ' + m + ': alarm' : m) : 'Not managed', mst: c[0], mbd: alarm ? '#E5484D' : c[1], mfg: alarm ? '#FFFFFF' : c[2], mbg: alarm ? '#E5484D' : c[3] }); });
@@ -567,6 +568,16 @@ class Component extends DCLogic {
         bdFix: [{ t: 'Detected: ' + (down.m || 'customer questions') }, { t: 'Diagnosed: link after ' + up }, { t: 'Proposed: reroute and send a crew' }, { t: 'Approved by a person' }, { t: 'Verified: customers told it’s fixed' }] });
     }
     return o;
+  }
+  fromProducts() {
+    let q = null; try { q = new URLSearchParams(location.search).get('build'); } catch (e) {}
+    if (!q) return;
+    const names = q.split('|');
+    const MAP = { 'Fibre access': { 0: 0 }, 'Optical LAN': { 0: 1, 2: 2 }, 'Fixed wireless': { 1: 0 }, 'Fibre extension': { 1: 1 }, 'Wi-Fi 7 gateways': { 2: 0 }, 'Network orchestration': {} };
+    const bs = names.includes('Optical LAN') ? [1, 2, 2] : [0, 0, 0], picks = [];
+    names.forEach((n) => Object.entries(MAP[n] || {}).forEach(([slot, opt]) => { bs[+slot] = opt; if (!picks.includes(+slot)) picks.push(+slot); }));
+    this.setState({ pg: 0, chip: 'Free build', ptext: null, bs, picks, banner: false });
+    setTimeout(() => { const h = [...document.querySelectorAll('h1')].find((x) => /products, linked/.test(x.textContent)); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
   }
   bwInit() {
     const { parts, cust } = this.buildData();
