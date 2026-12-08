@@ -138,10 +138,11 @@ body{margin:0}
   <sc-if value="{{showDemo}}" hint-placeholder-val="{{ false }}">
   <section style="box-sizing:border-box;margin-top:22px;background:linear-gradient(160deg,rgba(18,48,95,0.55),rgba(8,27,58,0.85));border:1px solid rgba(79,216,245,0.4);border-radius:24px;box-shadow:inset 0 0 24px rgba(25,195,230,0.08),0 0 18px rgba(25,195,230,0.12);padding:14px 22px;display:flex;flex-direction:column;gap:9px">
     <div style="display:flex;align-items:center;gap:14px">
-      <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
+      <div style="display:flex;flex-direction:column;gap:3px;flex:0 1 auto;min-width:0">
         <span style="font-size:12px;letter-spacing:2px;color:#7FE3F7;font-weight:600">{{dmKicker}} <a href="Prompts.dc.html" style="margin-left:10px;letter-spacing:0;font-size:12px;font-weight:600;color:#06142B;background:#19C3E6;border-radius:999px;padding:2px 10px;text-decoration:none">{{dmLearn}}</a></span>
         <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600">{{dmTitle}}</h1>
       </div>
+      <div style="flex:1;display:flex;justify-content:center;align-items:center;min-width:0"><sc-if value="{{vBd}}" hint-placeholder-val="{{ false }}"><button onClick="{{bwOpen}}" style="font-family:Inter,sans-serif;font-size:16px;font-weight:700;border:2px solid #19C3E6;border-radius:999px;padding:10px 24px;cursor:pointer;background:#FFFFFF;color:#0A6E8F;white-space:nowrap;box-shadow:0 0 0 4px rgba(25,195,230,0.15)">Build it →</button></sc-if></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
         <sc-for list="{{dmTabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:{{t.fg}};background:{{t.bg}};border:1px solid rgba(79,216,245,0.45);border-radius:999px;padding:5px 12px;cursor:pointer">{{t.name}}</button></sc-for>
       </div>
@@ -155,7 +156,7 @@ body{margin:0}
       <sc-if value="{{vBd}}" hint-placeholder-val="{{ false }}">
         <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px">
           <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:11px;letter-spacing:1.4px;font-weight:700;color:#0A6E8F">WATCHED AND MANAGED BY</span><sc-for list="{{bdMgr}}" as="m" hint-placeholder-count="3"><span style="font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1.5px {{m.st}} {{m.bd}};color:{{m.fg}};background:{{m.bg}}">{{m.t}}</span></sc-for></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:11px;letter-spacing:1.4px;font-weight:700;color:#0A6E8F">WATCHED AND MANAGED BY</span><sc-for list="{{bdMgr}}" as="m" hint-placeholder-count="3"><span style="font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1.5px {{m.st}} {{m.bd}};color:{{m.fg}};background:{{m.bg}}">{{m.t}}</span></sc-for><button onClick="{{pdfShot}}" title="Save this screen as a PDF" style="margin-left:auto;font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#0A6E8F;background:#FFFFFF;border:1.5px solid #19C3E6;border-radius:999px;padding:3px 11px;cursor:pointer;white-space:nowrap">PDF ↓</button></div>
             <div style="flex:1;min-height:0;display:flex;align-items:stretch">
               <sc-for list="{{bdNodes}}" as="n" hint-placeholder-count="4">
                 <div style="flex:1;min-width:0;display:flex;align-items:center">
@@ -610,6 +611,7 @@ class Component extends DCLogic {
     return { ...sheetVals, bwOn: !!st.bw, bwLines: lines, bwNodes: nodes, bwTray: tray.slice(0, 7),
       bwLmT: st.bwLm ? 'Linking: click two parts' : 'Link parts', bwLmBg: st.bwLm ? '#06142B' : '#FFFFFF', bwLmFg: st.bwLm ? '#FFFFFF' : '#06142B',
       bwHint: st.bwLm ? (st.bwFrom ? 'Now click the part to link it to' : 'Click the first part') : 'Drag any part · solid = network link · dashed = managed by · green = customers heard by NetCommAI',
+      pdfShot: () => { this.skipClose = true; const b = document.querySelector('.nc-shot-btn'); if (b) b.click(); },
       bwOpen: () => { this.skipClose = true; this.setState({ bw: true, bwSheet: false, bwLm: false, bwFrom: null, ...this.bwInit() }); },
       bwClose: () => { this.skipClose = true; this._bwDrag = null; this.setState({ bw: false }); },
       bwReset: () => { this.skipClose = true; this.setState({ bwLm: false, bwFrom: null, ...this.bwInit() }); },
