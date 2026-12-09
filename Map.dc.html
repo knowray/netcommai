@@ -570,7 +570,8 @@ class Component extends DCLogic {
     return o;
   }
   fromProducts() {
-    let q = null; try { q = new URLSearchParams(location.search).get('build'); } catch (e) {}
+    let q = null, net = null; try { const u = new URLSearchParams(location.search); q = u.get('build'); net = u.get('net'); } catch (e) {}
+    if (net) { this.setState({ pg: 0, chip: net, ptext: null, banner: false }); setTimeout(() => { const h = [...document.querySelectorAll('button,a')].find((x) => /How it all fits/.test(x.textContent)); const sec = h && (h.closest('section') || h.parentElement); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600); return; }
     if (!q) return;
     const names = q.split('|');
     const MAP = { 'Fibre access': { 0: 0 }, 'Optical LAN': { 0: 1, 2: 2 }, 'Fixed wireless': { 1: 0 }, 'Fibre extension': { 1: 1 }, 'Wi-Fi 7 gateways': { 2: 0 }, 'Network orchestration': {} };
