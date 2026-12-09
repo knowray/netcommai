@@ -67,16 +67,17 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
         <svg viewBox="0 0 396 152" role="img" aria-label="Sample network built from group products, managed by XtremeAI" style="width:100%;height:auto">
           <g stroke="rgba(127,227,247,0.35)" stroke-width="1.2" fill="none"><path d="M96,78 C150,78 150,26 214,26"></path><path d="M96,78 H214"></path><path d="M96,78 C150,78 150,130 214,130"></path></g>
           <g stroke="#4FD8F5" stroke-width="1.6" stroke-dasharray="3 10" stroke-linecap="round" fill="none"><path class="nc-dflow" d="M96,78 C150,78 150,26 214,26"></path><path class="nc-dflow" d="M96,78 H214"></path><path class="nc-dflow" d="M96,78 C150,78 150,130 214,130"></path></g>
+          <sc-if value="{{dx.carrier}}" hint-placeholder-val="{{ true }}"><g><rect x="10" y="10" width="82" height="30" rx="8" fill="#06142B" stroke="rgba(127,227,247,0.5)" stroke-width="1" stroke-dasharray="3 2"></rect><text x="51" y="22" text-anchor="middle" font-size="7.5" fill="#7FE3F7" font-family="Inter,sans-serif">BACKHAUL</text><text x="51" y="34" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">SABER optical</text><path d="M51,40 V56" stroke="#7FE3F7" stroke-width="1.2" stroke-dasharray="2 3"></path></g></sc-if><sc-if value="{{dx.fwa}}" hint-placeholder-val="{{ true }}"><text x="146" y="64" font-size="7.5" fill="#7FE3F7" font-family="Inter,sans-serif">fibre to 5G tower</text></sc-if>
           <rect x="6" y="56" width="90" height="44" rx="10" fill="#0F2A55" stroke="#4FD8F5" stroke-width="1.4"></rect>
           <image href="{{dl.core}}" x="21" y="61" width="60" height="12" preserveAspectRatio="xMidYMid meet"></image>
           <text x="51" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.core}}</text>
           <rect x="214" y="6" width="176" height="40" rx="10" fill="#0B2148" stroke="rgba(79,216,245,0.6)" stroke-width="1.1"></rect><image href="{{dl.rural}}" x="318" y="14" width="64" height="13" preserveAspectRatio="xMaxYMid meet"></image>
-          <text x="226" y="22" font-size="9" fill="#7FE3F7" font-family="Inter,sans-serif">RURAL HOMES</text><text x="226" y="37" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.rural}}</text>
+          <text x="226" y="22" font-size="9" fill="#7FE3F7" font-family="Inter,sans-serif">{{dx.labR}}</text><text x="226" y="37" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.rural}}</text>
           <rect x="214" y="58" width="176" height="40" rx="10" fill="#0B2148" stroke="rgba(79,216,245,0.6)" stroke-width="1.1"></rect><image href="{{dl.bldg}}" x="318" y="66" width="64" height="13" preserveAspectRatio="xMaxYMid meet"></image>
-          <text x="226" y="74" font-size="9" fill="#7FE3F7" font-family="Inter,sans-serif">BUILDINGS</text><text x="226" y="89" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.bldg}}</text>
+          <text x="226" y="74" font-size="9" fill="#7FE3F7" font-family="Inter,sans-serif">{{dx.labB}}</text><text x="226" y="89" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.bldg}}</text>
           <rect x="214" y="110" width="176" height="40" rx="10" fill="#0B2148" stroke="rgba(79,216,245,0.6)" stroke-width="1.1"></rect><image href="{{dl.home}}" x="318" y="118" width="64" height="13" preserveAspectRatio="xMaxYMid meet"></image>
-          <text x="226" y="126" font-size="9" fill="#7FE3F7" font-family="Inter,sans-serif">IN THE HOME</text><text x="226" y="141" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.home}}</text>
-          <path d="M51,100 V114" stroke="#7FE3F7" stroke-width="1.2" stroke-dasharray="2 3"></path><rect x="6" y="114" width="90" height="34" rx="10" fill="#06142B" stroke="#19C3E6" stroke-width="1.4" style="filter:drop-shadow(0 0 6px rgba(25,195,230,0.6))"></rect><text x="51" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk,sans-serif">XtremeAI</text><text x="51" y="141" text-anchor="middle" font-size="8" fill="#7FE3F7" font-family="Inter,sans-serif">AI for the network</text>
+          <text x="226" y="126" font-size="9" fill="#7FE3F7" font-family="Inter,sans-serif">{{dx.labH}}</text><text x="226" y="141" font-size="11" font-weight="600" fill="#FFFFFF" font-family="Inter,sans-serif">{{dg.home}}</text>
+          <path d="M51,100 V114" stroke="#7FE3F7" stroke-width="1.2" stroke-dasharray="2 3"></path><rect x="6" y="114" width="90" height="34" rx="10" fill="#06142B" stroke="#19C3E6" stroke-width="1.4" style="filter:drop-shadow(0 0 6px rgba(25,195,230,0.6))"></rect><text x="51" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk,sans-serif">{{dx.aiName}}</text><text x="51" y="141" text-anchor="middle" font-size="8" fill="#7FE3F7" font-family="Inter,sans-serif">{{dx.aiSub}}</text>
         </svg>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
           <sc-for list="{{slots}}" as="sl" hint-placeholder-count="4"><div style="position:relative"><button onClick="{{sl.tgl}}" aria-expanded="{{sl.open}}" style="width:100%;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:Inter,sans-serif;font-size:12px;color:#FFFFFF;background:rgba(255,255,255,0.06);border:1px solid rgba(79,216,245,0.35);border-radius:10px;padding:5px 9px;text-align:left"><span><span style="color:#8FA3C2">{{sl.k}}:</span> {{sl.cur}}</span><span style="color:#7FE3F7;font-size:10px">▾</span></button>
@@ -185,13 +186,13 @@ class Component extends DCLogic {
     const seq = [null, 'NetComm', 'Zhone', 'Tellabs']; let i = 0;
     const step = () => {
       if (this._tourStop) return;
-      if (i < seq.length) { this.setState({ banner: true, solo: !!seq[i], focus: seq[i] }); i += 1; this._tour = setTimeout(step, 10000); }
-      else if (i === seq.length) { i += 1; this.setState({ banner: true, solo: false, focus: null }); this._tour = setTimeout(step, 10000); }
+      if (i < seq.length) { this.setState({ banner: true, solo: !!seq[i], focus: seq[i], grp: i === 0 }); i += 1; this._tour = setTimeout(step, 10000); }
+      else if (i === seq.length) { i += 1; this.setState({ banner: true, solo: false, focus: null, grp: false }); this._tour = setTimeout(step, 10000); }
       else { this._tourStop = true; try { sessionStorage.setItem('ncBannerDone', '1'); } catch (e) { /* storage blocked */ } this.setState({ banner: false, solo: false, focus: null }); }
     };
     this._tour = setTimeout(step, 600);
   }
-  stopTour() { if (!this._tourStop) { this._tourStop = true; clearTimeout(this._tour); this.setState({ solo: false }); this.armBanner(); } }
+  stopTour() { if (!this._tourStop) { this._tourStop = true; clearTimeout(this._tour); this.setState({ solo: false, grp: false }); this.armBanner(); } }
   componentDidMount() { this.startTour(); }
   componentWillUnmount() { clearTimeout(this._bannerTimer); clearTimeout(this._tour); }
   resetView() { this.stopTour(); this.skipClose = true; this.setState({ ...this._init, banner: false }); }
@@ -226,25 +227,35 @@ class Component extends DCLogic {
       drop: cur ? lines[cur].drop : [],
       products: [{ name: 'Fixed wireless', img: I.fwa }, { name: 'Wi-Fi 7', img: I.wifi }, { name: 'Fibre', img: I.fibre }, { name: 'Optical LAN', img: I.olan }],
       ...(() => {
-        const OPT = {
-          core: [['Velocity OLT', 'Zhone'], ['SABER optical', 'Zhone'], ['OLT1150', 'Tellabs']],
-          rural: [['AurusPRO 5G', 'NetComm'], ['CFW-2231 outdoor 5G', 'NetComm'], ['Velocity fibre', 'Zhone']],
-          bldg: [['Gfast DPU', 'NetComm'], ['ONT180C', 'Tellabs'], ['Helix XGS-PON ONT', 'Zhone']],
-          home: [['NF71 Wi-Fi 7', 'NetComm'], ['Helix Wi-Fi 7 ONT', 'Zhone'], ['NS71 mesh satellite', 'NetComm']]
+        // Every option here is a real pairing: end devices are offered only for the core they work with.
+        const SETS = {
+          'Velocity OLT': { co: 'Zhone', net: 'carrier', lab: { rural: 'RURAL HOMES', bldg: 'BUILDINGS', home: 'IN THE HOME' }, K: { rural: 'Rural', bldg: 'Buildings', home: 'Home' },
+            rural: [['AurusPRO 5G + NF71', 'NetComm'], ['Helix fibre ONT', 'Zhone']],
+            bldg: [['Gfast DPU on copper', 'NetComm'], ['Helix XGS-PON ONT', 'Zhone']],
+            home: [['Helix Wi-Fi 7 ONT', 'Zhone'], ['ONT + NF71 Wi-Fi 7', 'NetComm'], ['ONT + NF71 + NS71 mesh', 'NetComm']] },
+          'OLT1150': { co: 'Tellabs', net: 'olan', lab: { rural: 'OUTDOOR SITES', bldg: 'FLOORS & CLOSETS', home: 'AT THE DESK' }, K: { rural: 'Outdoor', bldg: 'Floors', home: 'Desk' },
+            rural: [['ONT202 XGS-PON', 'Tellabs']],
+            bldg: [['ONT180C 8-port PoE', 'Tellabs']],
+            home: [['ONT140C 4-port', 'Tellabs'], ['ONT180C 8-port PoE', 'Tellabs']] }
         };
-        const K = { core: 'Core', rural: 'Rural', bldg: 'Buildings', home: 'Home' };
         const sel = this.state.dg || {};
+        const coreName = SETS[sel.core] ? sel.core : 'Velocity OLT';
+        const set = SETS[coreName];
+        const OPT = { core: Object.keys(SETS).map((n) => [n, SETS[n].co]), rural: set.rural, bldg: set.bldg, home: set.home };
+        const K = { core: 'Core', ...set.K };
         const LG = { NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' };
-        const dg = {}, dl = {}; Object.keys(OPT).forEach((k) => { dg[k] = sel[k] || OPT[k][0][0]; dl[k] = LG[(OPT[k].find((o) => o[0] === dg[k]) || OPT[k][0])[1]]; });
+        const dg = {}, dl = {}; Object.keys(OPT).forEach((k) => { const ok = OPT[k].some((o) => o[0] === sel[k]); dg[k] = ok ? sel[k] : OPT[k][0][0]; dl[k] = LG[(OPT[k].find((o) => o[0] === dg[k]) || OPT[k][0])[1]]; });
+        const carrier = set.net === 'carrier';
+        const dx = { labR: set.lab.rural, labB: set.lab.bldg, labH: set.lab.home, carrier, olan: !carrier, fwa: carrier && dg.rural.indexOf('AurusPRO') === 0, aiName: carrier ? 'XtremeAI' : 'AI agent', aiSub: carrier ? 'AI for the network' : 'on Panorama' };
         const slots = Object.keys(OPT).map((k) => ({ k: K[k], cur: dg[k], open: this.state.dgOpen === k,
           tgl: () => { this.skipClose = true; this.setState({ dgOpen: this.state.dgOpen === k ? null : k }); },
           opts: OPT[k].map(([n, co]) => ({ n, co, logo: LG[co], bg: dg[k] === n ? 'rgba(25,195,230,0.22)' : 'transparent', pick: () => { this.skipClose = true; this.setState({ dg: { ...dg, [k]: n }, dgOpen: null }); } })) }));
-        const showDiag = !this.state.focus || !!this.state.demo;
-        return { dg, dl, slots, showDiag, notDiag: !showDiag, ltHref: showDiag ? 'Map.dc.html' : 'Products.dc.html', ltLinkText: showDiag ? 'Try it in the Network Playground →' : (VIEWS[this.state.focus] || VIEWS.Group).ltLink };
+        const grpOn = !!this.state.grp && !this.state.demo; const showDiag = (!this.state.focus || !!this.state.demo) && !grpOn;
+        return { dg, dl, dx, slots, showDiag, notDiag: !showDiag, ltHref: showDiag ? 'Map.dc.html' : 'Products.dc.html', ltLinkText: showDiag ? 'Try it in the Network Playground →' : (VIEWS[this.state.focus] || VIEWS.Group).ltLink };
       })(),
       stepsX: (() => { const vv = this.state.demo ? VIEWS.Group : (VIEWS[this.state.focus] || VIEWS.Group); const NETS = [['Rural', 'Fixed wireless'], ['copper', 'Fibre'], ['Optical LAN', 'Optical LAN'], ['Campus', 'Optical LAN'], ['Hospitals', 'Optical LAN'], ['Federal', 'Optical LAN'], ['Wi-Fi 7', 'Xtreme'], ['GPON', 'Fibre'], ['5G', 'Fixed wireless']]; return (vv.steps || []).map((st) => { const hit = NETS.find(([w]) => st.t.indexOf(w) > -1); return { ...st, href: hit ? 'Map.dc.html?net=' + encodeURIComponent(hit[1]) : 'Map.dc.html' }; }); })(),
       pics: (() => { const f = this.state.demo ? null : this.state.focus; if (f && lines[f]) return lines[f].drop; return [lines.NetComm.drop[0], lines.Zhone.drop[0], lines.Tellabs.drop[1]]; })(),
-      v: (() => { const b = VIEWS[this.state.focus || 'Group']; const o = this.state.demo ? { ...VIEWS.Group, ...VIEWS.Apt } : b; return { src: 'From approved datasheets · sample answer', chk: '', ...o }; })(),
+      v: (() => { const b = VIEWS[this.state.focus || 'Group']; const o = this.state.demo ? { ...VIEWS.Group, ...VIEWS.Apt } : b; return { src: 'From approved datasheets · sample answer', chk: '', ...o, ...((this.state.grp && !this.state.demo) ? { ltTitle: 'PRODUCTS ACROSS THE GROUP' } : {}) }; })(),
       isGroup: !this.state.focus && !this.state.demo, isVendor: !!this.state.focus && !this.state.demo,
       demoOn: !!this.state.demo, notDemo: !this.state.demo, hasChk: !!this.state.demo,
       recTitle: this.state.demo ? 'SAMPLE ANSWER' : 'SAMPLE RECOMMENDATION',
