@@ -131,14 +131,14 @@ class Component extends DCLogic {
   renderVals() {
     if (!this._armed) { this._armed = true; this.armBanner(); }
     const L = {
-      NetComm: { cats: 'Fixed wireless · Wi-Fi 7 · Fibre extension', models: 'AurusPRO · CFW-2231 · Latis 7 · NF71 · NS71 · Gfast DPU', tech: '5G/4G FWA · Wi-Fi 7 mesh · G.fast · TR-369' },
+      NetComm: { cats: 'Fixed wireless · Wi-Fi 7 · Fibre extension', models: 'AurusPRO (CFW-2231) · Latis 7 · NF71 · NS71 · Gfast DPU', tech: '5G/4G FWA · Wi-Fi 7 mesh · G.fast · TR-369' },
       Zhone: { cats: 'Fibre access · Wi-Fi 7 ONTs · Optical · Orchestration', models: 'Velocity · Helix · SABER · Xtreme', tech: 'XGS-PON · 50G-PON · Wi-Fi 7 · DWDM · Legacy MXK, MileGate' },
       Tellabs: { cats: 'Optical LAN · Federal (TAA)', models: 'OLT1150 · ONT180C · FlexSym · Panorama', tech: 'Passive Optical LAN · PoE to 90 W · Zero Trust' }
     };
     const cur = this.state.brand;
     const brands = Object.keys(L).map((name) => ({ name, wm: ({ NetComm: 'assets/logo-netcomm.svg', Zhone: 'assets/logo-zhone.png', Tellabs: 'assets/logo-tellabs.svg' })[name], logo: ({ NetComm: 'assets/c5397b4068d84d7bd73aaf7fdf638e25.svg', Zhone: 'assets/5134fc59b30f51e099799b7ec57636e1.svg', Tellabs: 'assets/90983f02b01064fc3200e691d49c7bf5.svg' })[name] || '', hasLogo: true, noLogo: false, ...L[name], fg: cur === name ? '#06142B' : '#FFFFFF', bg: cur === name ? '#19C3E6' : '#0B2148', mchips: this.chipList(L[name].models), tchips: this.chipList(L[name].tech), pick: () => { this.skipClose = true; this.armBanner(); this.setState({ ask: null, brand: cur === name ? null : name, banner: true }); } }));
     const items = [
-        { name: 'Fixed wireless', models: 'AurusPRO · Solace · 4G/5G FWA series', tech: '5G NR · 4G LTE · Through-glass install', img: 'https://res.cloudinary.com/dhgiwtu6g/image/upload/h_300,f_auto,q_auto/v1794809892/experimental/official_cfw_2231_front_4faeef9fad.png', co: 'NetComm', use: 'Broadband where fibre does not reach' },
+        { name: 'Fixed wireless', models: 'AurusPRO · AurusLINK · 4G/5G FWA series', tech: '5G NR · 4G LTE · Through-glass install', img: 'https://res.cloudinary.com/dhgiwtu6g/image/upload/h_300,f_auto,q_auto/v1794809892/experimental/official_cfw_2231_front_4faeef9fad.png', co: 'NetComm', use: 'Broadband where fibre does not reach' },
         { name: 'Wi-Fi 7 gateways', models: 'NF71 gateway · NS71 mesh satellite', tech: 'Wi-Fi 7 · EasyMesh · TR-069 / TR-369', img: 'https://res.cloudinary.com/dhgiwtu6g/image/upload/h_300,f_auto,q_auto/v1796103328/experimental/hero_home_nf71_ns71_f4354f5502.png', co: 'NetComm', use: 'Home and business Wi-Fi' },
         { name: 'Fibre access', models: 'Velocity V1-16XC-E · Helix ONTs · MXK', tech: 'GPON · XGS-PON · 50G-PON upgrade path', img: 'https://eikyknk75uf.exactdn.com/wp-content/uploads/V1-16XC-E_front_web.png?strip=all&h=300', co: 'Zhone', use: 'Operator fibre networks' },
         { name: 'Optical LAN', models: 'OLT1150 · ONT180C · FlexSym', tech: 'Passive Optical LAN · PoE to 90 W · TAA', img: 'https://b3219540.assetcdn.net/2.0/3219540/wp-content/uploads/2021/01/CBA1120_Front-no-background-480x180.png', co: 'Tellabs', use: 'Campuses, hotels, government' },
