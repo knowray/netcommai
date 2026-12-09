@@ -107,7 +107,8 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
   <section onClick="{{keep}}" style="background:#F3F7FC;color:#06142B;border-radius:24px;padding:18px 24px;display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
       <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600">{{h2}}</h2>
-      <button style="display:flex;align-items:center;gap:8px;background:#FFFFFF;color:#06142B;border:1px solid #B9C7DB;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;font-family:Inter,sans-serif;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6E8F" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download solution sheet (PDF)</button>
+      <div style="display:flex;align-items:center;gap:14px;flex-shrink:0"><sc-if value="{{notOverview}}" hint-placeholder-val="{{ true }}"><button onClick="{{backAll}}" style="background:none;border:none;padding:0;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#0A6E8F;cursor:pointer;white-space:nowrap">← All solutions</button></sc-if>
+      <button style="display:flex;align-items:center;gap:8px;background:#FFFFFF;color:#06142B;border:1px solid #B9C7DB;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;font-family:Inter,sans-serif;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6E8F" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download solution sheet (PDF)</button></div>
     </div>
 
     <sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
@@ -188,7 +189,7 @@ class Component extends DCLogic {
       spkOn: !this.state.spkOff, spkOff: !!this.state.spkOff, spkLabel: this.state.spkOff ? 'Voice mode off' : 'Voice mode', spkMicBg: this.state.spkOff ? 'rgba(255,107,107,0.15)' : '#2BD47D', spkFg: this.state.spkOff ? '#8FA3C2' : '#06142B', spkBg: this.state.spkOff ? 'rgba(255,255,255,0.06)' : '#19C3E6', toggleSpk: () => { this.skipClose = true; this.setState({ spkOff: !this.state.spkOff }); }, cchips: topics.slice(0, 2).map((t) => ({ t, bg: t === c ? 'rgba(25,195,230,0.35)' : 'rgba(255,255,255,0.06)', pick: () => { this.skipClose = true; this.setState({ chip: t }); } }))
     };
   }
-  constructor(props) { super(props); this.state = { micOn: false, spkOff: false, country: null, sol: -1, brand: null, banner: (() => { try { return sessionStorage.getItem('ncBannerDone') !== '1'; } catch (e) { return true; } })() }; }
+  constructor(props) { super(props); const q = (() => { try { const v = parseInt(new URLSearchParams(location.search).get('sol'), 10); return v >= 0 && v < 4 ? v : -1; } catch (e) { return -1; } })(); if (q >= 0) this._rotStopped = true; this.state = { micOn: false, spkOff: false, country: null, sol: q, brand: null, banner: (() => { try { return sessionStorage.getItem('ncBannerDone') !== '1'; } catch (e) { return true; } })() }; }
   armBanner() { clearTimeout(this._bannerTimer); this._bannerTimer = setTimeout(() => { if (this.state.banner || this.state.brand) { this.setState({ banner: false, brand: null }); } try { sessionStorage.setItem('ncBannerDone', '1'); } catch (e) { /* storage blocked */ } }, 30000); }
   startRotate() { if (this._rot || this._rotStopped) return; this._rot = setInterval(() => this.setState({ sol: ((this.state.sol || 0) + 1) % 4, chip: null }), 6000); }
   stopRotate() { this._rotStopped = true; clearInterval(this._rot); this._rot = null; }
@@ -227,7 +228,7 @@ class Component extends DCLogic {
       countryName: names[cur],
       flags: Object.keys(names).map((code) => ({ code, isCA: code === 'CA', isUS: code === 'US', isAU: code === 'AU', isVN: code === 'VN', isEU: code === 'EU', bg: code === cur ? '#06142B' : '#E7EEF8', fg: code === cur ? '#FFFFFF' : '#06142B', pick: () => { this.skipClose = true; this.setState({ country: code }); } })),
       steps: ov ? [{ q: 'YOUR NETWORK', a: 'Fibre, fixed wireless, Wi-Fi or Optical LAN, today or planned' }, { q: 'YOUR GOAL', a: 'Tell us the outcome; we put the group\u2019s products together' }, { q: 'THE GROUP', a: 'Zhone, NetComm and Tellabs, many solutions' }] : S.steps,
-      isOverview: ov, isSol: !ov,
+      notOverview: !ov, backAll: () => { this.skipClose = true; this.stopRotate(); this.setState({ sol: -1, chip: null, country: null }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ } }, isOverview: ov, isSol: !ov,
       h2: ov ? 'Solutions from across the Zhone group' : ['Rural broadband: Zhone fibre with NetComm fixed wireless and Wi-Fi 7', 'Apartments over copper: Zhone fibre with NetComm Gfast', 'Campus Optical LAN: Tellabs, with NetComm 5G as backup', 'Managed home Wi-Fi 7: Zhone Helix with NetComm mesh, over TR-369'][k],
       startTour: () => this.setState({ sol: 0, chip: null, country: null }),
       resetSol: () => { this.skipClose = true; this.setState({ sol: -1, chip: null, country: null }); },
