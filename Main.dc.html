@@ -147,7 +147,7 @@ a{color:#19C3E6}a:hover{color:#7FE3F7}
       </div>
     <div role="group" aria-label="Ask NetCommAI" style="position:absolute;left:472px;top:163px;width:400px;height:400px;flex-shrink:0;border-radius:50%;border:2.5px solid #4FD8F5;box-shadow:0 0 40px rgba(25,195,230,0.55),inset 0 0 50px rgba(25,195,230,0.18),0 0 0 14px rgba(25,195,230,0.05);background:radial-gradient(circle at 50% 45%,#0F2A55 0%,#081B3A 60%,#06142B 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 44px;box-sizing:border-box">
         <span style="font-size:15px;letter-spacing:2px;font-weight:600;color:#E2EAF6">{{listenLabel}}</span>
-        <div style="width:100%;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:8px 10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;background:rgba(6,20,43,0.5)">
+        <div style="position:relative;top:{{askBoxUp}}px;width:100%;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:8px 10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;background:rgba(6,20,43,0.5)">
           <span style="font-size:13px;color:#C9D6EA">Speak now or ask about any product</span>
           <div style="display:flex;gap:8px"><a href="Builder.dc.html" style="font-size:13px;color:#FFFFFF;text-decoration:none;border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:6px 12px">Explore solutions</a><a href="Products.dc.html" style="font-size:13px;color:#FFFFFF;text-decoration:none;border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:6px 12px">Browse products</a></div>
         </div>
@@ -219,7 +219,7 @@ class Component extends DCLogic {
       resetView: () => this.resetView(),
       ...Object.fromEntries(['AU', 'CA', 'US', 'EU', 'VN'].flatMap((c) => [['fl' + c, this.state.ctry === c ? 'rgba(25,195,230,0.16)' : 'transparent'], ['fb' + c, this.state.ctry === c ? 'rgba(79,216,245,0.6)' : 'rgba(255,255,255,0.12)'], ['vs' + c, 'visible'], ['pick' + c, () => { this.skipClose = true; this.setState({ ctry: c }); }]])),
       ...Object.fromEntries(['CA', 'US', 'AU'].flatMap((c) => [['fund' + c, this.state.fund === c], ['tgl' + c, () => { this.skipClose = true; this.setState({ fund: this.state.fund === c ? null : c }); }]])),
-      brands, hdUp: 0,
+      brands, hdUp: 0, askBoxUp: -21,
       banner: this.state.banner,
       navOpacity: this.state.banner ? 0 : 1,
       closeAll: () => { this.stopTour(); if (this.skipClose) { this.skipClose = false; return; } if (this.state.fund) this.setState({ fund: null }); if (this.state.dgOpen) this.setState({ dgOpen: null }); if (this.state.banner || this.state.brand) this.setState({ banner: false, brand: null }); },
