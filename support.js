@@ -182,6 +182,7 @@
     Prompts: ['Prompt library', 'Prompts shared by teams across the group; each team decides what it shares.'],
     Agents: ['AI agents', 'Business agents from NetCommAI and network agents from Zhone XtremeAI.'],
     Community: ['Community', 'Where operators talk today, a community board the group could host, and every team helping customers.'],
+    Academy: ['Academy', 'Learning paths across NetComm, Zhone and Tellabs, plus proposed NetCommAI tracks for sales, customers and new hires.'],
     Builder: ['Solutions', 'Solutions built from the visitor\'s network and goal, across NetComm, Zhone and Tellabs.'],
     Map: ['Network Playground', 'Try campaigns, funnels, agents and a simulated network built from the group\'s products.'],
     Tech: ['Field assistant', 'A technician\'s screenshots and spoken notes, turned into a report with the assistant\'s questions.']
@@ -458,12 +459,13 @@
     Prompts: 'This is the prompt library. Every prompt here has been tried by our teams. Copy one, change the details, and run it.',
     Agents: 'These are the AI agents: business agents on the left, and Zhone XtremeAI for the network on the right.',
     Community: 'This is the community page: where operators talk today, and a board the group could host for its customers.',
+    Academy: 'Welcome to the Academy. Pick your role, then follow a track: product courses from each company, and new paths for selling the whole group and putting AI to work.',
     Today: 'Here\'s the difference. On the left, the site as it is today. On the right, the same visit with NetCommAI answering, recommending and handing off at any hour.'
   };
   const GO = {
     Main: 'Back to the front door.', Products: 'Opening products across the group.', Builder: 'Let\'s build your solution.',
     Map: 'Taking you to the Playground. Enjoy!', Services: 'Here are our AI services.', Handoff: 'Connecting you with the right specialist.',
-    Teams: 'Opening the teams\' workspace.', Tech: 'Opening the field assistant.', Prompts: 'Opening the prompt library.', Community: 'Opening the community page.', Agents: 'Opening the AI agents.', Today: 'Here\'s the site today, and with NetCommAI.'
+    Teams: 'Opening the teams\' workspace.', Tech: 'Opening the field assistant.', Prompts: 'Opening the prompt library.', Community: 'Opening the community page.', Academy: 'Opening the Academy.', Agents: 'Opening the AI agents.', Today: 'Here\'s the site today, and with NetCommAI.'
   };
   const store = {
     get() { try { return localStorage.getItem('ncVoice') !== 'off'; } catch (e) { return true; } },
