@@ -144,4 +144,3 @@ html.nc-m #dc-root [aria-label="Answer given"] {
 html.nc-m #dc-root [aria-label="Answer given"] > [style*="float:"] { display: none !important; }
 html.nc-m #dc-root [style*="left:472px;top:163px"] > div[style*="position:relative;top:"] { top: 0 !important; }
 html.nc-m #dc-root [style*="left:472px;top:163px"] > label { top: 0 !important; }
-html.nc-m #dc-root .nc-priv { width: 100% !important; margin: 0 !important; }
