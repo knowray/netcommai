@@ -131,3 +131,16 @@ html.nc-m #dc-root:has([style*="left:48px;top:150px;width:1344px"]) [style*="gri
 html.nc-m #dc-root [style*="left:467px;top:12px"] { align-items: center !important; }
 html.nc-m #dc-root [style*="left:467px;top:12px"] span[style*="white-space:nowrap"] { font-size: 18px !important; }
 html.nc-m #dc-root [style*="left:472px;top:163px"] [style*="display:flex;gap:6px"] { justify-content: center !important; }
+
+/* Home on phones (Dec 11): "Interactive concept" badge sits above the headline instead of over it; "Answer given" goes under the circle */
+html.nc-m #dc-root [style*="left:467px;top:12px"] > span[style*="top:-23px"] {
+  position: static !important; transform: none !important; font-size: 11px !important; margin-bottom: 2px;
+}
+html.nc-m #dc-root [style*="left:467px;top:12px"] > span[style*="z-index:2"] { top: 0 !important; margin-top: 0 !important; }
+html.nc-m #dc-root [aria-label="Answer given"] {
+  order: 2; position: relative !important; left: auto !important; top: auto !important;
+  width: 100% !important; height: auto !important; overflow: visible !important; padding: 0 8px;
+}
+html.nc-m #dc-root [aria-label="Answer given"] > [style*="float:"] { display: none !important; }
+html.nc-m #dc-root [style*="left:472px;top:163px"] > div[style*="position:relative;top:"] { top: 0 !important; }
+html.nc-m #dc-root [style*="left:472px;top:163px"] > label { top: 0 !important; }
