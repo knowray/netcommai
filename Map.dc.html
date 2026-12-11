@@ -736,7 +736,7 @@ class Component extends DCLogic {
       ccTop2: this.ccList([[0, 'Build a network'], [4, 'Build an agent']], 'green'),
       ccBot1: this.ccList([[3, 'Sales funnel'], [2, 'Marketing plan']], 'cyan'),
       ccBot2: this.ccList([[5, 'Business agents']], 'cyan'),
-      pgLeft: [1, 4, 0].map((k, i) => this.panelCard(this.PANELS[k], k, { top: i * 204, pl: 22, pr: i === 1 ? 62 : 34 })),
+      pgLeft: [0, 4, 1].map((k, i) => this.panelCard(this.PANELS[k], k, { top: i * 204, pl: 22, pr: i === 1 ? 62 : 34 })),
       pgRight: [3, 5, 2].map((k, i) => this.panelCard(this.PANELS[k], k, { top: i * 204, pl: i === 1 ? 62 : 34, pr: 22 })),
       bars: [12, 20, 30, 18, 32, 24, 34, 26, 16, 30, 20, 14, 24, 10].map((h) => ({ h })),
 
