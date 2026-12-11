@@ -18,7 +18,7 @@
       l: [['Browse products', 'Products.dc.html'], ['Build a solution', 'Builder.dc.html']], n: ['town', 'zhone', 'netcomm', 'tellabs'] },
     { id: 'town', q: 'How do the pieces fit together?', k: ['fit together', 'how does it fit', 'whole town', 'one vendor', 'end to end', 'all together', 'big picture'],
       a: 'Picture a town. Zhone fibre runs down every street. NetComm 5G fixed wireless covers the farms past the fibre. NetComm fibre extension reuses copper in old apartment blocks. A Wi-Fi 7 gateway serves every home. Tellabs Optical LAN wires the school and hospital. Zhone Xtreme watches over it.',
-      l: [['Try it in the Playground', 'Map.dc.html']], n: ['rural', 'apartments', 'olan'] },
+      l: [['See the whole town in the Playground', 'Map.dc.html?net=Whole%20town']], n: ['rural', 'apartments', 'olan'] },
     { id: 'zhone', q: 'What does Zhone make?', k: ['zhone', 'dzs', 'velocity', 'saber', 'helix'],
       a: 'Zhone (Plano, Texas) makes fibre access: Velocity OLTs at the hub, Helix Wi-Fi 7 ONTs at the home, SABER and O-Series optical transport between towns, and Xtreme software to manage and automate the network.',
       l: [['Zhone products', 'Products.dc.html'], ['zhone.com', 'https://zhone.com']], n: ['olt', 'pon50', 'xtreme'] },
