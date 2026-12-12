@@ -165,6 +165,7 @@
     '.ncb-nudge{position:fixed;right:20px;bottom:112px;z-index:2147483000;max-width:260px;font:13px/1.4 Inter,sans-serif;color:#E2EAF6;background:#0B2148;border:1.5px solid #19C3E6;border-radius:14px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.35);cursor:pointer}',
     '.ncb-panel{position:fixed;right:20px;bottom:20px;z-index:2147483001;width:390px;max-height:min(640px,calc(100vh - 40px));display:none;flex-direction:column;font-family:Inter,sans-serif;color:#E2EAF6;background:#06142B;border:1.5px solid #19C3E6;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 24px rgba(25,195,230,.25);overflow:hidden}',
     '.ncb-panel.open{display:flex}',
+    '.ncb-panel.ncb-home{position:absolute;right:auto;bottom:auto;max-height:520px}',
     '.ncb-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #1C3B6B}',
     '.ncb-hd b{font:700 16px "Space Grotesk",sans-serif;color:#fff}.ncb-hd b span{color:#19C3E6}',
     '.ncb-hd small{display:block;font-size:11px;color:#8FA3C2;font-weight:500}',
@@ -210,9 +211,10 @@
     if (ids && ids.length) b.appendChild(chips(ids, label));
     log.appendChild(b); scroll();
   }
-  function ask(q, forceId) {
+  function ask(q, forceId, home) {
     q = String(q || '').trim(); if (!q) return;
     open();
+    if (home) placeHome(); 
     log.appendChild(el('div', 'ncb-me', esc(q))); scroll();
     const r = forceId ? { e: BY[forceId], more: [] } : answer(q);
     setTimeout(() => {
@@ -227,6 +229,21 @@
         '<div class="ncb-src">Concept demo · from approved notes</div>', next, next.length ? 'Ask next' : '');
     }, 350);
   }
+  // Home page (desktop): show the answer right under the lower centre panel (Next steps), below the circle.
+  function placeHome() {
+    if (document.documentElement.classList.contains('nc-m')) return;
+    const anc = document.querySelector('[style*="left:467px;top:660px"]') || document.querySelector('[style*="left:477px;top:570px"]');
+    if (!anc) return;
+    const r = anc.getBoundingClientRect();
+    panel.classList.add('ncb-home');
+    panel.style.top = Math.round(r.bottom + window.scrollY + 12) + 'px';
+    panel.style.left = Math.round(r.left + window.scrollX + r.width / 2 - panel.offsetWidth / 2) + 'px';
+    let sp = document.querySelector('.ncb-spacer');
+    if (!sp) { sp = el('div', 'ncb-spacer'); sp.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none'; document.body.appendChild(sp); }
+    const fit = () => { if (!panel.classList.contains('ncb-home')) return; const b = panel.getBoundingClientRect(); sp.style.top = Math.round(b.bottom + window.scrollY + 70) + 'px'; const over = b.bottom - (window.innerHeight - 56); if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' }); };
+    setTimeout(fit, 60); setTimeout(fit, 500);
+  }
+  function unplace() { if (panel) { panel.classList.remove('ncb-home'); panel.style.top = ''; panel.style.left = ''; } const sp = document.querySelector('.ncb-spacer'); if (sp) sp.remove(); }
   function open() {
     if (!panel) build();
     if (!panel.classList.contains('open')) {
@@ -238,7 +255,7 @@
     }
     setTimeout(() => input && input.focus(), 50);
   }
-  function close() { panel.classList.remove('open'); launch.style.display = 'flex'; stopMic(); }
+  function close() { unplace(); panel.classList.remove('open'); launch.style.display = 'flex'; stopMic(); }
 
   let rec = null;
   function stopMic() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
@@ -279,10 +296,10 @@
     // Home page: the big circle's text box answers on Enter or the search button.
     document.querySelectorAll('[aria-label="Ask NetCommAI"] input[type="text"]').forEach((inp) => {
       if (inp.__ncb) return; inp.__ncb = true;
-      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && inp.value.trim()) { ev.preventDefault(); ev.stopPropagation(); const q = inp.value; inp.value = ''; ask(q); } }, true);
+      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && inp.value.trim()) { ev.preventDefault(); ev.stopPropagation(); const q = inp.value; inp.value = ''; ask(q, null, true); } }, true);
       const lab = inp.closest('label');
       const btn = lab && lab.querySelector('button[aria-label="Search"]');
-      if (btn && !btn.__ncb) { btn.__ncb = true; btn.addEventListener('click', (ev) => { if (inp.value.trim()) { ev.preventDefault(); ev.stopPropagation(); const q = inp.value; inp.value = ''; ask(q); } }, true); }
+      if (btn && !btn.__ncb) { btn.__ncb = true; btn.addEventListener('click', (ev) => { if (inp.value.trim()) { ev.preventDefault(); ev.stopPropagation(); const q = inp.value; inp.value = ''; ask(q, null, true); } }, true); }
     });
     // Playground: the "Describe your goal" field and its search icon open the guide.
     document.querySelectorAll('[aria-label="Playground assistant"] a[aria-label="Search"]').forEach((a) => {
