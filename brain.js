@@ -15,7 +15,7 @@
     // The group
     { id: 'group', q: 'What does the group sell?', k: ['what do you sell', 'what does the group', 'who are you', 'what do you do', 'about the group', 'overview', 'zhone group', 'three companies', 'what is netcommai'],
       a: 'Three companies, every connection. Zhone builds fibre networks and the software that runs them. NetComm covers places fibre can’t reach (5G fixed wireless, fibre extension) and home Wi-Fi 7. Tellabs runs fibre inside buildings as Optical LAN.',
-      l: [['Browse products', 'Products.dc.html'], ['Build a solution', 'Builder.dc.html']], n: ['town', 'zhone', 'netcomm', 'tellabs'] },
+      l: [['Browse products', 'Products.dc.html'], ['Build a solution', 'Builder.dc.html']], n: ['zhone', 'netcomm', 'tellabs', 'town'] },
     { id: 'town', q: 'How do the pieces fit together?', k: ['fit together', 'how does it fit', 'whole town', 'one vendor', 'end to end', 'all together', 'big picture'],
       a: 'Picture a town. Zhone fibre runs down every street. NetComm 5G fixed wireless covers the farms past the fibre. NetComm fibre extension reuses copper in old apartment blocks. A Wi-Fi 7 gateway serves every home. Tellabs Optical LAN wires the school and hospital. Zhone Xtreme watches over it.',
       l: [['See the whole town in the Playground', 'Map.dc.html?net=Whole%20town']], n: ['rural', 'apartments', 'olan'] },
